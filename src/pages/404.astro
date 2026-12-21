@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMPANY } from '../data/company';
+
+const recoveryLinks = [
+  { code: '01', label: 'Distribution Catalog', sub: 'Caltor, Zilk, ORing, Bivocom & NPCOM', href: '/distribution/' },
+  { code: '02', label: '12 Enterprise Solutions', sub: 'Cybersecurity, Cloud, Networking & OT', href: '/solutions/' },
+  { code: '03', label: '30+ Technology Partners', sub: 'Microsoft Hub, Fortinet, Cisco, HPE & more', href: '/partners/' },
+  { code: '04', label: 'Authorized Testing Center', sub: 'Pearson VUE, PSI, Meazure & ICAI', href: '/testing-center/' },
+  { code: '05', label: 'About ICT International', sub: 'Business Bay, Dubai · Established 2017', href: '/about/' },
+  { code: '06', label: 'Contact & RFQ Hub', sub: 'Same-day UAE engineering & quote desk', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="404 — Page Not Found | ICT International LLC"
+  description="The requested page could not be found on ICT International LLC. Jump back to our UAE hardware distribution, IT solutions, partner directory, or authorized testing center."
+>
+  <section class="err-section">
+    <div class="container err-grid">
+      <div class="err-left">
+        <div class="eyebrow">ERR 404 · Route Not Found</div>
+        <div class="err-code mono" aria-hidden="true">404</div>
+        <h1 class="h1-display err-title">This route is not<br />in our network.</h1>
+        <p class="lead err-lead">
+          The page you tried to open may have moved, been renamed, or doesn't exist. Use the quick routes on the right to jump straight back to any ICT International service.
+        </p>
+
+        <div class="err-ctas">
+          <a href="/" class="btn primary lg">Back to Home &rarr;</a>
+          <a href="/ai-agent/" class="btn secondary lg">Ask ICT AI Agent</a>
+        </div>
+
+        <div class="err-help mono">
+          <span>NEED A QUOTE OR ASSISTANCE?</span>
+          <a href={COMPANY.salesEmailHref}>{COMPANY.salesEmail}</a>
+          <span>·</span>
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener">{COMPANY.whatsapp}</a>
+        </div>
+      </div>
+
+      <aside class="err-panel dark" aria-label="Quick Route Recovery">
+        <div class="err-panel-top mono">
+          <span>ICT · QUICK ROUTE RECOVERY</span>
+          <span class="err-status"><i></i>ONLINE</span>
+        </div>
+        <div class="err-links">
+          {recoveryLinks.map((item) => (
+            <a href={item.href} class="err-link-row">
+              <div class="err-link-main">
+                <span class="mono err-link-code">{item.code}</span>
+                <div>
+                  <strong>{item.label}</strong>
+                  <small>{item.sub}</small>
+                </div>
+              </div>
+              <span class="err-link-arrow mono">&rarr;</span>
+            </a>
+          ))}
+        </div>
+        <div class="err-panel-foot mono">
+          <span>Sobha Ivory 1 · Business Bay, Dubai</span>
+          <a href={COMPANY.mapsHref} target="_blank" rel="noopener">Directions &nearr;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .err-section {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(48px, 7vw, 92px);
+  }
+
+  .err-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .err-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .err-left {
+    min-width: 0;
+  }
+
+  .err-code {
+    font-size: clamp(64px, 9vw, 112px);
+    font-weight: 500;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--color-brand);
+    margin: 4px 0 10px;
+  }
+
+  .err-title {
+    font-size: clamp(32px, 3.8vw, 50px);
+    line-height: 1.06;
+    margin-bottom: 16px;
+  }
+
+  .err-lead {
+    max-width: 52ch;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .err-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+  }
+
+  .err-help {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line-strong);
+  }
+
+  .err-help a {
+    color: var(--color-brand);
+    font-weight: 500;
+  }
+
+  .err-help a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .err-panel {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .err-panel-top {
+    padding: 14px 18px;
+    background: var(--dark-surface);
+    border-bottom: 1px solid var(--dark-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--dark-text-secondary);
+  }
+
+  .err-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #68D112;
+  }
+
+  .err-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: #68D112;
+  }
+
+  .err-links {
+    display: grid;
+  }
+
+  .err-link-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--dark-line);
+    transition: background-color 180ms var(--ease);
+  }
+
+  .err-link-row:last-child {
+    border-bottom: 0;
+  }
+
+  .err-link-row:hover {
+    background: #221419;
+  }
+
+  .err-link-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .err-link-code {
+    font-size: 11px;
+    color: var(--dark-accent);
+    padding-top: 3px;
+    flex: none;
+  }
+
+  .err-link-main strong {
+    display: block;
+    font-size: 15px;
+    color: var(--dark-text);
+    line-height: 1.25;
+  }
+
+  .err-link-main small {
+    display: block;
+    font-size: 12px;
+    color: var(--dark-text-secondary);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  .err-link-arrow {
+    color: var(--dark-accent);
+    font-size: 14px;
+    flex: none;
+  }
+
+  .err-panel-foot {
+    padding: 12px 18px;
+    background: var(--dark-surface);
+    border-top: 1px solid var(--dark-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--dark-text-secondary);
+  }
+
+  .err-panel-foot a {
+    color: var(--dark-accent);
+  }
+</style>
