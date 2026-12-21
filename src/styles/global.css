@@ -8,6 +8,8 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background: var(--color-bg);
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 html.lenis,
@@ -62,7 +64,13 @@ body {
   line-height: 1.6;
   font-feature-settings: "ss01", "cv05";
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#main-content {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img,
@@ -133,6 +141,27 @@ figure {
   gap: clamp(20px, 3vw, 48px);
   align-items: end;
   margin-bottom: clamp(28px, 4vw, 48px);
+}
+
+.section-head > * {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 16px;
+  }
+  .section-band {
+    padding-block: 44px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .btn.lg {
+    height: 44px;
+    padding: 0 18px;
+    font-size: 14.5px;
+  }
 }
 
 .section-head.compact {
