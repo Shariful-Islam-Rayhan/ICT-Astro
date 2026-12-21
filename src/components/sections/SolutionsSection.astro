@@ -1,0 +1,115 @@
+---
+import { SOLUTIONS } from '../../data/solutions';
+---
+
+<section class="section-band" id="solutions">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 03 · 12 Core Solution Pillars</div>
+        <h2 class="h2-section">Enterprise IT Solutions Hub</h2>
+      </div>
+      <div style="display:grid;gap:14px;justify-items:start;">
+        <p class="lead">
+          Deeply engineered infrastructure across Zero Trust cyber security, data centers, industrial IoT, structured fiber cabling, unified comms, AV boardrooms, and proactive managed operations.
+        </p>
+        <a href="/solutions/" class="btn tertiary">Explore all 12 dedicated solution pages &rarr;</a>
+      </div>
+    </div>
+
+    <div class="sol-grid">
+      {SOLUTIONS.map((sol) => (
+        <a href={`/solutions/${sol.slug}/`} class="card sol-card">
+          <div class="sol-top">
+            <span class="mono sol-idx">{sol.index}</span>
+            <span class="tag">{sol.category}</span>
+          </div>
+          <h3 class="h3-card">{sol.title}</h3>
+          <p class="muted-sm">{sol.summary}</p>
+          <div class="sol-topics">
+            {sol.subTopics.slice(0, 3).map((t) => <span>{t}</span>)}
+          </div>
+          <div class="sol-foot mono">
+            <span>{sol.partners.slice(0, 3).join(' · ')}</span>
+            <strong>Open &rarr;</strong>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sol-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 1024px) {
+    .sol-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sol-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sol-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--color-surface);
+  }
+
+  .sol-card:hover {
+    border-color: var(--color-brand);
+  }
+
+  .sol-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sol-idx {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-brand);
+  }
+
+  .sol-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .sol-topics span {
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--color-surface-subtle);
+    color: var(--color-text-secondary);
+  }
+
+  .sol-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+
+  .sol-foot strong {
+    color: var(--color-brand);
+    white-space: nowrap;
+  }
+</style>

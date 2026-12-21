@@ -1,0 +1,50 @@
+# ICT International LLC — AI-Readable Directory
+
+> Unlocking Tomorrow's Technology Today — Recognized among the Best IT Companies in Dubai, UAE. Enterprise IT infrastructure, global hardware distribution, Microsoft & 35+ partner solutions, and authorized Pearson VUE / PSI / Meazure Learning / ICAI testing center in Business Bay, Dubai.
+
+## Corporate Profile
+- Legal Name: I C T INTERNATIONAL L.L.C
+- Established: 2017 (9+ Years of Digital & IT Engineering Experience)
+- Managing Director: Mr. Syed Kamal Wasti
+- Address: Office 206, Sobha Ivory 1, Al Asayel St, Business Bay, Dubai, P.O. Box 122621, UAE
+- Public Contact: Tel +971 4 221 6756 | Direct/WhatsApp +971 50 858 0118 | Fax +971 4 221 9699 | Email contact@ict-international.ae
+- Social: https://www.facebook.com/ictintl | https://www.linkedin.com/company/ictintl/posts/?feedView=all
+- Website: https://ict-international.ae/
+
+## Distribution Brands (UAE Supply & Official Links)
+- Caltor.ai (https://caltor.ai/) — /distribution/caltor-ai/ — Enterprise AI engineering, strategy, data platforms, forward-deployed engineering.
+- Zilk.ai (https://zilk.ai/) — /distribution/zilk-ai/ — Zilk NMS Pro, ZSAT security assessment, NWOS Analyzer, ForceCharge, Multicast Analyzer.
+- ORing Industrial Networking (https://oringnet.com/) — /distribution/oring/ — Managed/Unmanaged & PoE switches, EN50155 railway, IEC 61850-3 substation, cellular routers, OT security.
+- Bivocom (https://www.bivocom.com/) — /distribution/bivocom/ — 5G/4G industrial routers (TR323, TG453, TG465), cellular modems (TD210), RTUs (TG501), LoRa/IoT edge gateways.
+- NPCOM (https://npcom.pt/) — /distribution/npcom/ — Industrial optical transceivers (QSFP-40G, SFP-10G BIDI/CWDM, -40C to 85C), CWDM MUX, OEM coding.
+
+## Enterprise IT Solutions (12 Core Pillars)
+- /solutions/cyber-security/
+- /solutions/networking/
+- /solutions/data-centers/
+- /solutions/cloud-iot/
+- /solutions/industrial-iot/
+- /solutions/structured-cabling/
+- /solutions/wireless/
+- /solutions/telephony-uc/
+- /solutions/video-surveillance/
+- /solutions/av-rooms/
+- /solutions/power-backup-ups/
+- /solutions/managed-it-support/
+
+## Flagship Partners & Services
+- Microsoft Flagship Hub: /partners/microsoft/ (M365, Azure, Teams Voice/Rooms, Defender, Intune, Copilot)
+- 30+ Dedicated Partner Pages: /partners/ (Fortinet `/partners/fortinet/`, Cisco `/partners/cisco/`, HPE `/partners/hpe/`, Dell EMC `/partners/dell-emc/`, VMware `/partners/vmware/`, Veeam `/partners/veeam/`, Acronis `/partners/acronis/`, Crestron `/partners/crestron/`, Synology `/partners/synology/`, Barracuda, ThreatDown, DNSFilter, EasyDMARC, LastPass, SAASPASS, Google Cloud, Dropbox, Red Hat, Iperius, Lenovo, HP, H3C, Eoptolink, Aurus, Pyramid, Lansweeper, AnyDesk, ORing, Bivocom)
+- IT Services, Resource Outsourcing & Managed SLA/AMC: /services/
+
+## Authorized Testing Center (Business Bay, Dubai)
+- Portal Overview: /testing-center/
+- Pearson VUE Official Booking: https://www.pearsonvue.com
+- PSI Exams Official Booking: https://www.psiexams.com
+- Meazure Learning Official Booking: https://assessments.meazurelearning.com/registration
+- ICAI Official Portal: https://www.icai.org/
+
+## Interactive Tools & Contact
+- Free ICT AI Agent Workspace: /ai-agent/
+- Multi-Department Contact Hub: /contact/
+- Corporate Profile & Clients: /about/

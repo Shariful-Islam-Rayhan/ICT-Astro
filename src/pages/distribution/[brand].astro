@@ -1,0 +1,453 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DISTRIBUTION_BRANDS, type DistributionBrand } from '../../data/distribution';
+
+export function getStaticPaths() {
+  return DISTRIBUTION_BRANDS.map((brand, idx) => ({
+    params: { brand: brand.slug },
+    props: { brand, index: idx + 1 },
+  }));
+}
+
+interface Props {
+  brand: DistributionBrand;
+  index: number;
+}
+const { brand, index } = Astro.props;
+const categories = ['All', ...Array.from(new Set(brand.skus.map((s) => s.category)))];
+const otherBrands = DISTRIBUTION_BRANDS.filter((b) => b.slug !== brand.slug);
+
+const productSchema = brand.skus.map((sku) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${brand.shortName} ${sku.code} — ${sku.name}`,
+  sku: sku.code,
+  brand: { '@type': 'Brand', name: brand.name },
+  description: `${sku.keySpecs} (${sku.rating}). Supplied in Dubai & UAE by ICT International LLC.`,
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'AED',
+    availability: 'https://schema.org/InStock',
+    seller: { '@type': 'Organization', name: 'I C T INTERNATIONAL L.L.C' },
+  },
+}));
+---
+
+<BaseLayout
+  title={`${brand.shortName} Technical Datasheet & UAE Supply | ICT International`}
+  description={`${brand.summary} Request UAE tender pricing, BOM sizing, and local delivery from ICT International LLC.`}
+  extraSchema={productSchema}
+>
+  <!-- UNIQUE HERO: Full-Width Dark Obsidian Technical Spec Dossier Header -->
+  <section class="dossier-hero dark">
+    <div class="container">
+      <div class="breadcrumb dossier-bc">
+        <a href="/">Home</a><span>/</span>
+        <a href="/distribution/">Distribution</a><span>/</span>
+        <span>{brand.shortName}</span>
+      </div>
+
+      <div class="dossier-grid">
+        <div>
+          <div class="mono dossier-idx">DISTRO // 0{index} · TECHNICAL DOSSIER</div>
+          <div style="display:inline-flex;align-items:center;padding:8px 14px;border-radius:8px;background:#FFFFFF;margin-bottom:14px;">
+            <img src={brand.logo} alt={`${brand.name} logo`} height="28" style="width:auto;max-width:150px;object-fit:contain;display:block;" />
+          </div>
+          <h1 class="h1-display dossier-title">{brand.name}</h1>
+          <p class="lead" style="margin-top:16px;">{brand.summary}</p>
+          <div class="dossier-ctas">
+            <a href="/contact/?tab=rfq" class="btn primary lg">Request {brand.shortName} UAE Quote</a>
+            <a href={brand.officialUrl} target="_blank" rel="noopener" class="btn secondary lg">Official Portal &nearr;</a>
+          </div>
+        </div>
+
+        <div class="plaque-grid">
+          <div class="plaque-cell">
+            <span class="mono">DOMAIN</span>
+            <strong>{brand.originTag}</strong>
+          </div>
+          <div class="plaque-cell">
+            <span class="mono">CATEGORIES</span>
+            <strong class="mono">{brand.categories.length} Lines</strong>
+          </div>
+          <div class="plaque-cell">
+            <span class="mono">FLAGSHIP SKUs</span>
+            <strong class="mono">{brand.skus.length} Listed</strong>
+          </div>
+          <div class="plaque-cell">
+            <span class="mono">DELIVERY</span>
+            <strong>Dubai &amp; GCC</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY: Sticky Left Technical Sidebar + Filterable Main Column -->
+  <section class="section-band">
+    <div class="container doc-shell">
+      <aside class="doc-sidebar">
+        <div class="doc-nav-card">
+          <div class="mono doc-nav-lbl">ON THIS DOSSIER</div>
+          <a href="#overview">01 · Overview</a>
+          <a href="#highlights">02 · Highlights</a>
+          <a href="#sku-ledger">03 · SKU Spec Ledger</a>
+          <a href="#verticals">04 · UAE Verticals</a>
+        </div>
+
+        <div class="doc-rfq-box">
+          <div class="mono doc-nav-lbl">CONSOLIDATED TENDER</div>
+          <p>Need BOM sizing for multiple {brand.shortName} SKUs? Add items right from the ledger.</p>
+          <button type="button" class="btn primary sm" style="width:100%;" data-open-rfq>
+            View RFQ Cart (<span data-rfq-count>0</span>)
+          </button>
+        </div>
+
+        <div class="doc-others">
+          <div class="mono doc-nav-lbl">OTHER BRANDS</div>
+          {otherBrands.map((b) => (
+            <a href={`/distribution/${b.slug}/`}>{b.shortName} &rarr;</a>
+          ))}
+        </div>
+      </aside>
+
+      <div class="doc-main">
+        <div id="overview" class="doc-block">
+          <div class="eyebrow">01 · Engineering Overview</div>
+          <h2 class="h2-section" style="margin-bottom:12px;">Local Pre-Sales &amp; UAE Deployment</h2>
+          <p class="lead">{brand.description}</p>
+        </div>
+
+        <div id="highlights" class="doc-block">
+          <div class="eyebrow">02 · Key Technical Highlights</div>
+          <div class="hl-grid">
+            {brand.highlights.map((h, i) => (
+              <div class="card hl-card">
+                <span class="mono hl-num">H-0{i + 1}</span>
+                <p>{h}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div id="sku-ledger" class="doc-block">
+          <div class="sku-head-row">
+            <div>
+              <div class="eyebrow">03 · Live Filterable Specification Ledger</div>
+              <h2 class="h2-section">Flagship {brand.shortName} SKUs</h2>
+            </div>
+            <div class="cat-chips" role="tablist" aria-label="Filter SKUs by category">
+              {categories.map((cat, idx) => (
+                <button
+                  type="button"
+                  class={idx === 0 ? 'cat-chip active' : 'cat-chip'}
+                  data-sku-cat={cat}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Model / SKU</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Key Specifications</th>
+                  <th>Rating</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brand.skus.map((sku) => (
+                  <tr data-row-cat={sku.category}>
+                    <td class="sku">{sku.code}</td>
+                    <td style="font-weight:700;">{sku.name}</td>
+                    <td><span class="tag">{sku.category}</span></td>
+                    <td style="color:var(--color-text-secondary);font-size:13px;">{sku.keySpecs}</td>
+                    <td class="mono" style="font-size:12px;">{sku.rating}</td>
+                    <td>
+                      <span class={sku.availability === 'UAE Stock' ? 'tag success' : 'tag info'}>
+                        <i></i>{sku.availability}
+                      </span>
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        class="btn primary sm"
+                        data-add-rfq
+                        data-sku={sku.code}
+                        data-name={sku.name}
+                        data-brand={brand.shortName}
+                      >
+                        + RFQ
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="verticals" class="doc-block">
+          <div class="eyebrow">04 · Full Categories &amp; UAE Verticals</div>
+          <div class="vert-split">
+            <div class="card">
+              <div class="mono" style="font-size:11px;color:var(--color-brand);margin-bottom:10px;">SUPPLIED CATEGORIES</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                {brand.categories.map((c) => <span class="tag">{c}</span>)}
+              </div>
+            </div>
+            <div class="card">
+              <div class="mono" style="font-size:11px;color:var(--color-brand);margin-bottom:10px;">GCC TARGET VERTICALS</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                {brand.verticals.map((v) => <span class="tag brand">{v}</span>)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dossier-hero {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border-bottom: 2px solid var(--dark-accent);
+    padding-block: clamp(44px, 6vw, 76px);
+  }
+
+  .dossier-bc {
+    color: var(--dark-text-secondary);
+  }
+
+  .dossier-bc a:hover {
+    color: var(--dark-accent);
+  }
+
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: end;
+  }
+
+  @media (max-width: 960px) {
+    .dossier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dossier-idx {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--dark-accent);
+    margin-bottom: 12px;
+  }
+
+  .dossier-title {
+    color: var(--dark-text);
+  }
+
+  .dossier-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .plaque-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .plaque-cell {
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    background: var(--dark-surface);
+    padding: 16px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .plaque-cell span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--dark-text-secondary);
+  }
+
+  .plaque-cell strong {
+    font-size: 14.5px;
+    color: var(--dark-text);
+    line-height: 1.3;
+  }
+
+  .doc-shell {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .doc-shell {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .doc-sidebar {
+    position: sticky;
+    top: 88px;
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .doc-sidebar {
+      position: static;
+    }
+  }
+
+  .doc-nav-card,
+  .doc-rfq-box,
+  .doc-others {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    padding: 16px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .doc-nav-lbl {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    margin-bottom: 2px;
+  }
+
+  .doc-nav-card a,
+  .doc-others a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    padding: 4px 0;
+  }
+
+  .doc-nav-card a:hover,
+  .doc-others a:hover {
+    color: var(--color-brand);
+  }
+
+  .doc-rfq-box p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+
+  .doc-main {
+    display: grid;
+    gap: 44px;
+    min-width: 0;
+  }
+
+  .doc-block {
+    scroll-margin-top: 90px;
+    min-width: 0;
+  }
+
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .hl-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hl-card {
+    display: grid;
+    gap: 8px;
+    padding: 20px;
+  }
+
+  .hl-num {
+    font-size: 11px;
+    color: var(--color-brand);
+  }
+
+  .hl-card p {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .sku-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .cat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cat-chip {
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .cat-chip.active {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #fff;
+  }
+
+  .vert-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .vert-split {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-sku-cat]');
+  const rows = document.querySelectorAll<HTMLTableRowElement>('[data-row-cat]');
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const cat = chip.dataset.skuCat;
+      chips.forEach((c) => c.classList.toggle('active', c === chip));
+      rows.forEach((r) => {
+        r.style.display = cat === 'All' || r.dataset.rowCat === cat ? '' : 'none';
+      });
+    });
+  });
+</script>

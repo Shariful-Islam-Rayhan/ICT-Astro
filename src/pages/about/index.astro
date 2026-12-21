@@ -1,0 +1,477 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COMPANY, CORE_PRACTICES, CLIENTS, WORKFLOW_STEPS } from '../../data/company';
+
+const milestones = [
+  { year: '2017', title: 'Founded in Business Bay, Dubai', desc: 'Established I C T INTERNATIONAL L.L.C to deliver reliable IT solutions, hardware distribution, and value-added technology services across the UAE.' },
+  { year: `${COMPANY.experienceYears} Yrs`, title: 'Digital Experience & Growth', desc: 'Expanded into managed SLAs, resource outsourcing, cloud migrations, and enterprise cybersecurity across regional industries.' },
+  { year: '35+', title: 'Global Vendor Ecosystem', desc: 'Built authorized partnerships spanning Microsoft, Cisco, Fortinet, HPE, Dell EMC, plus Caltor, Zilk, ORing, Bivocom & NPCOM.' },
+  { year: '2027', title: 'Testing Center & AI-Ready Portal', desc: 'Authorized Pearson VUE / PSI / Meazure / ICAI exam delivery paired with our modern AI-assisted enterprise platform.' },
+];
+
+const pillars = [
+  { code: '01', name: 'Distribution', desc: 'Direct UAE sourcing for Caltor.ai, Zilk.ai, ORing, Bivocom & NPCOM.' },
+  { code: '02', name: 'VAR Reseller', desc: '35+ global enterprise brands licensed, supplied & supported locally.' },
+  { code: '03', name: 'IT Services', desc: 'Turnkey rollouts, custom SLAs, 24/7 support & resource outsourcing.' },
+  { code: '04', name: 'IT Solutions', desc: '12 engineered pillars covering security, networking, cloud & OT.' },
+  { code: '05', name: 'Testing Center', desc: 'Official Pearson VUE, PSI Exams, Meazure Learning & ICAI exam site.' },
+];
+---
+
+<BaseLayout
+  title={`About ${COMPANY.shortName} LLC — One of the Best IT Companies in Dubai | Since ${COMPANY.foundedYear}`}
+  description={`Discover why enterprises rank ${COMPANY.shortName} among the best IT companies in Dubai. ${COMPANY.experienceLabel}, 35+ partners, 30+ major clients, and authorized testing in Business Bay.`}
+>
+  <!-- UNIQUE HERO: Asymmetric Manifesto + Vertical Chronological Milestone Spine -->
+  <section class="about-hero">
+    <div class="container ab-hero-grid">
+      <div>
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>About</span></div>
+        <div class="eyebrow">{COMPANY.motto}</div>
+        <h1 class="h1-display">Engineered in Dubai.<br />Trusted since {COMPANY.foundedYear}.</h1>
+        <p class="lead" style="margin-top:18px;">
+          {COMPANY.shortName} is an IT services provider and experienced value-added reseller recognized among the <strong>best IT companies in Dubai</strong> for end-to-end reliability across technology solutions, hardware distribution, software licensing, and authorized certification testing.
+        </p>
+        <div class="ab-badges mono">
+          <span>{COMPANY.registeredLabel}</span>
+          <span>{COMPANY.experienceYears} Years Experience</span>
+          <span>Business Bay, Dubai</span>
+          <span>35+ Partners</span>
+          <span>30+ Enterprise Clients</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+          <a href="/contact/" class="btn primary lg">Contact Us</a>
+          <a href="/solutions/" class="btn secondary lg">Explore 12 Solutions</a>
+        </div>
+      </div>
+
+      <div class="spine-wrap">
+        {milestones.map((m) => (
+          <div class="spine-item">
+            <div class="mono spine-yr">{m.year}</div>
+            <div>
+              <strong>{m.title}</strong>
+              <p>{m.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Core Business Pillars Strip -->
+  <section class="pillars-strip">
+    <div class="container ps-grid">
+      {pillars.map((p) => (
+        <div class="ps-cell">
+          <span class="mono">{p.code}</span>
+          <strong>{p.name}</strong>
+          <p>{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Split Mission/Vision + Leadership Quote -->
+  <section class="section-band surface">
+    <div class="container ab-split">
+      <div class="mv-stack">
+        <div class="card">
+          <div class="eyebrow">Core Mission</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Reliable IT Excellence: From Concept to Execution</h2>
+          <p class="muted">{COMPANY.mission}</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Strategic Vision</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Empowering Digital Transformation in the UAE</h2>
+          <p class="muted">{COMPANY.vision}</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Why ICT International</div>
+          <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Accountable Partnership — Not Generic Agencies</h2>
+          <p class="muted">
+            From industrial substations requiring -40°C ~ 75°C networking to corporate towers deploying Microsoft 365, Fortinet NGFWs, and Crestron boardrooms, one dedicated Dubai engineering team owns architecture, supply, commissioning, and post-launch SLA support.
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="md-quote">
+        <div class="mono md-kicker">EXECUTIVE COMMITMENT · {COMPANY.slogan.toUpperCase()}</div>
+        <p>&ldquo;{COMPANY.leadershipQuote}&rdquo;</p>
+        <div class="mq-details">
+          <div>
+            <span class="mono">HEADQUARTERS</span>
+            <strong>{COMPANY.office}, {COMPANY.district}</strong>
+          </div>
+          <div>
+            <span class="mono">DIRECT CONTACT</span>
+            <strong><a href={COMPANY.telHref}>{COMPANY.tel}</a> · <a href={COMPANY.emailHref}>{COMPANY.email}</a></strong>
+          </div>
+          <div>
+            <span class="mono">SALES &amp; QUOTATIONS</span>
+            <strong><a href={COMPANY.salesEmailHref} style="color:var(--color-brand);">{COMPANY.salesEmail}</a> · <a href="https://wa.me/971521246594" target="_blank" rel="noopener">+971 52 124 6594</a></strong>
+          </div>
+        </div>
+        <footer>
+          <strong>{COMPANY.managingDirector}</strong>
+          <span>Managing Director · {COMPANY.legalName}</span>
+        </footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 5-Step Delivery Process -->
+  <section class="section-band subtle">
+    <div class="container">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="h2-section" style="margin-bottom:22px;">From Discovery to 24/7 SLA Support</h2>
+      <div class="ab-wf-grid">
+        {WORKFLOW_STEPS.map((w) => (
+          <div class="card" style="display:grid;gap:6px;">
+            <span class="mono" style="font-size:12px;color:var(--color-brand);">{w.step}</span>
+            <strong style="font-size:17px;">{w.title}</strong>
+            <p class="muted-sm">{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3x3 Numbered Core Capabilities Grid -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">Full-Stack Capabilities</div>
+      <h2 class="h2-section" style="margin-bottom:22px;">9 Core Technology Practices</h2>
+      <div class="prac-9">
+        {CORE_PRACTICES.map((act, i) => (
+          <div class="prac-tile">
+            <span class="mono">PRAC 0{i + 1}</span>
+            <strong>{act}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Enterprise Client Logo Wall (30 Real Logos on crisp light tiles) -->
+  <section class="section-band dark">
+    <div class="container">
+      <div class="eyebrow">Our Clients · {CLIENTS.length} Organizations</div>
+      <h2 class="h2-section" style="margin-bottom:24px;">Trusted Across Energy, Banking, Transport &amp; Enterprise</h2>
+      <div class="dark-clients">
+        {CLIENTS.map((c) => (
+          <div class="dc-cell">
+            <div class="dc-logo-wrap">
+              <img src={c.logo} alt={`${c.name} logo`} loading="lazy" decoding="async" />
+            </div>
+            <strong>{c.name}</strong>
+            <span>{c.sector}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(44px, 6vw, 76px);
+  }
+
+  .ab-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .ab-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ab-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+    font-size: 11px;
+  }
+
+  .ab-badges span {
+    padding: 6px 10px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .spine-wrap {
+    border-left: 2px solid var(--color-brand);
+    padding-left: 24px;
+    display: grid;
+    gap: 22px;
+  }
+
+  .spine-item {
+    position: relative;
+    display: grid;
+    gap: 4px;
+  }
+
+  .spine-item::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    background: var(--color-brand);
+    border: 2px solid var(--color-bg);
+  }
+
+  .spine-yr {
+    font-size: 12px;
+    color: var(--color-brand);
+    letter-spacing: 0.06em;
+  }
+
+  .spine-item strong {
+    font-size: 17px;
+    display: block;
+  }
+
+  .spine-item p {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .pillars-strip {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border-bottom: 2px solid var(--dark-accent);
+  }
+
+  .ps-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  @media (max-width: 960px) {
+    .ps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ps-cell {
+    padding: 22px 18px;
+    border-right: 1px solid var(--dark-line);
+    display: grid;
+    gap: 4px;
+  }
+
+  .ps-cell:last-child {
+    border-right: 0;
+  }
+
+  .ps-cell span {
+    font-size: 10.5px;
+    color: var(--dark-accent);
+  }
+
+  .ps-cell strong {
+    font-size: 17px;
+  }
+
+  .ps-cell p {
+    font-size: 12px;
+    color: var(--dark-text-secondary);
+    line-height: 1.4;
+  }
+
+  .ab-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 920px) {
+    .ab-split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .mv-stack {
+    display: grid;
+    gap: 16px;
+  }
+
+  .md-quote {
+    margin: 0;
+    border: 1.5px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    background: var(--color-brand-soft);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .md-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .md-quote p {
+    font-size: clamp(22px, 2.3vw, 28px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .mq-details {
+    display: grid;
+    gap: 10px;
+    padding-block: 14px;
+    border-block: 1px solid color-mix(in srgb, var(--color-brand) 25%, transparent);
+    font-size: 13.5px;
+  }
+
+  .mq-details span {
+    display: block;
+    font-size: 10px;
+    color: var(--color-brand);
+    margin-bottom: 2px;
+  }
+
+  .md-quote footer strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  .md-quote footer span {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  .ab-wf-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .ab-wf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .ab-wf-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .prac-9 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .prac-9 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .prac-9 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .prac-tile {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .prac-tile span {
+    font-size: 11px;
+    color: var(--color-brand);
+  }
+
+  .prac-tile strong {
+    font-size: 15.5px;
+    line-height: 1.35;
+  }
+
+  .dark-clients {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 1020px) {
+    .dark-clients {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dark-clients {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .dc-cell {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    display: grid;
+    gap: 6px;
+    text-align: center;
+  }
+
+  .dc-logo-wrap {
+    height: 52px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    display: grid;
+    place-items: center;
+    padding: 6px 10px;
+  }
+
+  .dc-logo-wrap img {
+    max-width: 100%;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .dc-cell strong {
+    font-size: 12.5px;
+  }
+
+  .dc-cell span {
+    font-size: 10.5px;
+    color: var(--dark-text-secondary);
+  }
+</style>

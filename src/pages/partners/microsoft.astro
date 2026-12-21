@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MICROSOFT_PILLARS } from '../../data/partners';
+
+const waves = [
+  {
+    sku: 'MS-WAVE-SME',
+    tier: 'WAVE 01 · SME',
+    title: 'Business Premium',
+    desc: 'Best for 10–150 user Dubai offices needing Exchange Online, Teams, Defender Business & Intune in one license.',
+    items: ['Microsoft 365 Business Premium', 'DKIM / DMARC / Anti-Phishing', 'Conditional Access MFA', 'Intune Autopilot Setup'],
+  },
+  {
+    sku: 'MS-WAVE-ENT',
+    tier: 'WAVE 02 · ENTERPRISE',
+    title: 'Enterprise E3 / E5',
+    desc: 'Built for multi-branch corporate groups demanding compliance archiving, Defender XDR, Voice & Azure hybrid identity.',
+    items: ['M365 E3 / E5 Architecture', 'Teams Direct Routing Voice', 'Azure Hybrid AD & Backup', 'Purview DLP & Retention'],
+    featured: true,
+  },
+  {
+    sku: 'MS-WAVE-AI',
+    tier: 'WAVE 03 · COPILOT AI',
+    title: 'Copilot & Zero Trust',
+    desc: 'Secure your SharePoint permissions, classify sensitive UAE records, and roll out Microsoft 365 Copilot with confidence.',
+    items: ['Permission Hygiene Audit', 'Sensitivity Labels & DLP', 'Copilot Pilot Rollout', 'Executive Adoption Training'],
+  },
+];
+---
+
+<BaseLayout
+  title="Microsoft 365, Azure, Teams, Defender & Copilot Partner Dubai | ICT International"
+  description="Full-stack Microsoft services in Dubai & UAE: licensing, Exchange Online migration, Teams Voice & Rooms, Azure infrastructure, Defender security, Intune MDM, and Copilot readiness."
+>
+  <!-- UNIQUE HERO: Light Framed 2-Column Cloud Bento Hero w/ 2x2 Highlight Tiles -->
+  <section class="ms-bento-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/partners/">Partners</a><span>/</span>
+        <span>Microsoft Ecosystem</span>
+      </div>
+
+      <div class="ms-hero-box">
+        <div class="msh-left">
+          <span class="tag brand"><i></i>FLAGSHIP CLOUD PRACTICE</span>
+          <h1 class="h1-display">Microsoft cloud,<br />secured end to end.</h1>
+          <p class="lead">
+            From zero-downtime Exchange Online cutovers to Defender XDR, Intune device governance, Teams Rooms AV, and Copilot AI readiness across the UAE.
+          </p>
+          <div class="ms-badge-strip mono">
+            <span>M365</span><span>Azure</span><span>Teams</span><span>Defender</span><span>Intune</span><span>Copilot</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
+            <button type="button" class="btn primary lg" data-add-rfq data-sku="MS-365-FULL" data-name="Microsoft 365 / Azure / Security Scope" data-brand="Microsoft">
+              + Add Microsoft Scope
+            </button>
+            <a href="#waves" class="btn secondary lg">Compare Migration Waves</a>
+          </div>
+        </div>
+
+        <div class="msh-tiles">
+          <div class="ms-tile soft">
+            <span class="mono">CUTOVER</span>
+            <strong>Zero Downtime</strong>
+            <p>Pre-staged delta sync for mailboxes &amp; SharePoint.</p>
+          </div>
+          <div class="ms-tile">
+            <span class="mono">SECURITY</span>
+            <strong>Secure Score Uplift</strong>
+            <p>MFA, Defender XDR &amp; Conditional Access hardening.</p>
+          </div>
+          <div class="ms-tile">
+            <span class="mono">COLLABORATION</span>
+            <strong>Teams Voice + MTR</strong>
+            <p>Direct Routing SIP &amp; one-touch boardroom rooms.</p>
+          </div>
+          <div class="ms-tile soft">
+            <span class="mono">AI READY</span>
+            <strong>Copilot Governance</strong>
+            <p>Purview labels &amp; permission hygiene before rollout.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staggered Asymmetric 6-Pillar Bento Grid -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">6 Core Microsoft Capabilities</div>
+          <h2 class="h2-section">Full Tenant Lifecycle Coverage</h2>
+        </div>
+        <p class="lead">Every pillar delivered directly by Dubai-based Microsoft engineers with clear runbooks and post-launch support.</p>
+      </div>
+
+      <div class="stagger-grid">
+        {MICROSOFT_PILLARS.map((p, i) => (
+          <article class={i % 4 === 0 || i % 4 === 3 ? 'st-card wide' : 'st-card narrow'}>
+            <div class="mono st-code">{p.code}</div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <button
+              type="button"
+              class="btn tertiary"
+              style="justify-self:start;margin-top:auto;"
+              data-add-rfq
+              data-sku={p.code}
+              data-name={p.title}
+              data-brand="Microsoft"
+            >
+              + Add {p.code} to RFQ &rarr;
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Migration Wave Comparison Matrix -->
+  <section class="section-band subtle" id="waves">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Deployment Packages</div>
+          <h2 class="h2-section">Choose Your Microsoft Wave</h2>
+        </div>
+        <p class="lead">Modular scope tailored to seat count, hybrid AD complexity, and UAE compliance priorities.</p>
+      </div>
+
+      <div class="wave-grid">
+        {waves.map((w) => (
+          <article class={w.featured ? 'wave-card featured' : 'wave-card'}>
+            <div class="mono w-tier">{w.tier}</div>
+            <h3>{w.title}</h3>
+            <p class="muted-sm">{w.desc}</p>
+            <ul>
+              {w.items.map((it) => <li>{it}</li>)}
+            </ul>
+            <button
+              type="button"
+              class={w.featured ? 'btn primary' : 'btn secondary'}
+              style="width:100%;margin-top:auto;"
+              data-add-rfq
+              data-sku={w.sku}
+              data-name={`Microsoft ${w.title}`}
+              data-brand="Microsoft"
+            >
+              + Add {w.title} to RFQ
+            </button>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ms-bento-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(32px, 5vw, 60px);
+  }
+
+  .ms-hero-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 3.6vw, 44px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 4vw, 44px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .ms-hero-box {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .msh-left {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .ms-badge-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .ms-badge-strip span {
+    padding: 4px 9px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 4px;
+    background: var(--color-bg);
+  }
+
+  .msh-tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 520px) {
+    .msh-tiles {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ms-tile {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    background: var(--color-bg);
+    display: grid;
+    gap: 6px;
+  }
+
+  .ms-tile.soft {
+    background: var(--color-brand-soft);
+    border-color: var(--color-brand);
+  }
+
+  .ms-tile span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .ms-tile strong {
+    font-size: 17px;
+  }
+
+  .ms-tile p {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+
+  .stagger-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .st-card {
+    grid-column: span 6;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 200px;
+  }
+
+  .st-card.wide {
+    grid-column: span 7;
+    background: var(--color-surface);
+    border-color: var(--color-line-strong);
+  }
+
+  .st-card.narrow {
+    grid-column: span 5;
+  }
+
+  @media (max-width: 900px) {
+    .st-card,
+    .st-card.wide,
+    .st-card.narrow {
+      grid-column: span 12;
+    }
+  }
+
+  .st-code {
+    font-size: 11.5px;
+    color: var(--color-brand);
+  }
+
+  .st-card h3 {
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .st-card p {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .wave-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 920px) {
+    .wave-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wave-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .wave-card.featured {
+    border: 2px solid var(--color-brand);
+    background: var(--color-bg);
+  }
+
+  .w-tier {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .wave-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .wave-card ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+</style>

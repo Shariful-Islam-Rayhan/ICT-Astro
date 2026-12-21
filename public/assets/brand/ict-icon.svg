@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 550" width="854" height="550" role="img" aria-label="ICT International Logo Mark">
+  <defs>
+    <clipPath id="ict-left-clip"><path d="M 480 7 L 174 7 L 159 11 L 149 17 L 139 27 L 117 63 L 16 213 L 9 226 L 6 240 L 6 310 L 9 323 L 14 334 L 41 372 L 52 393 L 138 521 L 158 538 L 172 542 L 259 542 L 321 450 L 220 448 L 205 442 L 195 434 L 102 297 L 98 284 L 97 271 L 105 245 L 182 132 L 201 110 L 221 101 L 416 101 L 423 94 Z"/></clipPath>
+    <clipPath id="ict-right-clip"><path d="M 699 14 L 679 7 L 599 6 L 578 34 L 535 100 L 629 101 L 652 110 L 665 124 L 750 249 L 755 267 L 755 282 L 746 305 L 669 419 L 652 439 L 641 445 L 624 449 L 441 449 L 379 542 L 682 542 L 692 539 L 708 529 L 715 521 L 843 326 L 846 315 L 846 236 L 842 222 L 711 24 Z"/></clipPath>
+
+    <!-- Left bracket upper/outer arm: deep forest at bend -> bright lime at top tip -->
+    <linearGradient id="ict-lg-left-main" x1="6%" y1="62%" x2="88%" y2="8%">
+      <stop offset="0%" stop-color="#075B2B"/>
+      <stop offset="30%" stop-color="#0B8936"/>
+      <stop offset="68%" stop-color="#43B522"/>
+      <stop offset="100%" stop-color="#6DD114"/>
+    </linearGradient>
+
+    <!-- Left bracket lower folded ribbon: luminous lime crease -> rich emerald toward cut tip -->
+    <linearGradient id="ict-lg-left-fold" x1="10%" y1="54%" x2="72%" y2="96%">
+      <stop offset="0%" stop-color="#76DB12"/>
+      <stop offset="46%" stop-color="#4FC21E"/>
+      <stop offset="100%" stop-color="#1E962E"/>
+    </linearGradient>
+
+    <!-- Right bracket upper/outer arm: bright lime at top tip -> deep forest at outer right -->
+    <linearGradient id="ict-lg-right-main" x1="58%" y1="6%" x2="94%" y2="62%">
+      <stop offset="0%" stop-color="#68D015"/>
+      <stop offset="40%" stop-color="#2BA725"/>
+      <stop offset="76%" stop-color="#0A8334"/>
+      <stop offset="100%" stop-color="#065A2B"/>
+    </linearGradient>
+
+    <!-- Right bracket lower folded ribbon: deep emerald at bottom-left tip -> luminous lime at right crease -->
+    <linearGradient id="ict-lg-right-fold" x1="28%" y1="96%" x2="90%" y2="54%">
+      <stop offset="0%" stop-color="#1D942E"/>
+      <stop offset="50%" stop-color="#4DC01E"/>
+      <stop offset="100%" stop-color="#74DA14"/>
+    </linearGradient>
+
+    <!-- Center dual-node dumbbell: luminous lime left -> deep green right -->
+    <linearGradient id="ict-lg-node" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#72D914"/>
+      <stop offset="52%" stop-color="#3CAD22"/>
+      <stop offset="100%" stop-color="#0B7B32"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left split hexagon bracket with 3D curved ribbon fold -->
+  <g clip-path="url(#ict-left-clip)">
+    <path d="M 480 7 L 174 7 L 159 11 L 149 17 L 139 27 L 117 63 L 16 213 L 9 226 L 6 240 L 6 310 L 9 323 L 14 334 L 41 372 L 52 393 L 138 521 L 158 538 L 172 542 L 259 542 L 321 450 L 220 448 L 205 442 L 195 434 L 102 297 L 98 284 L 97 271 L 105 245 L 182 132 L 201 110 L 221 101 L 416 101 L 423 94 Z" fill="url(#ict-lg-left-main)"/>
+    <path d="M 98 258 C 84 282, 54 322, 46 338 C 39 352, 39 368, 44 380 L 155 550 L 330 550 L 330 425 L 205 425 L 118 258 Z" fill="url(#ict-lg-left-fold)"/>
+  </g>
+
+  <!-- Right split hexagon bracket with symmetric 3D curved ribbon fold -->
+  <g clip-path="url(#ict-right-clip)">
+    <path d="M 699 14 L 679 7 L 599 6 L 578 34 L 535 100 L 629 101 L 652 110 L 665 124 L 750 249 L 755 267 L 755 282 L 746 305 L 669 419 L 652 439 L 641 445 L 624 449 L 441 449 L 379 542 L 682 542 L 692 539 L 708 529 L 715 521 L 843 326 L 846 315 L 846 236 L 842 222 L 711 24 Z" fill="url(#ict-lg-right-main)"/>
+    <path d="M 756 258 C 770 282, 800 322, 808 338 C 815 352, 815 368, 810 380 L 699 550 L 370 550 L 370 425 L 649 425 L 736 258 Z" fill="url(#ict-lg-right-fold)"/>
+  </g>
+
+  <!-- Center connected dual-node link -->
+  <path d="M 352.6 263 L 501.4 263 A 50 50 0 1 1 501.4 286 L 352.6 286 A 50 50 0 1 1 352.6 263 Z" fill="url(#ict-lg-node)"/>
+</svg>

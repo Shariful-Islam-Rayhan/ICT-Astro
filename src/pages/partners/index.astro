@@ -1,0 +1,311 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../data/partners';
+import { DISTRIBUTION_BRANDS } from '../../data/distribution';
+
+const allVendors = [
+  ...PARTNER_GROUPS.flatMap((g) =>
+    g.vendors.map((v) => ({
+      ...v,
+      group: g.group,
+      href: v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`,
+    }))
+  ),
+  ...DISTRIBUTION_BRANDS.map((b) => ({ name: b.shortName, slug: b.slug, focus: b.originTag, group: 'Distribution Brands', href: `/distribution/${b.slug}/`, logo: b.logo })),
+];
+const groupKeys = ['All', ...PARTNER_GROUPS.map((g) => g.group), 'Distribution Brands'];
+---
+
+<BaseLayout
+  title={`${TOTAL_PARTNER_COUNT}+ Technology Partners & Microsoft Hub | ICT International LLC Dubai`}
+  description="Search ICT International LLC's 30+ partner vendor ecosystems: Microsoft, Fortinet, Cisco, Meraki, HPE, Dell EMC, Fujitsu, ESET, UniFi, Veeam, VMware, Acronis, Synology, and 5 distribution brands."
+>
+  <!-- UNIQUE HERO: Live Search Controls + Tiered Partner Ecosystem SVG Diagram -->
+  <section class="part-hero">
+    <div class="container ph-grid">
+      <div>
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Partners</span></div>
+        <div class="eyebrow">{TOTAL_PARTNER_COUNT}+ Certified Global Ecosystems</div>
+        <h1 class="h1-display">Search our entire<br />vendor stack.</h1>
+        <p class="lead" style="margin-top:14px;">
+          Type a vendor name or technology (e.g. <em>Fortinet</em>, <em>Backup</em>, <em>Wi-Fi</em>, <em>ORing</em>) to filter licensing, supply, and deployment capabilities live.
+        </p>
+
+        <div class="ph-search-box">
+          <input
+            type="search"
+            id="vendor-search"
+            class="input"
+            placeholder="Search vendor or capability (e.g. Cisco, ESET, Backup, 5G)..."
+            aria-label="Search partners"
+          />
+          <span class="mono ph-count" id="vendor-count">{allVendors.length} shown</span>
+        </div>
+
+        <div class="ph-chips">
+          {groupKeys.map((gk, idx) => (
+            <button type="button" class={idx === 0 ? 'ph-chip active' : 'ph-chip'} data-vgrp={gk}>
+              {gk === 'Networking & Cyber Security' ? 'Security & Net' : gk === 'Cloud, Virtualization & Backup' ? 'Cloud & Backup' : gk === 'Servers, Endpoints & AV Hardware' ? 'Hardware & AV' : gk === 'Distribution Brands' ? 'Distro (5)' : gk}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="tier-diagram-wrap">
+        <div class="mono td-bar">TIERED ECOSYSTEM TOPOLOGY</div>
+        <svg viewBox="0 0 420 260" class="td-svg" aria-label="Tiered Partner Ecosystem Diagram">
+          <rect x="20" y="18" width="380" height="44" rx="6" fill="#111110" stroke="#9E1332" stroke-width="1.5" />
+          <text x="36" y="44" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="10">TIER 01 · FLAGSHIP</text>
+          <text x="176" y="44" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="13" font-weight="700">Microsoft Ecosystem (6 Pillars)</text>
+
+          <line x1="210" y1="62" x2="210" y2="82" stroke="#9E1332" stroke-width="1.5" />
+          <rect x="20" y="82" width="380" height="44" rx="6" fill="#FAE8EC" stroke="#9E1332" />
+          <text x="36" y="108" fill="#9E1332" font-family="IBM Plex Mono, monospace" font-size="10">TIER 02 · DISTRO</text>
+          <text x="166" y="108" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12.5" font-weight="700">ORing · Bivocom · NPCOM · Zilk · Caltor</text>
+
+          <line x1="210" y1="126" x2="210" y2="146" stroke="#C9C9B2" stroke-width="1.5" />
+          <rect x="20" y="146" width="182" height="44" rx="6" fill="#FFFFFF" stroke="#1A1A1A" />
+          <text x="34" y="172" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12" font-weight="700">Security &amp; Networking (11)</text>
+          <rect x="218" y="146" width="182" height="44" rx="6" fill="#FFFFFF" stroke="#1A1A1A" />
+          <text x="234" y="172" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12" font-weight="700">Cloud &amp; Backup (8)</text>
+
+          <rect x="20" y="202" width="380" height="42" rx="6" fill="#F2F2E0" stroke="#C9C9B2" />
+          <text x="36" y="227" fill="#4D4D45" font-family="IBM Plex Mono, monospace" font-size="10">TIER 04 · COMPUTE &amp; AV</text>
+          <text x="192" y="227" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12" font-weight="700">HPE · Dell · Lenovo · Crestron +6</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Dark Microsoft Flagship Strip -->
+  <section class="ms-dark-strip dark">
+    <div class="container ms-strip-inner">
+      <div>
+        <span class="tag brand"><i></i>FLAGSHIP PRACTICE</span>
+        <h2>Microsoft 365, Azure, Teams Voice, Defender &amp; Copilot</h2>
+        <p class="muted-sm">{MICROSOFT_PILLARS.map((p) => p.title.split(' ')[0] + ' ' + p.title.split(' ')[1]).join(' · ')}</p>
+      </div>
+      <a href="/partners/microsoft/" class="btn primary lg">Open Microsoft Hub &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Live-Filtered Architectural Vendor Ledger -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="vendor-ledger" id="vendor-ledger">
+        {allVendors.map((v) => (
+          <div class="vl-row" data-vname={`${v.name} ${v.focus} ${v.group}`.toLowerCase()} data-vcat={v.group}>
+            <div class="vl-name" style="display:flex;align-items:center;gap:14px;">
+              <div style="width:92px;height:38px;display:grid;place-items:center;border:1px solid var(--color-line);border-radius:6px;background:#FFFFFF;padding:4px 8px;flex:none;">
+                {v.logo ? (
+                  <img src={v.logo} alt={`${v.name} logo`} style="max-width:76px;max-height:26px;width:auto;height:auto;object-fit:contain;" loading="lazy" />
+                ) : (
+                  <span class="mono" style="font-size:10px;color:var(--color-brand);">{v.name.slice(0, 6)}</span>
+                )}
+              </div>
+              <div>
+                <strong>{v.name}</strong>
+                <span class="mono vl-grp">{v.group}</span>
+              </div>
+            </div>
+            <div class="vl-focus">{v.focus}</div>
+            <div class="vl-action" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href={v.href} class="btn secondary sm">View Page &rarr;</a>
+              <button
+                type="button"
+                class="btn primary sm"
+                data-add-rfq
+                data-sku={`PARTNER-${v.name.toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`}
+                data-name={`${v.name} Licensing / Hardware`}
+                data-brand={v.name}
+              >
+                + RFQ
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .part-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 68px);
+  }
+
+  .ph-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .ph-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ph-search-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 22px;
+  }
+
+  .ph-count {
+    font-size: 11.5px;
+    padding: 0 12px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-subtle);
+    white-space: nowrap;
+  }
+
+  .ph-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .ph-chip {
+    height: 30px;
+    padding: 0 11px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+  }
+
+  .ph-chip.active {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #fff;
+  }
+
+  .tier-diagram-wrap {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .td-bar {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-surface-subtle);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
+  }
+
+  .td-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--color-surface);
+  }
+
+  .ms-dark-strip {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding-block: 34px;
+    border-bottom: 2px solid var(--dark-accent);
+  }
+
+  .ms-strip-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .ms-strip-inner h2 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 800;
+    margin: 8px 0 4px;
+  }
+
+  .vendor-ledger {
+    border-top: 1.5px solid var(--color-text);
+  }
+
+  .vl-row {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.9fr) minmax(0, 1.6fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--color-line);
+    transition: background-color var(--t-micro);
+  }
+
+  .vl-row:hover {
+    background: var(--color-bg);
+  }
+
+  @media (max-width: 720px) {
+    .vl-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  .vl-name strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  .vl-grp {
+    font-size: 10.5px;
+    color: var(--color-brand);
+    text-transform: uppercase;
+  }
+
+  .vl-focus {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  const searchEl = document.getElementById('vendor-search') as HTMLInputElement | null;
+  const countEl = document.getElementById('vendor-count');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-vgrp]');
+  const rows = document.querySelectorAll<HTMLElement>('.vl-row');
+  let activeGrp = 'All';
+
+  const applyFilter = () => {
+    const q = (searchEl?.value || '').trim().toLowerCase();
+    let shown = 0;
+    rows.forEach((r) => {
+      const okGrp = activeGrp === 'All' || r.dataset.vcat === activeGrp;
+      const okQ = !q || (r.dataset.vname || '').includes(q);
+      const vis = okGrp && okQ;
+      r.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    if (countEl) countEl.textContent = `${shown} shown`;
+  };
+
+  searchEl?.addEventListener('input', applyFilter);
+  chips.forEach((c) => {
+    c.addEventListener('click', () => {
+      activeGrp = c.dataset.vgrp || 'All';
+      chips.forEach((x) => x.classList.toggle('active', x === c));
+      applyFilter();
+    });
+  });
+</script>

@@ -1,0 +1,412 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EXAM_PARTNERS, CANDIDATE_CHECKLIST } from '../../data/testingCenter';
+import { COMPANY } from '../../data/company';
+
+const steps = [
+  { n: '01', title: 'Book Online', desc: 'Reserve your date directly on Pearson VUE, PSI, Meazure Learning, or ICAI.' },
+  { n: '02', title: 'Prepare 2 IDs', desc: 'Original Emirates ID or Passport matching your exact registration spelling.' },
+  { n: '03', title: 'Arrive -30 Min', desc: 'Come to Sobha Ivory 1, Office 206, Business Bay 30 minutes early.' },
+  { n: '04', title: 'Locker Check-In', desc: 'Store phones, watches, bags & wallets inside locked candidate lockers.' },
+  { n: '05', title: 'Proctored Exam', desc: 'Take your exam in our quiet, climate-controlled Dubai testing room.' },
+];
+---
+
+<BaseLayout
+  title="Authorized Testing Center Dubai — Pearson VUE, PSI Exams, Meazure Learning & ICAI | ICT International"
+  description="Sit your Pearson VUE, PSI Exams, Meazure Learning, or ICAI certification exam in Business Bay, Dubai. Direct official booking portal links, candidate ID rules, and directions to Sobha Ivory 1."
+>
+  <!-- UNIQUE HERO: Quick-Launch Candidate Dock + Framed Exam Day Boarding Pass -->
+  <section class="tc-hero">
+    <div class="container tc-hero-grid">
+      <div class="tch-left">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Testing Center</span></div>
+        <div class="eyebrow">Authorized Exam Delivery · Business Bay</div>
+        <h1 class="h1-display">Book your official<br />exam seat in Dubai.</h1>
+        <p class="lead" style="margin-top:14px;">
+          Select your sponsor below to open the official scheduling portal directly, then choose <strong>ICT International LLC — Business Bay, Dubai</strong> as your test site.
+        </p>
+
+        <div class="quick-launch-dock">
+          {EXAM_PARTNERS.map((ep) => (
+            <a href={ep.portalUrl} target="_blank" rel="noopener" class="ql-btn">
+              <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                <span style="width:76px;height:38px;display:grid;place-items:center;background:#FFFFEB;border:1px solid var(--color-line);border-radius:6px;padding:4px 6px;flex:none;">
+                  <img src={ep.logo} alt={`${ep.name} logo`} style="max-width:64px;max-height:30px;width:auto;height:auto;object-fit:contain;" />
+                </span>
+                <div style="min-width:0;">
+                  <span class="mono ql-tag">OFFICIAL PORTAL</span>
+                  <strong>{ep.name}</strong>
+                </div>
+              </div>
+              <span class="ql-go">Book &nearr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <aside class="boarding-pass">
+        <div class="bp-top mono">
+          <span>CANDIDATE BOARDING PASS</span>
+          <span>DXB · BIZ BAY</span>
+        </div>
+        <div class="bp-body">
+          <div class="bp-row">
+            <span class="mono">CENTER</span>
+            <strong>{COMPANY.legalName}</strong>
+          </div>
+          <div class="bp-row">
+            <span class="mono">ADDRESS</span>
+            <strong>{COMPANY.office}, {COMPANY.district}</strong>
+          </div>
+          <div class="bp-split">
+            <div>
+              <span class="mono">ARRIVE</span>
+              <strong class="bp-big mono">-30 MIN</strong>
+            </div>
+            <div>
+              <span class="mono">ID RULE</span>
+              <strong class="bp-big">2 Original</strong>
+            </div>
+          </div>
+          <div class="bp-perf"></div>
+          <div class="bp-row">
+            <span class="mono">AMENITIES</span>
+            <span>Quiet Proctored Room · Lockers · Parking Access</span>
+          </div>
+          <div class="bp-btns">
+            <a href={COMPANY.telHref} class="btn secondary sm">Call {COMPANY.tel}</a>
+            <a href={COMPANY.mapsHref} target="_blank" rel="noopener" class="btn primary sm">Directions &nearr;</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Interactive 4-Provider Tabbed Deep Guide -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Provider Guides</div>
+          <h2 class="h2-section">Detailed Exam Tracks &amp; Rules</h2>
+        </div>
+        <div class="tc-tabs" role="tablist">
+          {EXAM_PARTNERS.map((ep, i) => (
+            <button type="button" class={i === 0 ? 'tc-tab active' : 'tc-tab'} data-tctab={ep.slug}>
+              {ep.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {EXAM_PARTNERS.map((ep, i) => (
+        <div class="tc-panel" data-tcpanel={ep.slug} hidden={i !== 0}>
+          <div class="tc-panel-grid">
+            <div style="display:grid;gap:14px;align-content:start;">
+              <span class="tag success" style="justify-self:start;"><i></i>{ep.badge}</span>
+              <div style="display:inline-flex;align-items:center;padding:10px 18px;border:1px solid var(--color-line);border-radius:8px;background:var(--color-bg);justify-self:start;">
+                <img src={ep.logo} alt={`${ep.name} logo`} style="max-width:170px;max-height:46px;width:auto;height:auto;object-fit:contain;" />
+              </div>
+              <h3 style="font-size:30px;font-weight:800;">{ep.name}</h3>
+              <p class="lead">{ep.summary}</p>
+              <p class="tc-note">{ep.bookingNote}</p>
+              <div>
+                <a href={ep.portalUrl} target="_blank" rel="noopener" class="btn primary lg">{ep.portalLabel} &nearr;</a>
+              </div>
+            </div>
+            <div class="card" style="background:var(--color-bg);">
+              <div class="mono" style="font-size:11px;color:var(--color-brand);margin-bottom:12px;">SUPPORTED EXAM CATEGORIES</div>
+              <div style="display:grid;gap:8px;">
+                {ep.categories.map((c) => (
+                  <div style="padding:10px 12px;border:1px solid var(--color-line);border-radius:6px;background:var(--color-surface);font-size:14px;font-weight:600;">
+                    {c}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Horizontal 5-Step Test-Day Timeline + Full Checklist -->
+  <section class="section-band subtle">
+    <div class="container">
+      <div class="eyebrow">Step-by-Step Experience</div>
+      <h2 class="h2-section" style="margin-bottom:24px;">Your Test-Day Timeline</h2>
+
+      <div class="timeline-5">
+        {steps.map((s) => (
+          <div class="tl-step">
+            <div class="mono tl-dot">{s.n}</div>
+            <strong>{s.title}</strong>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:26px;">
+        <div class="mono" style="font-size:11px;color:var(--color-brand);margin-bottom:10px;">MANDATORY CANDIDATE CHECKLIST</div>
+        <ul style="padding-left:18px;display:grid;gap:8px;color:var(--color-text-secondary);font-size:14.5px;">
+          {CANDIDATE_CHECKLIST.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tc-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(36px, 5vw, 66px);
+  }
+
+  .tc-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .tc-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .quick-launch-dock {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .quick-launch-dock {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ql-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    transition: border-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .ql-btn:hover {
+    border-color: var(--color-brand);
+    transform: translateX(3px);
+  }
+
+  .ql-tag {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .ql-btn strong {
+    font-size: 15.5px;
+  }
+
+  .ql-go {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-brand);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Boarding Pass Card */
+  .boarding-pass {
+    border: 1.5px solid var(--color-text);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .bp-top {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .bp-body {
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .bp-row {
+    display: grid;
+    gap: 2px;
+  }
+
+  .bp-row span {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .bp-row strong {
+    font-size: 14.5px;
+  }
+
+  .bp-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: var(--color-brand-soft);
+  }
+
+  .bp-split span {
+    display: block;
+    font-size: 10px;
+    color: var(--color-brand);
+  }
+
+  .bp-big {
+    font-size: 20px;
+    color: var(--color-brand);
+  }
+
+  .bp-perf {
+    border-top: 2px dashed var(--color-line-strong);
+  }
+
+  .bp-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tc-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 900px) {
+    .tc-tabs {
+      justify-content: flex-start;
+    }
+  }
+
+  .tc-tab {
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  .tc-tab.active {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #fff;
+  }
+
+  .tc-panel[hidden] {
+    display: none;
+  }
+
+  .tc-panel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: 28px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    padding: clamp(22px, 3vw, 34px);
+    background: var(--color-surface);
+  }
+
+  @media (max-width: 860px) {
+    .tc-panel-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tc-note {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    border-left: 3px solid var(--color-brand);
+    padding-left: 14px;
+  }
+
+  .timeline-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .timeline-5 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .timeline-5 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tl-step {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 7px;
+  }
+
+  .tl-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    background: var(--btn-primary-bg);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .tl-step p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tctab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-tcpanel]');
+  tabs.forEach((b) => {
+    b.addEventListener('click', () => {
+      const slug = b.dataset.tctab;
+      tabs.forEach((t) => t.classList.toggle('active', t === b));
+      panels.forEach((p) => {
+        p.hidden = p.dataset.tcpanel !== slug;
+      });
+    });
+  });
+</script>

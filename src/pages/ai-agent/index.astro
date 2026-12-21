@@ -1,0 +1,900 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  COMPANY,
+  CORE_PRACTICES,
+  OUTSOURCING_SPECIALTIES,
+  CLIENTS,
+  CASE_STUDIES,
+  WORKFLOW_STEPS,
+  HOME_FAQS,
+} from '../../data/company';
+import { DISTRIBUTION_BRANDS } from '../../data/distribution';
+import { SOLUTIONS } from '../../data/solutions';
+import { PARTNER_GROUPS, MICROSOFT_PILLARS } from '../../data/partners';
+import { EXAM_PARTNERS, CANDIDATE_CHECKLIST } from '../../data/testingCenter';
+
+const kb = {
+  company: {
+    legalName: COMPANY.legalName,
+    shortName: COMPANY.shortName,
+    slogan: COMPANY.slogan,
+    tagline: COMPANY.tagline,
+    mission: COMPANY.mission,
+    vision: COMPANY.vision,
+    foundedYear: COMPANY.foundedYear,
+    experienceYears: COMPANY.experienceYears,
+    experienceLabel: COMPANY.experienceLabel,
+    managingDirector: COMPANY.managingDirector,
+    fullAddress: COMPANY.fullAddress,
+    office: COMPANY.office,
+    district: COMPANY.district,
+    tel: COMPANY.tel,
+    direct: COMPANY.direct,
+    whatsapp: '+971 52 124 6594',
+    whatsappHref: 'https://wa.me/971521246594',
+    email: COMPANY.email,
+    salesEmail: COMPANY.salesEmail,
+    mapsHref: COMPANY.mapsHref,
+    workingHours: COMPANY.workingHours,
+    linkedinHref: COMPANY.linkedinHref,
+    facebookHref: COMPANY.facebookHref,
+  },
+  corePractices: CORE_PRACTICES,
+  outsourcing: OUTSOURCING_SPECIALTIES,
+  clients: CLIENTS.map((c) => ({ name: c.name, sector: c.sector })),
+  caseStudies: CASE_STUDIES,
+  workflow: WORKFLOW_STEPS,
+  faqs: HOME_FAQS,
+  brands: DISTRIBUTION_BRANDS.map((b) => ({
+    slug: b.slug,
+    name: b.name,
+    shortName: b.shortName,
+    officialUrl: b.officialUrl,
+    originTag: b.originTag,
+    summary: b.summary,
+    description: b.description,
+    highlights: b.highlights,
+    categories: b.categories,
+    skus: b.skus,
+    verticals: b.verticals,
+  })),
+  solutions: SOLUTIONS.map((s) => ({
+    slug: s.slug,
+    index: s.index,
+    title: s.title,
+    shortTitle: s.shortTitle,
+    category: s.category,
+    summary: s.summary,
+    description: s.description,
+    subTopics: s.subTopics,
+    partners: s.partners,
+    deliverables: s.deliverables,
+    verticals: s.verticals,
+  })),
+  partnerGroups: PARTNER_GROUPS.map((g) => ({
+    group: g.group,
+    vendors: g.vendors.map((v) => ({ name: v.name, focus: v.focus })),
+  })),
+  microsoftPillars: MICROSOFT_PILLARS,
+  examPartners: EXAM_PARTNERS,
+  candidateChecklist: CANDIDATE_CHECKLIST,
+};
+---
+
+<BaseLayout
+  title="Free ICT AI Agent Workspace | ICT International LLC"
+  description="Interactive ICT AI Agent with full website knowledge, live ORing product search, Microsoft & enterprise IT guidance, Pearson VUE / PSI / Meazure / ICAI testing rules, and instant sales@ict-international.ae quotation routing."
+>
+  <script type="application/json" id="ict-kb" set:html={JSON.stringify(kb)} />
+
+  <!-- UNIQUE LAYOUT: Full-Viewport 3-Pane App Shell -->
+  <section class="ai-app-band">
+    <div class="container">
+      <div class="ai-3pane">
+        <!-- Pane 1: Dark Control Sidebar -->
+        <aside class="ai-sidebar">
+          <div class="ai-side-brand">
+            <img src="/assets/brand/ict-icon.svg" alt="ICT AI Agent" width="32" height="21" />
+            <div>
+              <strong>ICT AI Agent</strong>
+              <span class="mono">FREE · LIVE SEARCH</span>
+            </div>
+          </div>
+
+          <button type="button" class="btn primary sm" id="ai-new-chat" style="width:100%;">+ New Conversation</button>
+
+          <div class="ai-side-label mono">Assistant Mode</div>
+          <div class="mode-pills">
+            <button type="button" class="mpill active" data-mode="general">General</button>
+            <button type="button" class="mpill" data-mode="oring">ORing Live</button>
+            <button type="button" class="mpill" data-mode="solutions">Solutions</button>
+            <button type="button" class="mpill" data-mode="exam">Testing</button>
+          </div>
+
+          <div class="ai-side-label mono">Quick UAE Prompts</div>
+          <div class="ai-quick-list">
+            <button type="button" class="ai-q-btn" data-prompt="Tell me about ORing IES-1050 switch">ORing IES-1050 live specs</button>
+            <button type="button" class="ai-q-btn" data-prompt="I need a quotation for ORing switches and Bivocom 5G routers">Request UAE quotation</button>
+            <button type="button" class="ai-q-btn" data-prompt="What cybersecurity and Microsoft 365 services does ICT provide?">Cybersecurity &amp; Microsoft</button>
+            <button type="button" class="ai-q-btn" data-prompt="Tell me all services and solutions ICT International offers">All solutions &amp; services</button>
+            <button type="button" class="ai-q-btn" data-prompt="Where is the testing center and what about ICAI, Pearson VUE, PSI and Meazure exams?">Testing center &amp; directions</button>
+            <button type="button" class="ai-q-btn" data-prompt="Who are ICT International's main clients and partners in Dubai?">Clients &amp; 30+ partners</button>
+          </div>
+        </aside>
+
+        <!-- Pane 2: Center Interactive Chat Canvas -->
+        <div class="ai-main">
+          <div class="ai-topbar">
+            <span class="mono" id="ai-mode-badge" style="font-size:11.5px;color:var(--color-brand);">MODE · GENERAL ICT ASSISTANT</span>
+            <span class="tag success"><i></i>Live Web Search + Full Site KB</span>
+          </div>
+
+          <div class="ai-messages" id="ai-messages" data-lenis-prevent>
+            <div class="msg bot">
+              <div class="msg-role mono">ICT AI AGENT</div>
+              <p>
+                Welcome to the <strong>ICT International LLC</strong> AI Assistant. I can answer anything from our full website — <strong>5 distribution brands</strong>, <strong>12 enterprise IT solutions</strong>, <strong>Microsoft 365 &amp; 30+ partners</strong>, <strong>clients &amp; SLAs</strong>, and <strong>Pearson VUE / PSI / Meazure / ICAI testing rules</strong>.
+              </p>
+              <p style="margin-top:8px;">
+                Ask about any <strong>ORing product model</strong> (e.g. <code>IES-1050</code>, <code>IGS-9812GP</code>, <code>RGS-P9000</code>) and I will search <strong>oringnet.com</strong> live for official specs. For any UAE quotation, ask me and I'll connect you straight to <a href={COMPANY.salesEmailHref} class="ai-inline-link"><strong>{COMPANY.salesEmail}</strong></a>.
+              </p>
+            </div>
+          </div>
+
+          <form class="ai-input-bar" id="ai-form">
+            <input
+              type="text"
+              id="ai-input"
+              class="input"
+              placeholder="Ask about any ICT service, ORing model (e.g. IES-1050), exam rules, or quotation..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn primary" id="ai-send-btn">Send &rarr;</button>
+          </form>
+        </div>
+
+        <!-- Pane 3: Right Live Context Rail -->
+        <aside class="ai-rail">
+          <div class="rail-box">
+            <div class="mono rail-kicker">LIVE RFQ CONTEXT</div>
+            <div class="rail-stat">
+              <strong class="mono" data-rfq-count>0</strong>
+              <span>items in cart</span>
+            </div>
+            <button type="button" class="btn secondary sm" style="width:100%;" data-open-rfq>Open RFQ Cart</button>
+          </div>
+
+          <div class="rail-box quote-rail">
+            <div class="mono rail-kicker">SALES &amp; QUOTATIONS DESK</div>
+            <p>Need official UAE tender pricing or stock lead time?</p>
+            <a href={COMPANY.salesEmailHref} class="rail-email mono">{COMPANY.salesEmail}</a>
+            <button type="button" class="btn primary sm" style="width:100%;" data-copy-email={COMPANY.salesEmail}>Copy Sales Email</button>
+            <a href="https://wa.me/971521246594" target="_blank" rel="noopener noreferrer" class="rail-sub-link">WhatsApp: +971 52 124 6594 &nearr;</a>
+            <a href={COMPANY.mapsHref} target="_blank" rel="noopener noreferrer" class="rail-sub-link">Office Directions &nearr;</a>
+          </div>
+
+          <div class="rail-box">
+            <div class="mono rail-kicker">JUMP TO CATALOG</div>
+            <a href="/distribution/oring/">ORing Switches &rarr;</a>
+            <a href="/distribution/bivocom/">Bivocom 5G &rarr;</a>
+            <a href="/distribution/npcom/">NPCOM Optics &rarr;</a>
+            <a href="/partners/microsoft/">Microsoft Hub &rarr;</a>
+            <a href="/testing-center/">Testing Center &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-app-band {
+    padding-block: 24px 48px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .ai-3pane {
+    display: grid;
+    grid-template-columns: 262px minmax(0, 1fr) 256px;
+    min-height: 640px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 1140px) {
+    .ai-3pane {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .ai-rail {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .ai-3pane {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ai-sidebar {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    border-right: 1px solid var(--dark-line);
+  }
+
+  .ai-side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ai-side-brand strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  .ai-side-brand span {
+    font-size: 10px;
+    color: #68D112;
+  }
+
+  .ai-side-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--dark-text-secondary);
+    margin-top: 4px;
+  }
+
+  .mode-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .mpill {
+    height: 30px;
+    border: 1px solid var(--dark-line);
+    border-radius: 5px;
+    background: var(--dark-surface);
+    color: var(--dark-text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mpill.active {
+    background: var(--dark-accent);
+    border-color: var(--dark-accent);
+    color: var(--dark-bg);
+  }
+
+  .ai-quick-list {
+    display: grid;
+    gap: 7px;
+  }
+
+  .ai-q-btn {
+    text-align: left;
+    padding: 9px 11px;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    background: var(--dark-surface);
+    color: var(--dark-text);
+    font-size: 12px;
+    cursor: pointer;
+    line-height: 1.35;
+  }
+
+  .ai-q-btn:hover {
+    border-color: var(--dark-accent);
+  }
+
+  .ai-main {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    min-width: 0;
+  }
+
+  .ai-topbar {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--color-bg);
+  }
+
+  .ai-messages {
+    flex: 1;
+    padding: 20px;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 510px;
+  }
+
+  :global(.msg) {
+    max-width: 78ch;
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-line);
+    font-size: 14px;
+    line-height: 1.56;
+  }
+
+  :global(.msg.bot) {
+    background: var(--color-bg);
+    justify-self: start;
+  }
+
+  :global(.msg.user) {
+    background: var(--color-brand-soft);
+    border-color: color-mix(in srgb, var(--color-brand) 30%, transparent);
+    justify-self: end;
+  }
+
+  :global(.msg-role) {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  :global(.msg-source-pill) {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-text-secondary);
+    font-size: 9.5px;
+    letter-spacing: 0.04em;
+  }
+
+  :global(.msg ul) {
+    margin: 8px 0 6px 18px;
+    display: grid;
+    gap: 4px;
+  }
+
+  :global(.msg code) {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-line);
+  }
+
+  :global(.ai-inline-link) {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  :global(.ai-quote-box) {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-brand);
+    background: var(--color-brand-soft);
+    display: grid;
+    gap: 8px;
+  }
+
+  :global(.ai-quote-kicker) {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    font-weight: 500;
+  }
+
+  :global(.ai-quote-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  :global(.ai-chip-row) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  :global(.ai-prod-card) {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    display: grid;
+    gap: 6px;
+  }
+
+  :global(.ai-prod-title) {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  :global(.ai-prod-sub) {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+
+  .ai-input-bar {
+    padding: 14px 18px;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-bg);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .ai-rail {
+    background: var(--color-surface-subtle);
+    border-left: 1px solid var(--color-line);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rail-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 13px;
+    display: grid;
+    gap: 7px;
+  }
+
+  .rail-box.quote-rail {
+    background: var(--color-bg);
+    border-color: var(--color-brand);
+  }
+
+  .rail-kicker {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .rail-email {
+    font-size: 11.5px;
+    color: var(--color-brand) !important;
+    word-break: break-all;
+  }
+
+  .rail-sub-link {
+    font-size: 12px !important;
+    color: var(--color-text-secondary) !important;
+  }
+
+  .rail-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .rail-stat strong {
+    font-size: 24px;
+    color: var(--color-brand);
+  }
+
+  .rail-stat span,
+  .rail-box p {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+
+  .rail-box a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .rail-box a:hover {
+    color: var(--color-brand);
+  }
+</style>
+
+<script>
+  const kbEl = document.getElementById('ict-kb');
+  const KB = kbEl ? JSON.parse(kbEl.textContent || '{}') : {};
+  const SALES_EMAIL = KB.company?.salesEmail || 'sales@ict-international.ae';
+  const MAPS_HREF = KB.company?.mapsHref || 'https://maps.app.goo.gl/mPPRVWX55rvamNKA7';
+  const WA_HREF = KB.company?.whatsappHref || 'https://wa.me/971521246594';
+
+  const messagesEl = document.getElementById('ai-messages');
+  const form = document.getElementById('ai-form') as HTMLFormElement | null;
+  const input = document.getElementById('ai-input') as HTMLInputElement | null;
+  const sendBtn = document.getElementById('ai-send-btn') as HTMLButtonElement | null;
+  const resetBtn = document.getElementById('ai-new-chat');
+  const modeBadge = document.getElementById('ai-mode-badge');
+
+  let activeMode = 'general';
+  const modeLabels: Record<string, string> = {
+    general: 'MODE · GENERAL ICT ASSISTANT',
+    oring: 'MODE · LIVE ORING PRODUCT SEARCH',
+    solutions: 'MODE · SOLUTIONS & PARTNERS GUIDE',
+    exam: 'MODE · TESTING CENTER GUIDE',
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mpill').forEach((p) => p.classList.remove('active'));
+      btn.classList.add('active');
+      activeMode = btn.dataset.mode || 'general';
+      if (modeBadge) modeBadge.textContent = modeLabels[activeMode];
+    });
+  });
+
+  const esc = (s: string) =>
+    String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+
+  const quoteCardHtml = (contextLabel = 'REQUEST OFFICIAL UAE QUOTATION') => `
+    <div class="ai-quote-box">
+      <div class="ai-quote-kicker">${esc(contextLabel)}</div>
+      <div>For pricing, stock availability, BOM sizing, or formal UAE quotations, email our sales desk directly at <a href="mailto:${esc(SALES_EMAIL)}" class="ai-inline-link"><strong>${esc(SALES_EMAIL)}</strong></a>.</div>
+      <div class="ai-quote-actions">
+        <a href="mailto:${esc(SALES_EMAIL)}?subject=${encodeURIComponent('UAE Quotation Request — ICT International LLC')}" class="btn primary sm">Email ${esc(SALES_EMAIL)}</a>
+        <button type="button" class="btn secondary sm" data-copy-email="${esc(SALES_EMAIL)}">Copy Email</button>
+        <a href="${esc(WA_HREF)}" target="_blank" rel="noopener noreferrer" class="btn secondary sm">WhatsApp +971 52 124 6594</a>
+        <a href="/contact/?tab=rfq" class="btn tertiary" style="font-size:12.5px;">Open RFQ Form &rarr;</a>
+      </div>
+    </div>
+  `;
+
+  const isQuoteIntent = (t: string) =>
+    /\b(quote|quotes|quotation|quotations|qutation|price|prices|pricing|cost|costs|rate|rates|budget|rfq|boq|bom|tender|proposal|buy|order|purchase|stock|availability|discount|invoice)\b/i.test(t);
+
+  const isOringModelOrQuery = (t: string) =>
+    activeMode === 'oring' ||
+    /\b(oring|o-ring|oringnet)\b/i.test(t) ||
+    /\b(i[egdrapw][a-z]{0,3}[-\s]?\d{3,5}[a-z0-9\-+]*|(?:rgs|tgs|tes|tgp|igps|imc|ips)[-\s]?p?\d{3,5}[a-z0-9\-+]*)\b/i.test(t);
+
+  const findLocalSkus = (t: string) => {
+    const q = t.toLowerCase();
+    const hits: any[] = [];
+    for (const b of KB.brands || []) {
+      for (const s of b.skus || []) {
+        const code = s.code.toLowerCase();
+        const codeClean = code.replace(/[^a-z0-9]/g, '');
+        const qClean = q.replace(/[^a-z0-9]/g, '');
+        if (q.includes(code) || (codeClean.length >= 4 && qClean.includes(codeClean)) || (q.includes(b.shortName.toLowerCase()) && q.includes(s.category.toLowerCase().split(' ')[0]))) {
+          hits.push({ ...s, brand: b.shortName, brandSlug: b.slug, officialUrl: b.officialUrl });
+        }
+      }
+    }
+    return hits.slice(0, 4);
+  };
+
+  const fetchOringLive = async (query: string) => {
+    try {
+      const res = await fetch(`/api/web-lookup/?q=${encodeURIComponent(query)}`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  };
+
+  const buildOringResponse = async (query: string) => {
+    const localHits = findLocalSkus(query);
+    const live = await fetchOringLive(query);
+    const parts: string[] = [];
+
+    if (live?.ok && live.primary) {
+      const p = live.primary;
+      const feats = Array.isArray(p.features) && p.features.length
+        ? `<ul>${p.features.map((f: string) => `<li>${esc(f)}</li>`).join('')}</ul>`
+        : '';
+      const related = (live.matches || []).slice(1, 4).map((m: any) =>
+        `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="ai-inline-link">${esc(m.title)}</a>`
+      ).join(' · ');
+
+      parts.push(`
+        <div>Found live official specs from <strong>oringnet.com</strong> for your query:</div>
+        <div class="ai-prod-card">
+          <div class="mono" style="font-size:10px;color:var(--color-brand);">OFFICIAL ORING PRODUCT · LIVE SEARCH</div>
+          <div class="ai-prod-title">${esc(p.title)}</div>
+          ${p.subtitle ? `<div class="ai-prod-sub">${esc(p.subtitle)}</div>` : ''}
+          ${feats}
+          <div class="ai-chip-row">
+            <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" class="btn secondary sm">Official Datasheet &nearr;</a>
+            <button type="button" class="btn primary sm" data-add-rfq data-sku="${esc(p.title)}" data-name="${esc(p.subtitle || 'ORing Industrial Networking Product')}" data-brand="ORing">+ Add to RFQ Cart</button>
+          </div>
+          ${related ? `<div style="margin-top:6px;font-size:12px;color:var(--color-text-secondary);">Related matches: ${related}</div>` : ''}
+        </div>
+      `);
+    } else if (localHits.length === 0) {
+      const oringBrand = (KB.brands || []).find((b: any) => b.slug === 'oring');
+      const fallbackUrl = live?.searchUrl || `https://oringnet.com/en/product-search?keyword=${encodeURIComponent(query.replace(/\boring\b/gi, '').trim() || query)}`;
+      parts.push(`
+        <div>Here is our UAE <strong>ORing Industrial Networking</strong> range plus a direct official manufacturer lookup for <strong>${esc(query)}</strong>:</div>
+        ${oringBrand ? `<ul>${oringBrand.categories.map((c: string) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        <div class="ai-chip-row">
+          <a href="${esc(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn secondary sm">Open on oringnet.com &nearr;</a>
+          <a href="/distribution/oring/" class="btn secondary sm">ICT ORing Catalog &rarr;</a>
+        </div>
+      `);
+    }
+
+    if (localHits.length > 0 && (!live?.primary || !localHits.some((h) => h.code.toLowerCase() === live.primary.title.toLowerCase()))) {
+      parts.push(`
+        <div style="margin-top:10px;"><strong>In ICT UAE Catalog:</strong></div>
+        <ul>${localHits.map((h) => `<li><strong>${esc(h.code)}</strong> — ${esc(h.name)} (${esc(h.keySpecs)} · <em>${esc(h.availability)}</em>)</li>`).join('')}</ul>
+        <a href="/distribution/oring/" class="ai-inline-link">Browse all ORing products &rarr;</a>
+      `);
+    }
+
+    return {
+      html: parts.join('') + quoteCardHtml('NEED ORING PRICING OR UAE STOCK?'),
+      source: live?.ok && live.primary ? 'LIVE WEB · oringnet.com' : 'ICT CATALOG',
+    };
+  };
+
+  const buildSiteKbReply = (query: string) => {
+    const t = query.toLowerCase();
+    const quoteWanted = isQuoteIntent(t);
+
+    // 1. Greeting
+    if (/^(hi|hello|hey|hy|salam|assalam|good morning|good afternoon|good evening|kemon acho|help)\b/i.test(t.trim()) && t.trim().length < 28) {
+      return {
+        html: `Hello! I'm the <strong>ICT International LLC</strong> AI Assistant. You can ask me about:<br/>
+        <ul>
+          <li><strong>ORing, Bivocom, NPCOM, Zilk.ai &amp; Caltor.ai</strong> products (with live <strong>oringnet.com</strong> search!)</li>
+          <li><strong>12 Enterprise IT Solutions</strong> — Cybersecurity, Networking, Data Centers, Cloud, Industrial IoT, AV, UPS &amp; Managed IT</li>
+          <li><strong>Microsoft 365 &amp; 30+ Partners</strong> (Fortinet, Cisco, HPE, Dell EMC, Veeam, VMware, etc.)</li>
+          <li><strong>Testing Center</strong> — Pearson VUE, PSI Exams, Meazure Learning &amp; ICAI in Business Bay</li>
+          <li><strong>Quotations &amp; RFQs</strong> — email <a href="mailto:${esc(SALES_EMAIL)}" class="ai-inline-link"><strong>${esc(SALES_EMAIL)}</strong></a></li>
+        </ul>`,
+        source: 'ICT FULL SITE KB',
+      };
+    }
+
+    const sections: string[] = [];
+
+    // 2. Specific local SKU match (Bivocom, NPCOM, Caltor, Zilk)
+    const skuHits = findLocalSkus(query);
+    if (skuHits.length > 0) {
+      sections.push(`
+        <div><strong>Matching ICT Catalog SKUs:</strong></div>
+        <ul>${skuHits.map((h) => `<li><strong>${esc(h.code)}</strong> (${esc(h.brand)}) — ${esc(h.name)}. ${esc(h.keySpecs)} · <em>${esc(h.rating)}</em> · ${esc(h.availability)}. <a href="/distribution/${esc(h.brandSlug)}/" class="ai-inline-link">View &rarr;</a></li>`).join('')}</ul>
+      `);
+    }
+
+    // 3. Distribution Brand overview
+    const matchedBrands = (KB.brands || []).filter((b: any) =>
+      t.includes(b.shortName.toLowerCase()) || t.includes(b.slug.replace('-', ' ')) || (b.slug === 'npcom' && /optic|sfp|qsfp|cwdm|bidi|fiber/.test(t)) || (b.slug === 'bivocom' && /\b(5g|4g|lte|rtu|modem|lora|gateway)\b/.test(t))
+    );
+    if (matchedBrands.length > 0) {
+      for (const b of matchedBrands.slice(0, 2)) {
+        sections.push(`
+          <div style="margin-top:${sections.length ? '10px' : '0'};">
+            <strong>${esc(b.name)}</strong> — ${esc(b.summary)}
+            <ul>${(b.skus || []).slice(0, 4).map((s: any) => `<li><strong>${esc(s.code)}</strong>: ${esc(s.name)} (${esc(s.keySpecs)})</li>`).join('')}</ul>
+            <a href="/distribution/${esc(b.slug)}/" class="ai-inline-link">Open ${esc(b.shortName)} UAE Catalog &rarr;</a> ·
+            <a href="${esc(b.officialUrl)}" target="_blank" rel="noopener noreferrer" class="ai-inline-link">Official Site &nearr;</a>
+          </div>
+        `);
+      }
+    }
+
+    // 4. Testing Center (Pearson, PSI, Meazure, ICAI, Exam, Booking, Directions)
+    if (activeMode === 'exam' || /\b(pearson|vue|psi|meazure|icai|exam|exams|test|testing|certif|booking|book|locker|id rule|direction|directions|map|location)\b/.test(t)) {
+      const portals = (KB.examPartners || []).map((ep: any) =>
+        `<li><strong>${esc(ep.name)}</strong> — <a href="${esc(ep.portalUrl)}" target="_blank" rel="noopener noreferrer" class="ai-inline-link">Book For Exam &nearr;</a></li>`
+      ).join('');
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>Authorized Testing Center — Business Bay, Dubai</strong><br/>
+          Location: ${esc(KB.company.fullAddress)} (<a href="${esc(MAPS_HREF)}" target="_blank" rel="noopener noreferrer" class="ai-inline-link">Google Maps Directions &nearr;</a>)
+          <ul>${portals}</ul>
+          <div style="font-size:13px;color:var(--color-text-secondary);"><strong>Key Rules:</strong> Arrive 30 minutes early with 2 original valid IDs (Emirates ID or Passport). Digital copies/photocopies are not accepted.</div>
+          <div style="margin-top:6px;"><a href="/testing-center/" class="ai-inline-link">Full Testing Center Guide &rarr;</a></div>
+        </div>
+      `);
+    }
+
+    // 5. Microsoft Hub
+    if (/\b(microsoft|m365|365|office|azure|teams|defender|intune|copilot|exchange|entra|sharepoint)\b/.test(t)) {
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>Microsoft Flagship Hub (UAE Delivery)</strong>
+          <ul>${(KB.microsoftPillars || []).map((m: any) => `<li><strong>${esc(m.title)}</strong> — ${esc(m.desc)}</li>`).join('')}</ul>
+          <a href="/partners/microsoft/" class="ai-inline-link">Open Microsoft Hub &rarr;</a>
+        </div>
+      `);
+    }
+
+    // 6. Enterprise IT Solutions (score all 12 solutions)
+    const solHits = (KB.solutions || []).filter((s: any) => {
+      const hay = `${s.title} ${s.shortTitle} ${s.category} ${s.summary} ${(s.subTopics || []).join(' ')} ${(s.partners || []).join(' ')}`.toLowerCase();
+      return t.split(/\W+/).filter((w) => w.length >= 4).some((w) => hay.includes(w));
+    });
+    const askedAllSolutions = /\b(all|every|list|full|what)\b/.test(t) && /\b(solution|solutions|service|services|offer|provide|do)\b/.test(t);
+    if (askedAllSolutions) {
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>All 12 Enterprise IT Solutions:</strong>
+          <ul>${(KB.solutions || []).map((s: any) => `<li><a href="/solutions/${esc(s.slug)}/" class="ai-inline-link"><strong>${esc(s.title)}</strong></a> — ${esc(s.summary)}</li>`).join('')}</ul>
+          <strong>Plus 8 Resource Outsourcing Specialties:</strong> ${(KB.outsourcing || []).map((o: any) => esc(o.title)).join(', ')}.<br/>
+          <a href="/services/" class="ai-inline-link">Explore Services &amp; SLAs &rarr;</a>
+        </div>
+      `);
+    } else if (solHits.length > 0 && (sections.length === 0 || /\b(cyber|security|firewall|network|data center|cloud|iot|cabling|wireless|wifi|telephony|pbx|cctv|surveillance|av|boardroom|ups|power|managed|sla|amc|support)\b/.test(t))) {
+      for (const s of solHits.slice(0, 3)) {
+        sections.push(`
+          <div style="margin-top:${sections.length ? '10px' : '0'};">
+            <strong>${esc(s.title)}</strong> — ${esc(s.summary)}<br/>
+            <span style="font-size:12.5px;color:var(--color-text-secondary);">Key capabilities: ${esc((s.subTopics || []).join(' · '))}. Partners: ${esc((s.partners || []).join(', '))}.</span><br/>
+            <a href="/solutions/${esc(s.slug)}/" class="ai-inline-link">View ${esc(s.shortTitle)} details &rarr;</a>
+          </div>
+        `);
+      }
+    }
+
+    // 7. Partners & Clients
+    if (/\b(partner|partners|vendor|vendors|cisco|fortinet|hpe|dell|vmware|veeam|acronis|synology|lenovo|hp|crestron|eset|barracuda|client|clients|customer|portfolio|empower|amex|abb)\b/.test(t)) {
+      const groupLines = (KB.partnerGroups || []).map((g: any) =>
+        `<li><strong>${esc(g.group)}:</strong> ${esc(g.vendors.map((v: any) => v.name).join(', '))}</li>`
+      ).join('');
+      const clientSample = (KB.clients || []).slice(0, 14).map((c: any) => esc(c.name)).join(', ');
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>30+ Technology Partners:</strong>
+          <ul>${groupLines}</ul>
+          <strong>Selected UAE &amp; Global Clients:</strong> ${clientSample}, and more.
+          <div style="margin-top:4px;"><a href="/partners/" class="ai-inline-link">Browse Full Partner Directory &rarr;</a> · <a href="/about/" class="ai-inline-link">About &amp; Clients &rarr;</a></div>
+        </div>
+      `);
+    }
+
+    // 8. Outsourcing / SLA / Services
+    if (/\b(outsource|outsourcing|staffing|bpo|devops|mobile app|ui\/ux|sla|amc|managed|consulting|maintenance)\b/.test(t) && !askedAllSolutions) {
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>IT Services, SLA / AMC &amp; Outsourcing:</strong>
+          <ul>${(KB.outsourcing || []).map((o: any) => `<li><strong>${esc(o.title)}</strong> — ${esc(o.desc)}</li>`).join('')}</ul>
+          <a href="/services/" class="ai-inline-link">View Services &amp; Engagement Models &rarr;</a>
+        </div>
+      `);
+    }
+
+    // 9. Company / About / Contact / Address
+    if (/\b(about|company|history|founded|2017|director|kamal|wasti|mission|vision|contact|address|phone|tel|call|email|office|dubai|business bay|hours|whatsapp)\b/.test(t)) {
+      sections.push(`
+        <div style="margin-top:${sections.length ? '10px' : '0'};">
+          <strong>${esc(KB.company.legalName)}</strong> · ${esc(KB.company.experienceLabel)}<br/>
+          Managing Director: <strong>${esc(KB.company.managingDirector)}</strong><br/>
+          Office: ${esc(KB.company.fullAddress)} (<a href="${esc(MAPS_HREF)}" target="_blank" rel="noopener noreferrer" class="ai-inline-link">Directions &nearr;</a>)<br/>
+          Tel: <strong>${esc(KB.company.tel)}</strong> · Direct: <strong>${esc(KB.company.direct)}</strong> · WhatsApp: <strong>${esc(KB.company.whatsapp)}</strong><br/>
+          General: <a href="mailto:${esc(KB.company.email)}" class="ai-inline-link">${esc(KB.company.email)}</a> · Quotations: <a href="mailto:${esc(SALES_EMAIL)}" class="ai-inline-link"><strong>${esc(SALES_EMAIL)}</strong></a><br/>
+          Hours: ${esc(KB.company.workingHours)}
+        </div>
+      `);
+    }
+
+    // 10. Quote-only or fallback
+    if (quoteWanted && sections.length === 0) {
+      return {
+        html: `<div>I can help arrange a formal UAE quotation for any <strong>Caltor.ai, Zilk.ai, ORing, Bivocom, NPCOM</strong> hardware, <strong>Microsoft/Cisco/Fortinet</strong> licensing, or <strong>IT SLA/AMC</strong> project.</div>` + quoteCardHtml('OFFICIAL QUOTATION EMAIL'),
+        source: 'SALES DESK',
+      };
+    }
+
+    if (sections.length === 0) {
+      return {
+        html: `<div>Here is a quick overview of <strong>ICT International LLC</strong> (Business Bay, Dubai · Established 2017):<br/>
+        <ul>
+          <li><a href="/distribution/" class="ai-inline-link"><strong>5 Distribution Brands</strong></a>: Caltor.ai, Zilk.ai, ORing, Bivocom &amp; NPCOM</li>
+          <li><a href="/solutions/" class="ai-inline-link"><strong>12 Enterprise IT Solutions</strong></a>: Cybersecurity, Networking, Cloud, Data Centers, Industrial IoT, AV &amp; Managed IT</li>
+          <li><a href="/partners/microsoft/" class="ai-inline-link"><strong>Microsoft Hub &amp; 30+ Partners</strong></a>: M365, Azure, Fortinet, Cisco, HPE, Dell EMC, Veeam</li>
+          <li><a href="/testing-center/" class="ai-inline-link"><strong>Authorized Testing Center</strong></a>: Pearson VUE, PSI Exams, Meazure Learning &amp; ICAI</li>
+        </ul>
+        Try asking for a specific ORing model (like <code>ORing IES-1050</code>), a solution, or request a quotation below.</div>` + quoteCardHtml('DIRECT SALES & QUOTATIONS'),
+        source: 'ICT FULL SITE KB',
+      };
+    }
+
+    return {
+      html: sections.join('') + (quoteWanted ? quoteCardHtml('OFFICIAL QUOTATION EMAIL') : ''),
+      source: 'ICT FULL SITE KB',
+    };
+  };
+
+  const appendMsg = (role: 'user' | 'bot', html: string, source?: string) => {
+    if (!messagesEl) return null;
+    const div = document.createElement('div');
+    div.className = `msg ${role}`;
+    const pill = source ? `<span class="msg-source-pill">${esc(source)}</span>` : '';
+    div.innerHTML = `<div class="msg-role mono">${role === 'user' ? 'YOU' : 'ICT AI AGENT'}${pill}</div><div>${html}</div>`;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return div;
+  };
+
+  const sendPrompt = async (text: string) => {
+    const clean = text.trim();
+    if (!clean) return;
+    appendMsg('user', esc(clean));
+    if (sendBtn) sendBtn.disabled = true;
+
+    const liveSearch = isOringModelOrQuery(clean);
+    const pending = appendMsg(
+      'bot',
+      liveSearch
+        ? '<em>Searching official oringnet.com catalog &amp; ICT knowledge base...</em>'
+        : '<em>Searching ICT International knowledge base...</em>',
+      liveSearch ? 'LIVE SEARCH' : 'THINKING'
+    );
+
+    let reply: { html: string; source: string };
+    if (liveSearch) {
+      reply = await buildOringResponse(clean);
+    } else {
+      reply = buildSiteKbReply(clean);
+    }
+
+    if (pending) {
+      pending.innerHTML = `<div class="msg-role mono">ICT AI AGENT<span class="msg-source-pill">${esc(reply.source)}</span></div><div>${reply.html}</div>`;
+    }
+    if (messagesEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (sendBtn) sendBtn.disabled = false;
+  };
+
+  // Delegate copy-email clicks everywhere on /ai-agent/
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-copy-email]');
+    if (!target) return;
+    const email = target.dataset.copyEmail || SALES_EMAIL;
+    navigator.clipboard?.writeText(email).catch(() => {});
+    const old = target.textContent;
+    target.textContent = 'Copied!';
+    window.setTimeout(() => { target.textContent = old; }, 1600);
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!input) return;
+    const val = input.value;
+    input.value = '';
+    sendPrompt(val);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.ai-q-btn').forEach((btn) => {
+    btn.addEventListener('click', () => sendPrompt(btn.dataset.prompt || ''));
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    if (!messagesEl) return;
+    messagesEl.innerHTML = `<div class="msg bot"><div class="msg-role mono">ICT AI AGENT</div><div>New conversation started. Ask about any ICT service, ORing product model (e.g. <code>IES-1050</code>), testing center rules, or request a quotation (<strong>${esc(SALES_EMAIL)}</strong>).</div></div>`;
+  });
+
+  const urlQ = new URLSearchParams(window.location.search).get('q');
+  if (urlQ) sendPrompt(urlQ);
+</script>

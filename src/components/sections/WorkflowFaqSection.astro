@@ -1,0 +1,151 @@
+---
+import { WORKFLOW_STEPS, HOME_FAQS } from '../../data/company';
+---
+
+<section class="section-band" id="workflow-faq">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 10 · Delivery &amp; Technical FAQ</div>
+        <h2 class="h2-section">How We Engineer &amp; Common Questions</h2>
+      </div>
+      <p class="lead">
+        A disciplined five-stage engineering lifecycle from site survey to 24/7 annual maintenance, paired with direct answers for procurement and exam candidates.
+      </p>
+    </div>
+
+    <div class="wf-grid">
+      {WORKFLOW_STEPS.map((w) => (
+        <div class="wf-card">
+          <div class="mono wf-num">{w.step}</div>
+          <strong>{w.title}</strong>
+          <p>{w.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="faq-list">
+      {HOME_FAQS.map((faq, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>
+            <span class="mono faq-idx">{String(idx + 1).padStart(2, '0')}</span>
+            <span class="faq-q">{faq.q}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-a">{faq.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .wf-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+
+  @media (max-width: 1020px) {
+    .wf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .wf-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wf-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .wf-num {
+    font-size: 12px;
+    color: var(--color-brand);
+    font-weight: 500;
+  }
+
+  .wf-card strong {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .wf-card p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.48;
+  }
+
+  .faq-list {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 0;
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15.5px;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-idx {
+    font-size: 12px;
+    color: var(--color-brand);
+    font-weight: 500;
+  }
+
+  .faq-plus {
+    font-family: var(--font-mono);
+    font-size: 19px;
+    color: var(--color-brand);
+    text-align: right;
+    transition: transform var(--t-micro) var(--ease);
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-a {
+    padding: 0 22px 20px 68px;
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.62;
+    max-width: 78ch;
+  }
+
+  @media (max-width: 600px) {
+    .faq-a {
+      padding: 0 18px 18px 18px;
+    }
+  }
+</style>

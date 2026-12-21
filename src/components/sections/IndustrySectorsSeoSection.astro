@@ -1,0 +1,265 @@
+---
+import { COMPANY } from '../../data/company';
+
+const verticals = [
+  {
+    code: 'IND-01',
+    title: 'Energy, Oil & Gas & District Cooling',
+    desc: 'Hardened -40°C ~ 75°C industrial Ethernet switches, IEC 61850-3 substation rings, extended-temp fiber optics, and dual-SIM 5G telemetry engineered for GCC plant rooms and remote utilities.',
+    links: [
+      { label: 'ORing Switches', href: '/distribution/oring/' },
+      { label: 'Industrial IoT', href: '/solutions/industrial-iot/' },
+    ],
+  },
+  {
+    code: 'IND-02',
+    title: 'Banking, FinTech & Legal Practices',
+    desc: 'Zero Trust NGFW perimeters, Microsoft 365 Defender & Purview DLP hardening, immutable Veeam/Acronis backups, DMARC enforcement, and phishing-resistant MFA across regulated UAE firms.',
+    links: [
+      { label: 'Cyber Security', href: '/solutions/cyber-security/' },
+      { label: 'Microsoft Hub', href: '/partners/microsoft/' },
+    ],
+  },
+  {
+    code: 'IND-03',
+    title: 'Smart Transport, Ports & Logistics',
+    desc: 'EN50155 railway-certified switching, vibration-rated 5G GNSS fleet gateways, high-availability campus fiber backbones, and centralized IP CCTV surveillance across hubs and transit corridors.',
+    links: [
+      { label: 'Bivocom 5G', href: '/distribution/bivocom/' },
+      { label: 'Smart CCTV', href: '/solutions/video-surveillance/' },
+    ],
+  },
+  {
+    code: 'IND-04',
+    title: 'Corporate Towers, Real Estate & Hospitality',
+    desc: 'High-density Wi-Fi 6E/7 wireless networks, Cisco & HPE switching, Crestron & Microsoft Teams Rooms executive boardrooms, Cat6A/fiber structured cabling, and enterprise IP telephony.',
+    links: [
+      { label: 'Enterprise Wi-Fi', href: '/solutions/wireless/' },
+      { label: 'Boardroom AV', href: '/solutions/av-rooms/' },
+    ],
+  },
+  {
+    code: 'IND-05',
+    title: 'AI Operations & Network Automation',
+    desc: 'Production-ready forward-deployed enterprise AI, governed RAG copilots, autonomous network monitoring (NMS Pro), and automated security posture audits built for UAE digital teams.',
+    links: [
+      { label: 'Caltor.ai UAE', href: '/distribution/caltor-ai/' },
+      { label: 'Zilk.ai Ops', href: '/distribution/zilk-ai/' },
+    ],
+  },
+  {
+    code: 'IND-06',
+    title: 'Professional Certification & Upskilling',
+    desc: 'Quiet, climate-controlled proctored exam delivery in Business Bay for Pearson VUE, PSI Exams, Meazure Learning, and ICAI — alongside vendor-aligned IT administrator training.',
+    links: [
+      { label: 'Testing Center', href: '/testing-center/' },
+      { label: 'IT Services', href: '/services/' },
+    ],
+  },
+];
+
+const regions = [
+  { tag: 'HEADQUARTERS', name: 'Dubai (Business Bay)', detail: 'Sobha Ivory 1, Office 206 — engineering, pre-sales, local stock & Authorized Testing Center.' },
+  { tag: 'EMIRATES', name: 'Abu Dhabi & Al Ain', detail: 'On-site rollout & AMC support for energy, utilities, banking, mobility, and public sector tenders.' },
+  { tag: 'NORTHERN UAE', name: 'Sharjah, Ajman & RAK', detail: 'Industrial networking, factory automation, structured cabling, and SMB/mid-market IT upgrades.' },
+  { tag: 'REGIONAL', name: 'GCC Cross-Border Supply', detail: 'Consolidated export fulfillment for Caltor, Zilk, ORing, Bivocom, NPCOM & partner vendor BOMs.' },
+];
+---
+
+<section class="section-band subtle" id="industry-coverage">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 08 · UAE Industry Expertise &amp; Regional Coverage</div>
+        <h2 class="h2-section">Engineered IT Infrastructure Across Every Major UAE Sector</h2>
+      </div>
+      <p class="lead">
+        Recognized among the best IT companies in Dubai, ICT International combines deep vertical engineering, authorized industrial distribution, and responsive UAE-wide SLA delivery from Business Bay.
+      </p>
+    </div>
+
+    <div class="seo-vert-grid">
+      {verticals.map((v) => (
+        <article class="card seo-vert-card">
+          <span class="mono seo-vcode">{v.code}</span>
+          <h3>{v.title}</h3>
+          <p class="muted-sm">{v.desc}</p>
+          <div class="seo-vlinks">
+            {v.links.map((l) => (
+              <a href={l.href} class="seo-vlink mono">{l.label} &rarr;</a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="seo-region-band">
+      <div class="seo-region-grid">
+        {regions.map((r) => (
+          <div class="seo-region-cell">
+            <span class="mono">{r.tag}</span>
+            <strong>{r.name}</strong>
+            <p>{r.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div class="seo-region-cta">
+        <div>
+          <strong>Need a multi-brand BOQ, industrial hardware quote, or annual IT AMC proposal?</strong>
+          <span>Reach our Dubai sales desk directly at <a href={COMPANY.salesEmailHref}>{COMPANY.salesEmail}</a> or WhatsApp +971 52 124 6594.</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/contact/?tab=rfq" class="btn primary">Request UAE Quote</a>
+          <a href="/ai-agent/" class="btn secondary">Ask ICT AI Agent</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seo-vert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 1020px) {
+    .seo-vert-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .seo-vert-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seo-vert-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--color-surface);
+  }
+
+  .seo-vcode {
+    font-size: 10.5px;
+    color: var(--color-brand);
+    letter-spacing: 0.08em;
+  }
+
+  .seo-vert-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.24;
+  }
+
+  .seo-vlinks {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .seo-vlink {
+    font-size: 11.5px;
+    color: var(--color-brand);
+    font-weight: 500;
+  }
+
+  .seo-vlink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .seo-region-band {
+    margin-top: 26px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .seo-region-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  @media (max-width: 980px) {
+    .seo-region-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .seo-region-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seo-region-cell {
+    padding: 20px;
+    border-right: 1px solid var(--color-line);
+    display: grid;
+    gap: 5px;
+    align-content: start;
+  }
+
+  .seo-region-cell:last-child {
+    border-right: 0;
+  }
+
+  @media (max-width: 980px) {
+    .seo-region-cell {
+      border-bottom: 1px solid var(--color-line);
+    }
+  }
+
+  .seo-region-cell span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .seo-region-cell strong {
+    font-size: 16px;
+  }
+
+  .seo-region-cell p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.48;
+  }
+
+  .seo-region-cta {
+    padding: 20px 24px;
+    background: var(--color-surface);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .seo-region-cta strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .seo-region-cta span {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .seo-region-cta a:not(.btn) {
+    color: var(--color-brand);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

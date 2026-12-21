@@ -1,0 +1,188 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import FloatingControls from '../components/layout/FloatingControls.astro';
+import RfqDrawer from '../components/layout/RfqDrawer.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import { COMPANY } from '../data/company';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  extraSchema?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = 'ICT International LLC — Recognized among the Best IT Companies in Dubai, UAE. Global distribution (Caltor, Zilk, ORing, Bivocom, NPCOM), enterprise IT solutions, Microsoft & 35+ partner services, and authorized Pearson VUE / PSI / Meazure / ICAI testing center.',
+  canonical = `${COMPANY.domain}${Astro.url.pathname}`,
+  extraSchema = [],
+} = Astro.props;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['LocalBusiness', 'Organization'],
+  name: COMPANY.legalName,
+  alternateName: [COMPANY.shortName, 'ICT International Dubai'],
+  url: COMPANY.domain,
+  logo: `${COMPANY.domain}/assets/brand/ict-logo-light.svg`,
+  telephone: COMPANY.tel,
+  email: COMPANY.email,
+  foundingDate: '2017-03-11',
+  slogan: COMPANY.slogan,
+  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'United Arab Emirates', 'GCC'],
+  knowsAbout: [
+    'Best IT Companies in Dubai',
+    'Enterprise IT Solutions UAE',
+    'Industrial Networking ORing',
+    '5G Industrial Gateways Bivocom',
+    'Optical Transceivers NPCOM',
+    'Microsoft 365 & Azure Partner Dubai',
+    'Cybersecurity & Zero Trust UAE',
+    'Pearson VUE Testing Center Business Bay',
+    'PSI Exams, Meazure Learning & ICAI Dubai',
+  ],
+  sameAs: [COMPANY.linkedinHref, COMPANY.facebookHref],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.office,
+    addressLocality: 'Business Bay, Dubai',
+    addressCountry: 'AE',
+    postalCode: '122621',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: COMPANY.geo.lat,
+    longitude: COMPANY.geo.lng,
+  },
+};
+---
+
+<!doctype html>
+<html lang="en" data-palette="burgundy">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content="Best IT Companies in Dubai, IT Solutions Dubai, IT Infrastructure UAE, ORing Industrial Switch UAE, Bivocom 5G Router Dubai, NPCOM Optical Transceivers, Zilk.ai, Caltor.ai, Microsoft 365 Partner Dubai, Pearson VUE Test Center Business Bay, ICAI Exam Center Dubai, Managed IT Support Dubai" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+    <link rel="icon" href="/assets/brand/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png" />
+    <link rel="preload" href="/fonts/archivo-100-900-normal-0.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/ibm-plex-mono-500-normal-1.woff2" as="font" type="font/woff2" crossorigin />
+    <JsonLd data={[orgSchema, ...extraSchema]} />
+  </head>
+  <body>
+    <Header currentPath={Astro.url.pathname} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingControls />
+    <RfqDrawer />
+
+    <script>
+      import Lenis from 'lenis';
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reduced) {
+        const lenis = new Lenis({
+          duration: 1.25,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.95,
+          touchMultiplier: 1.4,
+        });
+        (window as any).__ictLenis = lenis;
+
+        const raf = (time: number) => {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        };
+        requestAnimationFrame(raf);
+
+        // Smooth anchor jumps with sticky header offset
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            const href = a.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target as HTMLElement, { offset: -84 });
+          });
+        });
+      }
+
+      // Global scroll-reveal animations for every section across the website
+      if (!reduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-reveal');
+        const selector = [
+          '#main-content > section:not(.hero-band) .section-head',
+          '#main-content > section:not(.hero-band) .card',
+          '#main-content > section:not(.hero-band) .distro-card',
+          '#main-content > section:not(.hero-band) .tc-card',
+          '#main-content > section:not(.hero-band) .wf-card',
+          '#main-content > section:not(.hero-band) .faq-item',
+          '#main-content > section:not(.hero-band) .client-cell',
+          '#main-content > section:not(.hero-band) .vendor-card',
+          '#main-content > section:not(.hero-band) .sol-card',
+          '#main-content > section:not(.hero-band) .prac-tile',
+          '#main-content > section:not(.hero-band) .spine-item',
+          '#main-content > section:not(.hero-band) .ps-cell',
+          '#main-content > section:not(.hero-band) .dc-cell',
+          '#main-content > section:not(.hero-band) .ql-btn',
+          '#main-content > section:not(.hero-band) .tl-step',
+          '#main-content > section:not(.hero-band) .seo-vert-card',
+          '#main-content > section:not(.hero-band) .seo-region-cell',
+          '#main-content > section:not(.hero-band) .ab-badges',
+          '#main-content > section:not(.hero-band) .md-quote',
+          '#main-content > section:not(.hero-band) .tc-check-strip',
+          '.prefooter-band .pf-inner',
+          '.footer-grid > div',
+        ].join(', ');
+
+        const targets = Array.from(document.querySelectorAll<HTMLElement>(selector));
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        const parentCounter = new WeakMap<Element, number>();
+        targets.forEach((el) => {
+          el.setAttribute('data-reveal', '');
+          const parent = el.parentElement;
+          if (parent) {
+            const idx = parentCounter.get(parent) ?? 0;
+            parentCounter.set(parent, idx + 1);
+            el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 330)}ms`);
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add('is-visible');
+          } else {
+            observer.observe(el);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

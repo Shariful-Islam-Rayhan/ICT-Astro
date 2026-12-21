@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/sections/HeroSection.astro';
+import DistributionSection from '../components/sections/DistributionSection.astro';
+import SolutionsSection from '../components/sections/SolutionsSection.astro';
+import PartnersSection from '../components/sections/PartnersSection.astro';
+import ServicesSection from '../components/sections/ServicesSection.astro';
+import TestingCenterSection from '../components/sections/TestingCenterSection.astro';
+import AiFinderSection from '../components/sections/AiFinderSection.astro';
+import ClientsSection from '../components/sections/ClientsSection.astro';
+import IndustrySectorsSeoSection from '../components/sections/IndustrySectorsSeoSection.astro';
+import WorkflowFaqSection from '../components/sections/WorkflowFaqSection.astro';
+import { HOME_FAQS } from '../data/company';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="ICT International LLC — Best IT Companies in Dubai | Distribution, Solutions & Testing Center"
+  description="Trusted among the best IT companies in Dubai since 2017. Official UAE supply for Caltor, Zilk, ORing, Bivocom & NPCOM, 12 Enterprise IT Solutions, Microsoft & 35+ dedicated partner pages, and Pearson VUE / PSI / Meazure / ICAI Testing Center."
+  extraSchema={[faqSchema]}
+>
+  <HeroSection />
+  <DistributionSection />
+  <SolutionsSection />
+  <PartnersSection />
+  <ServicesSection />
+  <TestingCenterSection />
+  <AiFinderSection />
+  <IndustrySectorsSeoSection />
+  <ClientsSection />
+  <WorkflowFaqSection />
+</BaseLayout>

@@ -1,0 +1,175 @@
+/* ICT International LLC — ict-design 2.0 Design Tokens
+ * Exact color, typography, spacing, radius, and button tokens from ict-design-2.0.html.
+ * Default Palette: Royal Burgundy (#9E1332) + Wispr Lumen (#FFFFEB).
+ * Swap palette by changing <html data-palette="burgundy|forest|cobalt|cyan">.
+ */
+
+:root {
+  color-scheme: light;
+  --font-sans: "Archivo", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", "Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+  --space-12: 128px;
+  --success: #0D6B4A;
+  --success-dark: #45B98B;
+  --warning: #945F00;
+  --warning-dark: #E8B84A;
+  --danger: #AD2118;
+  --danger-dark: #F16B61;
+  --info: #2C5F8A;
+  --info-dark: #75B7E8;
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+  --shadow: 0 10px 30px rgba(14, 18, 20, 0.08);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-large: cubic-bezier(0.85, 0, 0, 1);
+  --t-micro: 140ms;
+  --t-ui: 220ms;
+  --t-reveal: 420ms;
+}
+
+/* PALETTE 01 (DEFAULT): ROYAL BURGUNDY & WISPR LUMEN (#FFFFEB) */
+:root,
+:root[data-palette="burgundy"] {
+  --color-bg: #FFFFEB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2F2E0;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #4D4D45;
+  --color-text-muted: #6E6E64;
+  --color-line: #E4E4D0;
+  --color-line-strong: #C9C9B2;
+  --color-brand: #9E1332;
+  --color-brand-dark: #7B0C25;
+  --color-brand-soft: #FAE8EC;
+  --btn-primary-bg: #9E1332;
+  --btn-primary-hover: #7B0C25;
+  --btn-primary-fg: #FFFFFF;
+  --btn-glow: rgba(158, 19, 50, 0.22);
+  --ict-ink: #1A1A1A;
+  --ict-slate: #4D4D45;
+  --ict-stone: #FFFFEB;
+  --ict-white: #FFFFFF;
+  --ui-50: #FFFFF4;
+  --ui-100: #F2F2E0;
+  --ui-200: #E4E4D0;
+  --ui-300: #C9C9B2;
+  --ui-700: #595950;
+  --ui-800: #30302A;
+  --ui-900: #1A1A1A;
+  --ui-950: #111110;
+  --dark-bg: #111110;
+  --dark-surface: #1A1A18;
+  --dark-raised: #242420;
+  --dark-line: #363630;
+  --dark-text: #FFFFEB;
+  --dark-text-secondary: #D4D4BE;
+  --dark-accent: #FF4D73;
+  --dark-brand-soft: #36101C;
+  --seq-1: #FAE8EC;
+  --seq-2: #F7B7C7;
+  --seq-3: #E65678;
+  --seq-4: #9E1332;
+  --seq-5: #6E0A20;
+  --gradient-field: linear-gradient(135deg, #111110 0%, #2E0D17 58%, #9E1332 100%);
+  --gradient-light-field: linear-gradient(135deg, #FFFFEB 0%, #F7EAE0 100%);
+}
+
+/* PALETTE 02: WISPR FATHOM FOREST & ICT GREEN (#034F46 + #FFFFEB) */
+:root[data-palette="forest"] {
+  --color-bg: #FFFFEB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2F2E0;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #4D4D45;
+  --color-text-muted: #6E6E64;
+  --color-line: #E4E4D0;
+  --color-line-strong: #C9C9B2;
+  --color-brand: #034F46;
+  --color-brand-dark: #023B34;
+  --color-brand-soft: #E3F3EE;
+  --btn-primary-bg: #034F46;
+  --btn-primary-hover: #023B34;
+  --btn-primary-fg: #FFFFEB;
+  --btn-glow: rgba(3, 79, 70, 0.24);
+  --dark-bg: #0B1917;
+  --dark-surface: #034F46;
+  --dark-raised: #113530;
+  --dark-line: #1E574F;
+  --dark-text: #FFFFEB;
+  --dark-text-secondary: #C8DCD6;
+  --dark-accent: #68D112;
+  --dark-brand-soft: #0D3D35;
+  --gradient-field: linear-gradient(135deg, #0B1917 0%, #034F46 62%, #116533 100%);
+}
+
+/* PALETTE 03: ELECTRIC COBALT & WISPR LUMEN (#0D4ED4 + #FFFFEB) */
+:root[data-palette="cobalt"] {
+  --color-bg: #FFFFEB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2F2E0;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #4D4D45;
+  --color-text-muted: #6E6E64;
+  --color-line: #E4E4D0;
+  --color-line-strong: #C9C9B2;
+  --color-brand: #0D4ED4;
+  --color-brand-dark: #093BA3;
+  --color-brand-soft: #E6F0FF;
+  --btn-primary-bg: #0D4ED4;
+  --btn-primary-hover: #093BA3;
+  --btn-primary-fg: #FFFFFF;
+  --btn-glow: rgba(13, 78, 212, 0.24);
+  --dark-bg: #0B101B;
+  --dark-surface: #121A2B;
+  --dark-raised: #1A253D;
+  --dark-line: #293859;
+  --dark-text: #FFFFEB;
+  --dark-text-secondary: #C5D0E0;
+  --dark-accent: #38A8FF;
+  --dark-brand-soft: #0D2554;
+  --gradient-field: linear-gradient(135deg, #0B101B 0%, #0D2352 55%, #0D4ED4 100%);
+}
+
+/* PALETTE 04: VAST CARBON & NEON CYAN (#1A1A1A + #FFFFEB) */
+:root[data-palette="cyan"] {
+  --color-bg: #FFFFEB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F2F2E0;
+  --color-text: #1A1A1A;
+  --color-text-secondary: #4D4D45;
+  --color-text-muted: #6E6E64;
+  --color-line: #E4E4D0;
+  --color-line-strong: #C9C9B2;
+  --color-brand: #00669E;
+  --color-brand-dark: #004E7A;
+  --color-brand-soft: #E0F5FC;
+  --btn-primary-bg: #1A1A1A;
+  --btn-primary-hover: #30302C;
+  --btn-primary-fg: #FFFFEB;
+  --btn-glow: rgba(0, 198, 255, 0.24);
+  --dark-bg: #101216;
+  --dark-surface: #171B21;
+  --dark-raised: #20262E;
+  --dark-line: #2F3845;
+  --dark-text: #FFFFEB;
+  --dark-text-secondary: #C4D0DB;
+  --dark-accent: #00E5FF;
+  --dark-brand-soft: #082F3D;
+  --gradient-field: linear-gradient(135deg, #101216 0%, #092638 58%, #00669E 100%);
+}

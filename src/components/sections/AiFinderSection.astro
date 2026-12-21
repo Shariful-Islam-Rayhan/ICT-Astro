@@ -1,0 +1,357 @@
+<section class="section-band dark" id="ai-finder">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 07 · Dual AI Architecture</div>
+        <h2 class="h2-section">Free ICT AI Agent &amp; 3-Step Switch Finder</h2>
+      </div>
+      <p class="lead">
+        Our website serves both humans and AI crawlers cleanly (<code class="mono" style="color:var(--dark-accent);">/llms.txt</code>) — plus offers a free interactive workspace at <code class="mono" style="color:var(--dark-accent);">/ai-agent/</code> and an instant hardware/solution recommender below.
+      </p>
+    </div>
+
+    <div class="af-grid">
+      <div class="card ai-promo-card">
+        <div class="ai-promo-head">
+          <img src="/assets/brand/ict-icon.svg" alt="ICT AI Agent icon" width="46" height="30" />
+          <div>
+            <div class="mono ai-kicker">PUBLIC WORKSPACE · FREE</div>
+            <h3>ICT AI Agent</h3>
+          </div>
+        </div>
+        <p class="muted-sm">
+          Ask anything from our full website, search live <strong>oringnet.com</strong> specs for any ORing model, check Pearson VUE / PSI / Meazure / ICAI exam rules, or request UAE quotations via <strong>sales@ict-international.ae</strong>.
+        </p>
+        <div class="ai-sample-prompts">
+          <a href="/ai-agent/?q=Tell+me+about+ORing+IES-1050+switch" class="ai-prompt">
+            &ldquo;Live search: ORing IES-1050 switch specs&rdquo; <span>&rarr;</span>
+          </a>
+          <a href="/ai-agent/?q=I+need+a+quotation+for+ORing+switches+and+Bivocom+5G+routers" class="ai-prompt">
+            &ldquo;Request UAE quotation (sales@ict-international.ae)&rdquo; <span>&rarr;</span>
+          </a>
+          <a href="/ai-agent/?q=Where+is+the+testing+center+and+what+about+ICAI+Pearson+VUE+exams" class="ai-prompt">
+            &ldquo;Pearson VUE, PSI, Meazure &amp; ICAI rules &amp; directions&rdquo; <span>&rarr;</span>
+          </a>
+        </div>
+        <div style="margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:8px;">
+          <a href="/ai-agent/" class="btn primary">Launch Free ICT AI Agent</a>
+          <a href="/llms.txt" class="btn secondary">View /llms.txt</a>
+        </div>
+      </div>
+
+      <div class="card finder-card" id="solution-finder">
+        <div class="finder-head">
+          <span class="mono finder-kicker">INTERACTIVE 3-STEP WIZARD</span>
+          <h3>Switch &amp; Solution Finder</h3>
+        </div>
+
+        <div class="finder-steps">
+          <div class="f-group">
+            <label for="f-need">01 · Primary Need</label>
+            <select id="f-need" class="f-select">
+              <option value="switch">Industrial Ethernet / PoE Switch</option>
+              <option value="5g">5G / 4G Cellular Router or RTU</option>
+              <option value="optic">Optical Transceivers / Fiber MUX</option>
+              <option value="m365">Microsoft 365, Azure &amp; Security</option>
+              <option value="ai">Network Automation / Enterprise AI</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="f-env">02 · Deployment Environment</label>
+            <select id="f-env" class="f-select">
+              <option value="harsh">Outdoor / Harsh Heat (-40°C ~ 75°C)</option>
+              <option value="rail">Railway / Substation (EN50155 / 61850-3)</option>
+              <option value="office">Corporate HQ / Multi-Branch Office</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="f-scale">03 · Target Scale</label>
+            <select id="f-scale" class="f-select">
+              <option value="pilot">1–10 Nodes / Small Pilot</option>
+              <option value="mid">10–100 Users or Field Sites</option>
+              <option value="ent">Enterprise / Utility Tender (100+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="finder-result" id="finder-result">
+          <div class="mono fr-tag" id="fr-brand">RECOMMENDED · ORING</div>
+          <div class="fr-sku mono" id="fr-sku">IGS-9812GP</div>
+          <div class="fr-title" id="fr-title">Managed Gigabit PoE+ DIN-Rail Switch</div>
+          <p id="fr-desc">8× GbE PoE+ ports, 4× 1G/2.5G SFP fiber uplinks, sub-30ms O-Ring redundancy, rated -40°C to +75°C for GCC cabinets.</p>
+          <div class="fr-actions">
+            <button type="button" class="btn primary sm" id="fr-add-rfq" data-add-rfq data-sku="IGS-9812GP" data-name="Managed Gigabit PoE+ DIN-Rail Switch" data-brand="ORing">
+              + Add to RFQ Cart
+            </button>
+            <a href="/distribution/oring/" id="fr-link" class="btn secondary sm">View Specs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .af-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 960px) {
+    .af-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ai-promo-card,
+  .finder-card {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .ai-promo-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ai-kicker,
+  .finder-kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--dark-accent);
+  }
+
+  .ai-promo-card h3,
+  .finder-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  .ai-sample-prompts {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ai-prompt {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    background: var(--dark-raised);
+    font-size: 13px;
+    color: var(--dark-text);
+    transition: border-color var(--t-micro) var(--ease);
+  }
+
+  .ai-prompt:hover {
+    border-color: var(--dark-accent);
+  }
+
+  .ai-prompt span {
+    color: var(--dark-accent);
+    font-family: var(--font-mono);
+  }
+
+  .finder-steps {
+    display: grid;
+    gap: 12px;
+  }
+
+  .f-group {
+    display: grid;
+    gap: 6px;
+  }
+
+  .f-group label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--dark-text-secondary);
+    text-transform: uppercase;
+  }
+
+  .f-select {
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-sm);
+    background: var(--dark-raised);
+    color: var(--dark-text);
+    font-size: 14px;
+  }
+
+  .f-select:focus {
+    outline: 2px solid var(--dark-accent);
+    outline-offset: 1px;
+  }
+
+  .finder-result {
+    margin-top: 4px;
+    padding: 18px;
+    border: 1px solid var(--dark-accent);
+    border-radius: var(--radius-md);
+    background: var(--dark-brand-soft);
+    display: grid;
+    gap: 6px;
+  }
+
+  .fr-tag {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dark-accent);
+  }
+
+  .fr-sku {
+    font-size: 18px;
+    color: var(--dark-text);
+    font-weight: 500;
+  }
+
+  .fr-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark-text);
+  }
+
+  .finder-result p {
+    font-size: 13px;
+    color: var(--dark-text-secondary);
+    line-height: 1.45;
+  }
+
+  .fr-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+</style>
+
+<script>
+  const needEl = document.getElementById('f-need') as HTMLSelectElement | null;
+  const envEl = document.getElementById('f-env') as HTMLSelectElement | null;
+  const scaleEl = document.getElementById('f-scale') as HTMLSelectElement | null;
+
+  const brandEl = document.getElementById('fr-brand');
+  const skuEl = document.getElementById('fr-sku');
+  const titleEl = document.getElementById('fr-title');
+  const descEl = document.getElementById('fr-desc');
+  const addBtn = document.getElementById('fr-add-rfq');
+  const linkEl = document.getElementById('fr-link') as HTMLAnchorElement | null;
+
+  const updateRecommendation = () => {
+    const need = needEl?.value || 'switch';
+    const env = envEl?.value || 'harsh';
+    const scale = scaleEl?.value || 'mid';
+
+    let rec = {
+      brand: 'ORing',
+      sku: 'IGS-9812GP',
+      title: 'Managed Gigabit PoE+ DIN-Rail Switch',
+      desc: '8× GbE PoE+ ports, 4× 1G/2.5G SFP fiber uplinks, sub-30ms O-Ring redundancy, rated -40°C to +75°C for GCC cabinets.',
+      href: '/distribution/oring/',
+    };
+
+    if (need === 'switch' && env === 'rail') {
+      rec = {
+        brand: 'ORing',
+        sku: 'IES-3080-M12',
+        title: 'EN50155 Railway / Substation Switch',
+        desc: 'Hardened M12 vibration-proof ports with wide-temp rating for rolling stock, transit, and power substation enclosures.',
+        href: '/distribution/oring/',
+      };
+    } else if (need === 'switch' && env === 'office') {
+      rec = {
+        brand: 'Cisco / Meraki',
+        sku: 'ICT-CAMPUS-CORE',
+        title: 'Enterprise Campus Core & Access Bundle',
+        desc: 'Segmented VLAN architecture, cloud-managed Wi-Fi 6E/7, and redundant optical uplinks sized for your Dubai office.',
+        href: '/solutions/networking/',
+      };
+    } else if (need === '5g') {
+      rec =
+        scale === 'pilot'
+          ? {
+              brand: 'Bivocom',
+              sku: 'TR323',
+              title: 'Compact 4G LTE Industrial Router',
+              desc: 'DIN-rail cellular VPN router with dual-SIM failover, IPsec/WireGuard, and remote cloud fleet management.',
+              href: '/distribution/bivocom/',
+            }
+          : {
+              brand: 'Bivocom',
+              sku: 'TG465',
+              title: '5G Industrial Edge Computing Gateway',
+              desc: 'Sub-6GHz 5G NR, 4× GbE, RS232/485, Python/MQTT edge scripting, and -35°C to +75°C rated metal chassis.',
+              href: '/distribution/bivocom/',
+            };
+    } else if (need === 'optic') {
+      rec =
+        scale === 'ent'
+          ? {
+              brand: 'NPCOM',
+              sku: 'NP-QSFP40G-LR4',
+              title: '40GBASE-LR4 QSFP+ Optical Transceiver',
+              desc: 'Carrier-grade 10km single-mode fiber module with 100% OEM coding for Cisco, HPE, Fortinet, and ORing cores.',
+              href: '/distribution/npcom/',
+            }
+          : {
+              brand: 'NPCOM',
+              sku: 'NP-SFP10G-LR-I',
+              title: '10GBASE-LR Industrial SFP+ Module',
+              desc: 'Extended -40°C to +85°C optical transceiver tested for harsh outdoor Middle East fiber runs and ring uplinks.',
+              href: '/distribution/npcom/',
+            };
+    } else if (need === 'm365') {
+      rec = {
+        brand: 'Microsoft',
+        sku: 'MS-365-ENT',
+        title: 'Microsoft 365, Defender & Intune Rollout',
+        desc: 'Zero-downtime Exchange Online migration, Conditional Access MFA, Defender hardening, and Copilot readiness audit.',
+        href: '/partners/microsoft/',
+      };
+    } else if (need === 'ai') {
+      rec =
+        env === 'office'
+          ? {
+              brand: 'Caltor.ai',
+              sku: 'CALTOR-FDE',
+              title: 'Forward-Deployed Enterprise AI Pod',
+              desc: 'Custom RAG copilots, ERP/API automation, and governed production AI engineering with UAE local engagement.',
+              href: '/distribution/caltor-ai/',
+            }
+          : {
+              brand: 'Zilk.ai',
+              sku: 'ZILK-NMS-PRO',
+              title: 'Zilk NMS Pro & ZSAT Security Audit',
+              desc: 'Automated topology discovery, AI fault correlation, and vulnerability posture scanning for multi-site networks.',
+              href: '/distribution/zilk-ai/',
+            };
+    }
+
+    if (brandEl) brandEl.textContent = `RECOMMENDED · ${rec.brand.toUpperCase()}`;
+    if (skuEl) skuEl.textContent = rec.sku;
+    if (titleEl) titleEl.textContent = rec.title;
+    if (descEl) descEl.textContent = rec.desc;
+    if (addBtn) {
+      addBtn.dataset.sku = rec.sku;
+      addBtn.dataset.name = rec.title;
+      addBtn.dataset.brand = rec.brand;
+    }
+    if (linkEl) linkEl.href = rec.href;
+  };
+
+  needEl?.addEventListener('change', updateRecommendation);
+  envEl?.addEventListener('change', updateRecommendation);
+  scaleEl?.addEventListener('change', updateRecommendation);
+</script>

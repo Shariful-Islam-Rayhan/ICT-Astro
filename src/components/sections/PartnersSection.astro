@@ -1,0 +1,225 @@
+---
+import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../data/partners';
+---
+
+<section class="section-band subtle" id="partners">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 04 · {TOTAL_PARTNER_COUNT}+ Global Vendor Ecosystems</div>
+        <h2 class="h2-section">Flagship Microsoft &amp; Technology Partners</h2>
+      </div>
+      <p class="lead">
+        Every capability backed by our global hardware, cloud, and cybersecurity vendors is supplied, licensed, deployed, and supported locally by ICT International LLC in Dubai.
+      </p>
+    </div>
+
+    <div class="ms-flagship">
+      <div class="ms-left">
+        <span class="tag brand"><i></i>FLAGSHIP MICROSOFT HUB</span>
+        <h3>Full-stack Microsoft 365, Azure, Defender &amp; Copilot delivery</h3>
+        <p class="muted">
+          From zero-downtime Exchange Online migrations and Teams Voice to Intune MDM hardening and AI Copilot readiness assessments across UAE organizations.
+        </p>
+        <div class="ms-ctas">
+          <a href="/partners/microsoft/" class="btn primary">Explore Microsoft Hub</a>
+          <button
+            type="button"
+            class="btn secondary"
+            data-add-rfq
+            data-sku="MS-365-BUNDLE"
+            data-name="Microsoft 365 & Security Migration Assessment"
+            data-brand="Microsoft"
+          >
+            + Add to RFQ
+          </button>
+        </div>
+      </div>
+
+      <div class="ms-grid">
+        {MICROSOFT_PILLARS.map((p) => (
+          <div class="ms-cell">
+            <span class="mono ms-code">{p.code}</span>
+            <strong>{p.title}</strong>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="pg-wrap">
+      {PARTNER_GROUPS.map((grp) => (
+        <div class="pg-group">
+          <div class="pg-title mono">{grp.group}</div>
+          <div class="vendor-grid">
+            {grp.vendors.map((v) => (
+              <a href={v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`} class="vendor-card">
+                <div class="vc-logo-stage" style="height:44px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:4px;">
+                  {v.logo ? (
+                    <img src={v.logo} alt={`${v.name} logo`} style="max-width:128px;max-height:34px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
+                  ) : (
+                    <strong class="mono">{v.name}</strong>
+                  )}
+                </div>
+                <strong>{v.name}</strong>
+                <span>{v.focus}</span>
+                <em class="vc-more mono">View details &rarr;</em>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div style="margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
+      <span class="muted-sm">Includes 5 global distribution brands: Caltor, Zilk, ORing, Bivocom &amp; NPCOM.</span>
+      <a href="/partners/" class="btn tertiary">View complete Partner Directory &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ms-flagship {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 3.2vw, 36px);
+    display: grid;
+    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
+    gap: 28px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 1020px) {
+    .ms-flagship {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ms-left {
+    display: grid;
+    align-content: start;
+    gap: 14px;
+  }
+
+  .ms-left h3 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .ms-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .ms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 620px) {
+    .ms-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ms-cell {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    padding: 14px 16px;
+    display: grid;
+    gap: 5px;
+  }
+
+  .ms-code {
+    font-size: 11px;
+    color: var(--color-brand);
+  }
+
+  .ms-cell strong {
+    font-size: 14.5px;
+  }
+
+  .ms-cell p {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.45;
+  }
+
+  .pg-wrap {
+    display: grid;
+    gap: 26px;
+  }
+
+  .pg-title {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    margin-bottom: 10px;
+  }
+
+  .vendor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .vendor-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: border-color var(--t-micro) var(--ease), transform 220ms var(--ease);
+  }
+
+  .vendor-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .vc-more {
+    margin-top: auto;
+    padding-top: 6px;
+    font-style: normal;
+    font-size: 10.5px;
+    color: var(--color-brand);
+    letter-spacing: 0.04em;
+  }
+
+  .vc-logo-stage {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 4px;
+  }
+
+  .vc-logo-stage img {
+    max-width: 126px;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .vendor-card strong {
+    font-size: 14px;
+  }
+
+  .vendor-card span {
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.38;
+  }
+</style>

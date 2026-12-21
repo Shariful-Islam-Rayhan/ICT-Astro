@@ -1,0 +1,152 @@
+---
+import { EXAM_PARTNERS, CANDIDATE_CHECKLIST } from '../../data/testingCenter';
+import { COMPANY } from '../../data/company';
+---
+
+<section class="section-band" id="testing-center">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">§ 06 · Business Bay, Dubai</div>
+        <h2 class="h2-section">Authorized Testing Center Portal</h2>
+      </div>
+      <div style="display:grid;gap:12px;justify-items:start;">
+        <p class="lead">
+          Sit your official global certification exam in a quiet, proctored, climate-controlled testing room at Sobha Ivory 1, Business Bay. Select your delivery partner below to go straight to official booking.
+        </p>
+        <a href="/testing-center/" class="btn tertiary">Full candidate ID rules &amp; directions &rarr;</a>
+      </div>
+    </div>
+
+    <div class="tc-grid">
+      {EXAM_PARTNERS.map((ep) => (
+        <article class="card tc-card">
+          <div class="tc-top">
+            <span class="tag success"><i></i>{ep.badge}</span>
+          </div>
+          <div class="tc-logo-box" style="height:78px;padding:10px 14px;border-radius:6px;background:var(--color-bg);border:1px solid var(--color-line);display:flex;align-items:center;justify-content:center;">
+            <img src={ep.logo} alt={`${ep.name} logo`} style="max-width:155px;max-height:54px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
+          </div>
+          <h3>{ep.name}</h3>
+          <p class="muted-sm">{ep.summary}</p>
+          <div class="tc-foot">
+            <a href={ep.portalUrl} target="_blank" rel="noopener" class="btn primary" style="width:100%;">
+              Book For Exam &nearr;
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="tc-check-strip">
+      <div>
+        <div class="mono tc-ck-title">TEST-DAY CANDIDATE CHECKLIST · {COMPANY.office.toUpperCase()}</div>
+        <ul>
+          {CANDIDATE_CHECKLIST.slice(0, 3).map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="tc-ck-actions">
+        <a href={COMPANY.telHref} class="btn secondary">Call {COMPANY.tel}</a>
+        <a href="/testing-center/" class="btn primary">View Directions &amp; Rules</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tc-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 1120px) {
+    .tc-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .tc-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--color-surface);
+    padding: 20px;
+  }
+
+  .tc-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .tc-logo-box {
+    height: 78px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tc-logo-box img {
+    max-width: 155px;
+    max-height: 54px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .tc-foot {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .tc-check-strip {
+    margin-top: 22px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-subtle);
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) auto;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .tc-check-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tc-ck-title {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    color: var(--color-brand);
+    margin-bottom: 10px;
+  }
+
+  .tc-check-strip ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 5px;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .tc-ck-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

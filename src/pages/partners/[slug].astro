@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_PARTNERS, PARTNER_GROUPS, type PartnerVendor } from '../../data/partners';
+import { COMPANY } from '../../data/company';
+import { getSolutionBySlug } from '../../data/solutions';
+
+export function getStaticPaths() {
+  return ALL_PARTNERS.filter((p) => p.slug !== 'microsoft').map((partner) => ({
+    params: { slug: partner.slug },
+    props: { partner },
+  }));
+}
+
+interface Props {
+  partner: PartnerVendor & { group: string };
+}
+
+const { partner } = Astro.props;
+const relatedSolution = getSolutionBySlug(partner.relatedSolutionSlug);
+const groupObj = PARTNER_GROUPS.find((g) => g.group === partner.group);
+const siblingPartners = (groupObj?.vendors || []).filter((v) => v.slug !== partner.slug).slice(0, 6);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${partner.name} Solutions & Supply in Dubai, UAE`,
+  serviceType: partner.focus,
+  provider: {
+    '@type': 'LocalBusiness',
+    name: COMPANY.legalName,
+    url: COMPANY.domain,
+  },
+  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'UAE', 'GCC'],
+  description: partner.overview,
+};
+---
+
+<BaseLayout
+  title={`${partner.name} Partner in Dubai & UAE — ${partner.focus} | ICT International LLC`}
+  description={`Authorized ${partner.name} supply, licensing, architecture, and 24/7 support in Dubai & UAE by ICT International LLC. ${partner.tagline}`}
+  extraSchema={[serviceSchema]}
+>
+  <!-- UNIQUE VENDOR DOSSIER HERO -->
+  <section class="vd-hero">
+    <div class="container vd-hero-grid">
+      <div class="vd-main">
+        <div class="breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/partners/">Partners</a><span>/</span>
+          <span>{partner.name}</span>
+        </div>
+
+        <div class="vd-brand-head">
+          <div class="vd-logo-card">
+            {partner.logo ? (
+              <img src={partner.logo} alt={`${partner.name} logo`} />
+            ) : (
+              <strong class="mono">{partner.name}</strong>
+            )}
+          </div>
+          <div>
+            <div class="eyebrow">{partner.group}</div>
+            <h1 class="h1-display vd-title">{partner.name} Partner in Dubai &amp; UAE</h1>
+          </div>
+        </div>
+
+        <p class="vd-tagline">{partner.tagline}</p>
+        <p class="muted vd-overview">{partner.overview}</p>
+
+        <div class="vd-ctas">
+          <button
+            type="button"
+            class="btn primary lg"
+            data-add-rfq
+            data-sku={`PARTNER-${partner.slug.toUpperCase()}`}
+            data-name={`${partner.name} — Hardware / Licensing Quote`}
+            data-brand={partner.name}
+          >
+            + Request {partner.name} Quote
+          </button>
+          <a href={`mailto:${COMPANY.salesEmail}?subject=${encodeURIComponent(`${partner.name} UAE Quotation Request`)}`} class="btn secondary lg">
+            Email Sales Desk
+          </a>
+          {partner.distroSlug && (
+            <a href={`/distribution/${partner.distroSlug}/`} class="btn tertiary">
+              Open {partner.name} Distribution Catalog &rarr;
+            </a>
+          )}
+        </div>
+      </div>
+
+      <aside class="vd-side dark">
+        <div class="mono vd-side-kicker">VENDOR DOSSIER · {partner.slug.toUpperCase()}</div>
+        <div class="vd-meta-row">
+          <span>CORE FOCUS</span>
+          <strong>{partner.focus}</strong>
+        </div>
+        <div class="vd-meta-row">
+          <span>UAE COVERAGE</span>
+          <strong>Dubai, Abu Dhabi, Sharjah &amp; GCC</strong>
+        </div>
+        <div class="vd-meta-row">
+          <span>QUOTATION EMAIL</span>
+          <strong><a href={COMPANY.salesEmailHref} style="color:var(--dark-accent);">{COMPANY.salesEmail}</a></strong>
+        </div>
+        <div class="vd-meta-row">
+          <span>WHATSAPP DESK</span>
+          <strong><a href="https://wa.me/971521246594" target="_blank" rel="noopener" style="color:#68D112;">+971 52 124 6594 &nearr;</a></strong>
+        </div>
+        {relatedSolution && (
+          <a href={`/solutions/${relatedSolution.slug}/`} class="btn secondary sm" style="width:100%;margin-top:6px;">
+            Related: {relatedSolution.shortTitle} &rarr;
+          </a>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <!-- Product & Licensing Portfolio Matrix -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Products &amp; Licensing</div>
+          <h2 class="h2-section">{partner.name} Portfolio We Supply</h2>
+        </div>
+        <p class="lead">
+          Add any {partner.name} product family or licensing tier straight to your consolidated UAE RFQ cart for tender pricing and availability.
+        </p>
+      </div>
+
+      <div class="vd-prod-grid">
+        {partner.products.map((item) => (
+          <article class="card vd-prod-card">
+            <span class="mono vd-prod-code">{item.code}</span>
+            <h3>{item.name}</h3>
+            <p class="muted-sm">{item.detail}</p>
+            <div style="margin-top:auto;padding-top:10px;">
+              <button
+                type="button"
+                class="btn secondary sm"
+                data-add-rfq
+                data-sku={item.code}
+                data-name={`${partner.name} — ${item.name}`}
+                data-brand={partner.name}
+              >
+                + Add to RFQ
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UAE Delivery Services + Target Verticals -->
+  <section class="section-band subtle">
+    <div class="container vd-two-col">
+      <div class="card">
+        <div class="eyebrow">Local Engineering</div>
+        <h2 class="h3-card" style="margin-bottom:14px;">ICT Dubai Delivery Services for {partner.name}</h2>
+        <ul class="vd-check-list">
+          {partner.uaeServices.map((srv) => <li>{srv}</li>)}
+        </ul>
+      </div>
+
+      <div class="card" style="background:var(--color-bg);display:flex;flex-direction:column;gap:16px;">
+        <div>
+          <div class="eyebrow">Best Suited For</div>
+          <h2 class="h3-card" style="margin-bottom:14px;">Target UAE Industries</h2>
+          <div class="vd-vert-chips">
+            {partner.idealFor.map((v) => <span>{v}</span>)}
+          </div>
+        </div>
+        <div class="vd-quote-banner">
+          <div class="mono" style="font-size:10.5px;color:var(--color-brand);letter-spacing:0.08em;">NEED {partner.name.toUpperCase()} TENDER PRICING?</div>
+          <p class="muted-sm">Send your BOQ, seat count, or renewal dates to <strong>{COMPANY.salesEmail}</strong> for a fast formal quotation from Business Bay.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a href="/contact/?tab=rfq" class="btn primary sm">Submit RFQ Form</a>
+            <a href="/ai-agent/" class="btn secondary sm">Ask ICT AI Agent</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sibling Partners in Same Category -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">Explore More · {partner.group}</div>
+          <h2 class="h2-section">Related Technology Partners</h2>
+        </div>
+        <a href="/partners/" class="btn tertiary" style="justify-self:end;">View All 35+ Partners &rarr;</a>
+      </div>
+      <div class="vd-sib-grid">
+        {siblingPartners.map((s) => (
+          <a href={s.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${s.slug}/`} class="card vd-sib-card">
+            <div class="vd-sib-logo">
+              {s.logo ? (
+                <img src={s.logo} alt={`${s.name} logo`} loading="lazy" decoding="async" />
+              ) : (
+                <strong class="mono">{s.name}</strong>
+              )}
+            </div>
+            <strong>{s.name}</strong>
+            <span class="muted-sm">{s.focus}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .vd-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(38px, 5vw, 68px);
+  }
+
+  .vd-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.72fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  @media (max-width: 980px) {
+    .vd-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vd-brand-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .vd-logo-card {
+    width: 148px;
+    height: 76px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    display: grid;
+    place-items: center;
+    padding: 12px 16px;
+    flex: none;
+  }
+
+  .vd-logo-card img {
+    max-width: 100%;
+    max-height: 46px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .vd-title {
+    font-size: clamp(30px, 3.6vw, 48px);
+    line-height: 1.08;
+  }
+
+  .vd-tagline {
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 700;
+    color: var(--color-brand);
+    line-height: 1.32;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+
+  .vd-overview {
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 64ch;
+    margin-bottom: 24px;
+  }
+
+  .vd-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .vd-side {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .vd-side-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dark-accent);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--dark-line);
+  }
+
+  .vd-meta-row {
+    display: grid;
+    gap: 3px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--dark-line);
+  }
+
+  .vd-meta-row span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--dark-text-secondary);
+  }
+
+  .vd-meta-row strong {
+    font-size: 14px;
+  }
+
+  .vd-prod-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .vd-prod-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vd-prod-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .vd-prod-code {
+    font-size: 11px;
+    color: var(--color-brand);
+    letter-spacing: 0.06em;
+  }
+
+  .vd-prod-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .vd-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .vd-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vd-check-list {
+    padding-left: 18px;
+    display: grid;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .vd-check-list li::marker {
+    color: var(--color-brand);
+  }
+
+  .vd-vert-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .vd-vert-chips span {
+    padding: 7px 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .vd-quote-banner {
+    margin-top: auto;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-brand);
+    background: var(--color-brand-soft);
+    display: grid;
+    gap: 8px;
+  }
+
+  .vd-sib-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .vd-sib-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .vd-sib-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .vd-sib-card {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .vd-sib-logo {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .vd-sib-logo img {
+    max-width: 120px;
+    max-height: 30px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+</style>
