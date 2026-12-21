@@ -116,11 +116,15 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
             <div class="mega-col">
               <div class="mega-eyebrow mono">FLAGSHIP MICROSOFT HUB</div>
               {MICROSOFT_PILLARS.slice(0, 4).map((m) => (
-                <a href="/partners/microsoft/" class="mega-link" role="menuitem">
+                <a href={`/partners/microsoft/${m.slug}/`} class="mega-link" role="menuitem">
                   <strong>{m.title}</strong>
                   <span>{m.code} · UAE Delivery</span>
                 </a>
               ))}
+              <div class="mega-pills">
+                <a href="/partners/microsoft/defender-security/">Defender Security</a>
+                <a href="/partners/microsoft/intune-copilot/">Intune &amp; Copilot</a>
+              </div>
             </div>
             <div class="mega-col">
               <div class="mega-eyebrow mono">SECURITY &amp; NETWORKING</div>

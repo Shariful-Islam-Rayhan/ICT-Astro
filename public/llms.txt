@@ -33,7 +33,7 @@
 - /solutions/managed-it-support/
 
 ## Flagship Partners & Services
-- Microsoft Flagship Hub: /partners/microsoft/ (M365, Azure, Teams Voice/Rooms, Defender, Intune, Copilot)
+- Microsoft Flagship Hub: /partners/microsoft/ (6 dedicated pillar pages: `/partners/microsoft/microsoft-365-licensing/`, `/partners/microsoft/exchange-online-migrations/`, `/partners/microsoft/teams-voice-rooms/`, `/partners/microsoft/azure-infrastructure-backup/`, `/partners/microsoft/defender-security/`, `/partners/microsoft/intune-copilot/`)
 - 30+ Dedicated Partner Pages: /partners/ (Fortinet `/partners/fortinet/`, Cisco `/partners/cisco/`, HPE `/partners/hpe/`, Dell EMC `/partners/dell-emc/`, VMware `/partners/vmware/`, Veeam `/partners/veeam/`, Acronis `/partners/acronis/`, Crestron `/partners/crestron/`, Synology `/partners/synology/`, Barracuda, ThreatDown, DNSFilter, EasyDMARC, LastPass, SAASPASS, Google Cloud, Dropbox, Red Hat, Iperius, Lenovo, HP, H3C, Eoptolink, Aurus, Pyramid, Lansweeper, AnyDesk, ORing, Bivocom)
 - IT Services, Resource Outsourcing & Managed SLA/AMC: /services/
 

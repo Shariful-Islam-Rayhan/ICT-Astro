@@ -38,11 +38,12 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
 
       <div class="ms-grid">
         {MICROSOFT_PILLARS.map((p) => (
-          <div class="ms-cell">
+          <a href={`/partners/microsoft/${p.slug}/`} class="ms-cell">
             <span class="mono ms-code">{p.code}</span>
             <strong>{p.title}</strong>
             <p>{p.desc}</p>
-          </div>
+            <em class="vc-more mono">View details &rarr;</em>
+          </a>
         ))}
       </div>
     </div>
@@ -133,8 +134,15 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
     border-radius: var(--radius-sm);
     background: var(--color-bg);
     padding: 14px 16px;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 5px;
+    transition: border-color var(--t-micro) var(--ease), transform 220ms var(--ease);
+  }
+
+  .ms-cell:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
   }
 
   .ms-code {

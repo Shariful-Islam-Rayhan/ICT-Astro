@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { DISTRIBUTION_BRANDS } from '../data/distribution';
 import { SOLUTIONS } from '../data/solutions';
-import { ALL_PARTNERS } from '../data/partners';
+import { ALL_PARTNERS, MICROSOFT_PILLARS } from '../data/partners';
 
 export const GET: APIRoute = () => {
   const site = 'https://ict-international.ae';
@@ -14,6 +14,7 @@ export const GET: APIRoute = () => {
     ...SOLUTIONS.map((s) => `/solutions/${s.slug}/`),
     '/partners/',
     '/partners/microsoft/',
+    ...MICROSOFT_PILLARS.map((m) => `/partners/microsoft/${m.slug}/`),
     ...ALL_PARTNERS.filter((p) => p.slug !== 'microsoft').map((p) => `/partners/${p.slug}/`),
     '/services/',
     '/testing-center/',

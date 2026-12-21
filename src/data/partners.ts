@@ -1,33 +1,179 @@
-export const MICROSOFT_PILLARS = [
+export interface MicrosoftPillar {
+  slug: string;
+  code: string;
+  title: string;
+  shortTitle: string;
+  desc: string;
+  heroHeadline: string;
+  overview: string;
+  deliverables: { sku: string; title: string; detail: string }[];
+  rolloutSteps: string[];
+  idealFor: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export const MICROSOFT_PILLARS: MicrosoftPillar[] = [
   {
+    slug: 'microsoft-365-licensing',
     code: 'MS-01',
     title: 'Microsoft 365 Licensing & Setup',
+    shortTitle: 'M365 Licensing',
     desc: 'Business Basic/Standard/Premium, E3 & E5 tenant provisioning, DNS/DKIM/DMARC hardening, and zero-loss onboarding.',
+    heroHeadline: 'Microsoft 365 Licensing & Tenant Setup in Dubai',
+    overview: 'Right-size your Microsoft 365 subscriptions and launch on a hardened, UAE-ready tenant engineered by ICT International. We handle CSP license optimization, domain verification, SPF/DKIM/DMARC email authentication, Conditional Access MFA, and full staff onboarding from Business Bay.',
+    deliverables: [
+      { sku: 'MS01-CSP', title: 'CSP Licensing & Cost Audit', detail: 'Compare Business Basic/Standard/Premium vs E3 & E5 to remove unused seats and overlap.' },
+      { sku: 'MS01-TENANT', title: 'Hardened Tenant Provisioning', detail: 'Entra ID groups, admin break-glass accounts, MFA baseline, and UAE region alignment.' },
+      { sku: 'MS01-DNS', title: 'SPF, DKIM & DMARC Enforcement', detail: 'Authenticated custom domain routing that stops spoofing and improves inbox deliverability.' },
+      { sku: 'MS01-ONB', title: 'User Onboarding & Handover', detail: 'License assignment, Outlook/Teams setup, admin runbook, and local Dubai escalation desk.' },
+    ],
+    rolloutSteps: [
+      'Audit existing headcount, mail usage, and security requirements',
+      'Recommend optimal Microsoft 365 license mix with annual vs monthly options',
+      'Provision tenant, verify domain DNS, and configure SPF / DKIM / DMARC',
+      'Enable Conditional Access MFA and role-based administrator governance',
+      'Deliver admin documentation and ongoing ICT International CSP support',
+    ],
+    idealFor: ['New Dubai Companies', 'Growing SMEs (10–250 Seats)', 'Multi-Branch Groups', 'Annual Renewal Optimization'],
+    faqs: [
+      { q: 'Can ICT International consolidate our existing Microsoft 365 licenses?', a: 'Yes — we can audit your current billing, remove redundant add-ons, and transition licensing cleanly under one accountable Dubai CSP support team with zero downtime.' },
+      { q: 'Which Microsoft 365 plan fits most UAE offices?', a: 'Business Premium covers most 10–300 user offices because it bundles Exchange, Teams, Defender for Business, and Intune MDM. Larger or regulated entities typically choose E3 or E5.' },
+    ],
   },
   {
+    slug: 'exchange-online-migrations',
     code: 'MS-02',
     title: 'Exchange Online Migrations',
+    shortTitle: 'Exchange Migrations',
     desc: 'Cutover, staged, or hybrid migrations from cPanel, IMAP, Google Workspace, or on-prem Exchange with zero downtime.',
+    heroHeadline: 'Zero-Downtime Exchange Online Migrations in UAE',
+    overview: 'Move corporate email, calendars, contacts, and shared mailboxes to Microsoft Exchange Online without losing a single message or interrupting business hours. Our Dubai migration engineers pre-stage delta syncs and execute clean weekend or off-peak MX cutovers across cPanel, IMAP, Google Workspace, and legacy Exchange servers.',
+    deliverables: [
+      { sku: 'MS02-AUDIT', title: 'Mailbox & Mail-Flow Discovery', detail: 'Inventory mailbox sizes, PST archives, aliases, distribution lists, and third-party SMTP relays.' },
+      { sku: 'MS02-SYNC', title: 'Pre-Staged Delta Migration', detail: 'Migrate historical email in the background while staff keep working on their existing server.' },
+      { sku: 'MS02-MX', title: 'Clean MX Cutover & Hybrid', detail: 'Scheduled cutover with instant routing verification, mobile re-sync, and rollback protection.' },
+      { sku: 'MS02-SEC', title: 'Anti-Phishing & Archive Setup', detail: 'Defender for Office 365 policies, retention tags, and immutable mailbox archiving.' },
+    ],
+    rolloutSteps: [
+      'Audit source mailboxes, shared folders, calendars, and printer/ERP SMTP relays',
+      'Lower DNS TTL and prepare Exchange Online recipients, aliases, and groups',
+      'Run initial bulk migration and incremental delta syncs in the background',
+      'Execute scheduled MX cutover with live send/receive verification',
+      'Support Outlook, iOS, and Android profile updates plus post-cutover hypercare',
+    ],
+    idealFor: ['cPanel / IMAP Upgrades', 'Google Workspace to M365', 'On-Prem Exchange 2016/2019', 'M&A Tenant Consolidations'],
+    faqs: [
+      { q: 'Will our team experience email downtime during migration?', a: 'No — by pre-staging historical mail ahead of cutover and performing final delta syncs after hours, teams keep sending and receiving mail seamlessly.' },
+      { q: 'Can you also migrate Google Drive or old file shares?', a: 'Yes — alongside Exchange Online mailboxes, we migrate Drive, Dropbox, and on-prem file servers into SharePoint Online and OneDrive with mapped permissions.' },
+    ],
   },
   {
+    slug: 'teams-voice-rooms',
     code: 'MS-03',
     title: 'Microsoft Teams Voice & Rooms',
+    shortTitle: 'Teams Voice & Rooms',
     desc: 'Direct Routing telephony, boardroom MTR hardware commissioning, governance policies, and SharePoint collaboration.',
+    heroHeadline: 'Microsoft Teams Voice & Boardroom Rooms in Dubai',
+    overview: 'Unify corporate calling, video meetings, and document collaboration inside Microsoft Teams. ICT International architects Teams Direct Routing SIP telephony and commissions certified Microsoft Teams Rooms (MTR) hardware paired with Crestron, Lenovo ThinkSmart, and Poly/HP boardroom ecosystems across the UAE.',
+    deliverables: [
+      { sku: 'MS03-VOICE', title: 'Teams Phone & Direct Routing', detail: 'Auto-attendants, call queues, voicemail, and compliant UAE SIP trunk integration.' },
+      { sku: 'MS03-MTR', title: 'Teams Rooms (MTR) Boardrooms', detail: 'Certified touch consoles, beamforming mics, dual 4K displays, and one-touch join.' },
+      { sku: 'MS03-SP', title: 'SharePoint & Team Governance', detail: 'Structured department sites, external guest policies, and lifecycle naming guardrails.' },
+      { sku: 'MS03-ADOPT', title: 'Acoustic Tuning & Training', detail: 'Live room echo tuning, receptionist console handover, and staff adoption sessions.' },
+    ],
+    rolloutSteps: [
+      'Survey meeting room dimensions, acoustics, existing displays, and cabling',
+      'Size certified MTR compute, camera bars, microphones, and PoE switching',
+      'Configure Teams Phone routing, call queues, and SharePoint site permissions',
+      'Install rack hardware, commission touch panels, and test remote call quality',
+      'Deliver executive meeting-room quick-start guides and preventive AV AMC',
+    ],
+    idealFor: ['Executive Boardrooms', 'Multi-Floor HQs', 'Hybrid Sales & Support Teams', 'Training & Conference Centers'],
+    faqs: [
+      { q: 'Which Teams Rooms hardware brands do you supply in Dubai?', a: 'We supply, install, and support Crestron Flex, Lenovo ThinkSmart Core MTR kits, and HP/Poly video bars — integrated directly with your room displays and lighting.' },
+      { q: 'Can we keep our existing Dubai office phone numbers?', a: 'Depending on your carrier circuit and SBC setup, Teams Direct Routing integrates with existing local SIP trunks and PBX extensions.' },
+    ],
   },
   {
+    slug: 'azure-infrastructure-backup',
     code: 'MS-04',
     title: 'Azure Infrastructure & Backup',
+    shortTitle: 'Azure & Backup',
     desc: 'Virtual machines, VNet landing zones, Entra ID hybrid sync, Azure Backup, and site-recovery replication.',
+    heroHeadline: 'Microsoft Azure Infrastructure, DR & Backup in UAE',
+    overview: 'Run scalable enterprise workloads on Microsoft Azure with UAE-aligned data residency, resilient network landing zones, and automated disaster recovery. ICT International designs, migrates, secures, and optimizes Azure VMs, hybrid Active Directory, Azure Backup, and Azure Site Recovery for Dubai and GCC enterprises.',
+    deliverables: [
+      { sku: 'MS04-LZ', title: 'Azure Landing Zone & VNets', detail: 'Hub-and-spoke networking, NSGs, VPN/ExpressRoute peering, and RBAC governance.' },
+      { sku: 'MS04-VM', title: 'Lift-and-Shift VM & SQL Hosting', detail: 'Move legacy on-prem servers and ERP databases into right-sized Azure compute.' },
+      { sku: 'MS04-HYB', title: 'Entra ID Hybrid Identity', detail: 'Seamless AD synchronization, SSO across SaaS apps, and conditional access policies.' },
+      { sku: 'MS04-DR', title: 'Azure Backup & Site Recovery', detail: 'Immutable recovery vaults, automated failover testing, and FinOps cost alerts.' },
+    ],
+    rolloutSteps: [
+      'Assess on-prem workloads, IOPS, bandwidth, and UAE residency requirements',
+      'Architect Azure hub-spoke VNet, firewalling, IAM, and cost-budget guardrails',
+      'Deploy Recovery Services Vaults and test backup/restore RTO & RPO targets',
+      'Migrate pilot workloads and verify ERP/application latency & SSO sign-in',
+      'Transition to ongoing Azure FinOps optimization and 24/7 SLA monitoring',
+    ],
+    idealFor: ['Hybrid Data Centers', 'ERP & SQL Hosting', 'Off-Site DR Replication', 'Multi-Site UAE Enterprises'],
+    faqs: [
+      { q: 'Can our Azure data stay inside the United Arab Emirates?', a: 'Yes — we architect deployments targeting Microsoft Azure UAE North (Dubai) and UAE Central (Abu Dhabi) regions for low latency and local residency.' },
+      { q: 'How do you keep monthly Azure costs predictable?', a: 'We combine right-sized VMs, Reserved Instances, scheduled shutdowns for non-production servers, and automated budget alerts inside Azure Cost Management.' },
+    ],
   },
   {
+    slug: 'defender-security',
     code: 'MS-05',
     title: 'Defender Security Suite',
+    shortTitle: 'Defender Security',
     desc: 'Defender for Office 365, Endpoint, Identity, Cloud Apps, DLP policies, and Microsoft Secure Score uplift.',
+    heroHeadline: 'Microsoft Defender XDR & Zero Trust Security in Dubai',
+    overview: 'Activate the full security stack already built into your Microsoft 365 investment. ICT International deploys and tunes Defender for Office 365, Defender for Endpoint, Defender for Identity, and Microsoft Purview DLP — closing misconfigurations and measurably lifting your organization’s Microsoft Secure Score.',
+    deliverables: [
+      { sku: 'MS05-MDO', title: 'Defender for Office 365', detail: 'Safe Links, Safe Attachments, anti-phishing impersonation & BEC protection.' },
+      { sku: 'MS05-MDE', title: 'Defender for Endpoint EDR/XDR', detail: 'Attack surface reduction, automated device isolation, and CVE vulnerability tracking.' },
+      { sku: 'MS05-DLP', title: 'Purview DLP & Sensitivity Labels', detail: 'Prevent accidental sharing of Emirates IDs, financial data, and contracts.' },
+      { sku: 'MS05-SCORE', title: 'Secure Score Uplift Sprint', detail: 'Baseline audit, prioritized remediation roadmap, and executive security reporting.' },
+    ],
+    rolloutSteps: [
+      'Run full Microsoft 365 & Defender Secure Score baseline assessment',
+      'Harden identities with phishing-resistant MFA and legacy-auth blocking',
+      'Roll out Defender for Endpoint & Office 365 policies in phased rings',
+      'Configure Purview sensitivity labels and Data Loss Prevention alerts',
+      'Deliver monthly threat posture reviews and incident-response playbooks',
+    ],
+    idealFor: ['Finance & Insurance', 'Legal & Advisory', 'Healthcare Groups', 'M365 E3/E5 & Premium Users'],
+    faqs: [
+      { q: 'Does Defender replace our existing antivirus software?', a: 'Yes — Defender for Endpoint Plan 2 provides enterprise EDR, attack surface reduction, and threat hunting natively integrated with Windows, macOS, iOS, and Android.' },
+      { q: 'Can you help us improve a low Microsoft Secure Score?', a: 'Yes — most tenants gain 25–45 points in the first 30 days through structured MFA, Conditional Access, safe-link, and privilege-reduction tuning.' },
+    ],
   },
   {
+    slug: 'intune-copilot',
     code: 'MS-06',
     title: 'Intune & Copilot Readiness',
+    shortTitle: 'Intune & Copilot',
     desc: 'MDM/MAM device enrollment, Autopilot provisioning, Purview data permissions audit, and Copilot AI rollout.',
+    heroHeadline: 'Microsoft Intune MDM & Copilot AI Readiness in UAE',
+    overview: 'Standardize every corporate laptop and mobile phone with zero-touch Microsoft Intune management — and prepare your SharePoint, Teams, and data permissions safely before rolling out Microsoft 365 Copilot AI across your teams.',
+    deliverables: [
+      { sku: 'MS06-MDM', title: 'Intune MDM / MAM Governance', detail: 'Compliance baselines, BitLocker encryption, app protection & remote wipe.' },
+      { sku: 'MS06-AUTO', title: 'Windows Autopilot Provisioning', detail: 'Ship new laptops straight to staff with automated corporate app & policy setup.' },
+      { sku: 'MS06-PERM', title: 'Copilot Permission Hygiene Audit', detail: 'Fix overshared SharePoint links and lock down sensitive HR/finance folders first.' },
+      { sku: 'MS06-AI', title: 'Copilot Pilot & Adoption Training', detail: 'Department-specific prompt playbooks, governance guardrails, and ROI tracking.' },
+    ],
+    rolloutSteps: [
+      'Audit existing Windows, macOS, iOS, and Android devices plus SharePoint access',
+      'Build Intune compliance policies, BitLocker escrow, and Autopilot profiles',
+      'Remediate overshared internal/external links and apply Purview labels',
+      'Launch controlled Microsoft 365 Copilot pilot with selected business units',
+      'Train staff on safe prompting and track weekly productivity adoption metrics',
+    ],
+    idealFor: ['Hybrid Remote Workforces', 'Multi-Device Enterprises', 'HR & Finance Teams', 'AI Transformation Programs'],
+    faqs: [
+      { q: 'Why do we need a permissions audit before enabling Copilot?', a: 'Copilot surfaces whatever files a user already has permission to view. Fixing overshared SharePoint folders and applying Purview labels first prevents accidental internal exposure of sensitive records.' },
+      { q: 'Does Intune work with personal (BYOD) mobile phones?', a: 'Yes — Intune App Protection (MAM) isolates corporate Outlook and Teams data inside an encrypted container without taking over the employee’s personal photos or apps.' },
+    ],
   },
 ];
 

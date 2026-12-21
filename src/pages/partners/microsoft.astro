@@ -102,17 +102,21 @@ const waves = [
             <div class="mono st-code">{p.code}</div>
             <h3>{p.title}</h3>
             <p>{p.desc}</p>
-            <button
-              type="button"
-              class="btn tertiary"
-              style="justify-self:start;margin-top:auto;"
-              data-add-rfq
-              data-sku={p.code}
-              data-name={p.title}
-              data-brand="Microsoft"
-            >
-              + Add {p.code} to RFQ &rarr;
-            </button>
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:auto;">
+              <a href={`/partners/microsoft/${p.slug}/`} class="btn tertiary">
+                Open {p.code} Guide &rarr;
+              </a>
+              <button
+                type="button"
+                class="btn secondary sm"
+                data-add-rfq
+                data-sku={p.code}
+                data-name={p.title}
+                data-brand="Microsoft"
+              >
+                + RFQ
+              </button>
+            </div>
           </article>
         ))}
       </div>
