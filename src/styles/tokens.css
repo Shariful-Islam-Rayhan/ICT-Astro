@@ -47,8 +47,9 @@
 :root,
 :root[data-palette="burgundy"] {
   --color-bg: #FFFFEB;
-  --color-surface: #FFFFFF;
+  --color-surface: #F2F2E0;
   --color-surface-subtle: #F2F2E0;
+  --color-surface-hover: #EAEAD4;
   --color-text: #1A1A1A;
   --color-text-secondary: #4D4D45;
   --color-text-muted: #6E6E64;
@@ -93,7 +94,7 @@
 /* PALETTE 02: WISPR FATHOM FOREST & ICT GREEN (#034F46 + #FFFFEB) */
 :root[data-palette="forest"] {
   --color-bg: #FFFFEB;
-  --color-surface: #FFFFFF;
+  --color-surface: #F2F2E0;
   --color-surface-subtle: #F2F2E0;
   --color-text: #1A1A1A;
   --color-text-secondary: #4D4D45;
@@ -121,7 +122,7 @@
 /* PALETTE 03: ELECTRIC COBALT & WISPR LUMEN (#0D4ED4 + #FFFFEB) */
 :root[data-palette="cobalt"] {
   --color-bg: #FFFFEB;
-  --color-surface: #FFFFFF;
+  --color-surface: #F2F2E0;
   --color-surface-subtle: #F2F2E0;
   --color-text: #1A1A1A;
   --color-text-secondary: #4D4D45;
@@ -149,7 +150,7 @@
 /* PALETTE 04: VAST CARBON & NEON CYAN (#1A1A1A + #FFFFEB) */
 :root[data-palette="cyan"] {
   --color-bg: #FFFFEB;
-  --color-surface: #FFFFFF;
+  --color-surface: #F2F2E0;
   --color-surface-subtle: #F2F2E0;
   --color-text: #1A1A1A;
   --color-text-secondary: #4D4D45;

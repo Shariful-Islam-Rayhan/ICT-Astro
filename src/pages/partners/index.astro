@@ -64,9 +64,9 @@ const groupKeys = ['All', ...PARTNER_GROUPS.map((g) => g.group), 'Distribution B
           <text x="166" y="108" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12.5" font-weight="700">ORing · Bivocom · NPCOM · Zilk · Caltor</text>
 
           <line x1="210" y1="126" x2="210" y2="146" stroke="#C9C9B2" stroke-width="1.5" />
-          <rect x="20" y="146" width="182" height="44" rx="6" fill="#FFFFFF" stroke="#1A1A1A" />
+          <rect x="20" y="146" width="182" height="44" rx="6" fill="#F2F2E0" stroke="#1A1A1A" />
           <text x="34" y="172" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12" font-weight="700">Security &amp; Networking (11)</text>
-          <rect x="218" y="146" width="182" height="44" rx="6" fill="#FFFFFF" stroke="#1A1A1A" />
+          <rect x="218" y="146" width="182" height="44" rx="6" fill="#F2F2E0" stroke="#1A1A1A" />
           <text x="234" y="172" fill="#1A1A1A" font-family="Archivo, sans-serif" font-size="12" font-weight="700">Cloud &amp; Backup (8)</text>
 
           <rect x="20" y="202" width="380" height="42" rx="6" fill="#F2F2E0" stroke="#C9C9B2" />
@@ -96,7 +96,7 @@ const groupKeys = ['All', ...PARTNER_GROUPS.map((g) => g.group), 'Distribution B
         {allVendors.map((v) => (
           <div class="vl-row" data-vname={`${v.name} ${v.focus} ${v.group}`.toLowerCase()} data-vcat={v.group}>
             <div class="vl-name" style="display:flex;align-items:center;gap:14px;">
-              <div style="width:92px;height:38px;display:grid;place-items:center;border:1px solid var(--color-line);border-radius:6px;background:#FFFFFF;padding:4px 8px;flex:none;">
+              <div style="width:92px;height:38px;display:grid;place-items:center;border:1px solid var(--color-line);border-radius:6px;background:var(--color-bg);padding:4px 8px;flex:none;">
                 {v.logo ? (
                   <img src={v.logo} alt={`${v.name} logo`} style="max-width:76px;max-height:26px;width:auto;height:auto;object-fit:contain;" loading="lazy" />
                 ) : (
