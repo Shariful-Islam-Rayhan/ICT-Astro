@@ -12,18 +12,42 @@ import { COMPANY } from '../data/company';
 interface Props {
   title: string;
   description?: string;
+  keywords?: string;
   canonical?: string;
   extraSchema?: Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'ICT International LLC — Recognized among the Best IT Companies in Dubai, UAE. Global distribution (Caltor, Zilk, ORing, Bivocom, NPCOM), enterprise IT solutions, Microsoft & 35+ partner services, and authorized Pearson VUE / PSI / Meazure / ICAI testing center.',
+  description = 'Best IT company in Dubai since 2017. Official UAE hardware distribution, enterprise networking, cybersecurity, IT AMC, Microsoft 365 & Testing Center.',
+  keywords = 'Best IT Companies in Dubai, IT Solutions Dubai, Enterprise Networking Solutions UAE, Video Conference System for Meeting Room Dubai, IT AMC Services Dubai, Cybersecurity Company Dubai, ORing Industrial Switch UAE, Bivocom 5G Router Dubai, NPCOM Optical Transceivers, Microsoft 365 Partner Dubai, Pearson VUE Test Center Business Bay, ICAI Exam Center Dubai, Managed IT Support Dubai',
   canonical = `${COMPANY.domain}${Astro.url.pathname}`,
   extraSchema = [],
 } = Astro.props;
 
 const ogImage = `${COMPANY.domain}/assets/brand/og-preview.png`;
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'ICT International LLC',
+  alternateName: 'ICT International Dubai',
+  url: COMPANY.domain,
+};
+
+const navSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: [
+    { '@type': 'SiteNavigationElement', position: 1, name: 'Distribution', url: `${COMPANY.domain}/distribution/` },
+    { '@type': 'SiteNavigationElement', position: 2, name: 'Solutions', url: `${COMPANY.domain}/solutions/` },
+    { '@type': 'SiteNavigationElement', position: 3, name: 'Services', url: `${COMPANY.domain}/services/` },
+    { '@type': 'SiteNavigationElement', position: 4, name: 'Partners', url: `${COMPANY.domain}/partners/` },
+    { '@type': 'SiteNavigationElement', position: 5, name: 'Testing Center', url: `${COMPANY.domain}/testing-center/` },
+    { '@type': 'SiteNavigationElement', position: 6, name: 'About Us', url: `${COMPANY.domain}/about/` },
+    { '@type': 'SiteNavigationElement', position: 7, name: 'Contact Us', url: `${COMPANY.domain}/contact/` },
+  ],
+};
 
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -36,7 +60,7 @@ const orgSchema = {
   email: COMPANY.email,
   foundingDate: '2017-03-11',
   slogan: COMPANY.slogan,
-  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'United Arab Emirates', 'GCC'],
+  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain', 'United Arab Emirates', 'GCC'],
   knowsAbout: [
     'Best IT Companies in Dubai',
     'Enterprise IT Solutions UAE',
@@ -48,7 +72,7 @@ const orgSchema = {
     'Pearson VUE Testing Center Business Bay',
     'PSI Exams, Meazure Learning & ICAI Dubai',
   ],
-  sameAs: [COMPANY.linkedinHref, COMPANY.facebookHref],
+  sameAs: [COMPANY.linkedinHref, COMPANY.facebookHref, COMPANY.gmbReviewHref],
   address: {
     '@type': 'PostalAddress',
     streetAddress: COMPANY.office,
@@ -71,7 +95,7 @@ const orgSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="Best IT Companies in Dubai, IT Solutions Dubai, IT Infrastructure UAE, ORing Industrial Switch UAE, Bivocom 5G Router Dubai, NPCOM Optical Transceivers, Zilk.ai, Caltor.ai, Microsoft 365 Partner Dubai, Pearson VUE Test Center Business Bay, ICAI Exam Center Dubai, Managed IT Support Dubai" />
+    <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -94,7 +118,7 @@ const orgSchema = {
     <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png" />
     <link rel="preload" href="/fonts/archivo-100-900-normal-0.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/ibm-plex-mono-500-normal-1.woff2" as="font" type="font/woff2" crossorigin />
-    <JsonLd data={[orgSchema, ...extraSchema]} />
+    <JsonLd data={[orgSchema, websiteSchema, navSchema, ...extraSchema]} />
   </head>
   <body>
     <Header currentPath={Astro.url.pathname} />

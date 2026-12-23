@@ -2,41 +2,26 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SOLUTIONS } from '../../data/solutions';
 
-const groupMap: Record<string, string> = {
-  'cyber-security': 'sec-cloud',
-  'cloud-iot': 'sec-cloud',
-  'networking': 'net-ot',
-  'industrial-iot': 'net-ot',
-  'structured-cabling': 'net-ot',
-  'wireless': 'net-ot',
-  'data-centers': 'sec-cloud',
-  'telephony-uc': 'ws-support',
-  'video-surveillance': 'ws-support',
-  'av-rooms': 'ws-support',
-  'power-backup-ups': 'ws-support',
-  'managed-it-support': 'ws-support',
-};
-
 const cyber = SOLUTIONS.find((s) => s.slug === 'cyber-security')!;
 const iiot = SOLUTIONS.find((s) => s.slug === 'industrial-iot')!;
 ---
 
 <BaseLayout
-  title="Enterprise IT Solutions Hub (12 Core Pillars) | ICT International LLC Dubai"
-  description="Comprehensive UAE IT infrastructure solutions: Cyber Security, Networking, Data Centers, Cloud & IoT, Industrial IoT, Structured Cabling, Wireless, Telephony, Surveillance, AV, UPS, and Managed IT."
+  title="Enterprise IT Solutions Dubai & UAE | ICT International"
+  description="22 enterprise IT solutions in Dubai & UAE: networking, video conferencing, cybersecurity, IT AMC, cloud, server rooms, structured cabling & OT IoT."
 >
   <!-- UNIQUE HERO: Centered Warm Stone (#F2F2E0) Banner w/ Integrated Domain Filter Bar -->
   <section class="sol-stone-hero">
     <div class="container sol-hero-center">
       <div class="breadcrumb" style="justify-content:center;"><a href="/">Home</a><span>/</span><span>Solutions</span></div>
-      <div class="eyebrow">12 Enterprise Infrastructure Pillars</div>
+      <div class="eyebrow">{SOLUTIONS.length} Enterprise Infrastructure Pillars</div>
       <h1 class="h1-display sol-h1">Architecture designed<br />to stay online.</h1>
       <p class="lead" style="margin-inline:auto;margin-top:16px;">
-        Filter across cybersecurity, industrial OT networking, data centers, cloud platforms, boardroom AV, and proactive 24/7 managed support.
+        Filter across cybersecurity, enterprise networking, video conferencing meeting rooms, IT AMC, industrial OT networking, data centers, cloud platforms, and proactive 24/7 managed support.
       </p>
 
       <div class="sol-filter-bar" role="tablist" aria-label="Filter solutions by domain">
-        <button type="button" class="sf-btn active" data-sf="all">All 12 Pillars</button>
+        <button type="button" class="sf-btn active" data-sf="all">All {SOLUTIONS.length} Pillars</button>
         <button type="button" class="sf-btn" data-sf="sec-cloud">Security &amp; Cloud</button>
         <button type="button" class="sf-btn" data-sf="net-ot">Networks &amp; OT Edge</button>
         <button type="button" class="sf-btn" data-sf="ws-support">Workspace, AV &amp; Support</button>
@@ -78,7 +63,7 @@ const iiot = SOLUTIONS.find((s) => s.slug === 'industrial-iot')!;
 
       <div class="editorial-list" id="sol-editorial-list">
         {SOLUTIONS.map((sol) => (
-          <a href={`/solutions/${sol.slug}/`} class="ed-row" data-sgroup={groupMap[sol.slug] || 'all'}>
+          <a href={`/solutions/${sol.slug}/`} class="ed-row" data-sgroup={sol.group}>
             <div class="mono ed-idx">{sol.index}</div>
             <div class="ed-main">
               <div class="ed-title-line">

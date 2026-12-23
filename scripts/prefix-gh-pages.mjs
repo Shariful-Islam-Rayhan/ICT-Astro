@@ -31,6 +31,8 @@ const PREFIXES = [
   'testing-center/',
   'ai-agent/',
   'contact/',
+  'uae/',
+  'clients/',
   'llms\\.txt',
   'robots\\.txt',
   'sitemap\\.xml',

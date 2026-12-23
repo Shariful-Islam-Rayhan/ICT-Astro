@@ -1,5 +1,5 @@
 ---
-import { SERVICES } from '../../data/services';
+import { SERVICES, ALL_SERVICES } from '../../data/services';
 ---
 
 <section class="section-band surface" id="services">
@@ -11,9 +11,9 @@ import { SERVICES } from '../../data/services';
       </div>
       <div style="display:grid;gap:14px;justify-items:start;">
         <p class="lead">
-          Structured consulting, turnkey deployment, zero-downtime migrations, resident engineers, and 24/7 annual maintenance contracts across Dubai and the UAE.
+          Structured consulting, turnkey deployment, zero-downtime migrations, resident engineers, and 24/7 annual maintenance contracts across Dubai and all 7 UAE Emirates.
         </p>
-        <a href="/services/" class="btn tertiary">View full Services &amp; SLA overview &rarr;</a>
+        <a href="/services/" class="btn tertiary">Explore all {ALL_SERVICES.length} dedicated service pages &rarr;</a>
       </div>
     </div>
 
@@ -32,7 +32,9 @@ import { SERVICES } from '../../data/services';
           {SERVICES.map((srv) => (
             <tr>
               <td class="sku">{srv.index}</td>
-              <td style="font-weight:700;white-space:nowrap;">{srv.title}</td>
+              <td style="font-weight:700;white-space:nowrap;">
+                <a href={`/services/${srv.slug}/`} class="srv-row-link">{srv.title} &rarr;</a>
+              </td>
               <td style="color:var(--color-text-secondary);font-size:13.5px;">{srv.desc}</td>
               <td class="mono" style="font-size:12px;white-space:nowrap;">{srv.scope}</td>
               <td><span class="tag">{srv.sla}</span></td>
@@ -43,3 +45,15 @@ import { SERVICES } from '../../data/services';
     </div>
   </div>
 </section>
+
+<style>
+  .srv-row-link {
+    color: var(--color-text);
+    transition: color var(--t-micro) var(--ease);
+  }
+  .srv-row-link:hover {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

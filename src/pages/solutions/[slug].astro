@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SOLUTIONS, type SolutionItem } from '../../data/solutions';
+import { ALL_SERVICES } from '../../data/services';
+import { ALL_PARTNERS } from '../../data/partners';
+import { COMPANY } from '../../data/company';
 
 export function getStaticPaths() {
   return SOLUTIONS.map((sol, idx) => ({
@@ -19,11 +22,53 @@ interface Props {
   nextSol: SolutionItem;
 }
 const { sol, prevSol, nextSol } = Astro.props;
+
+const relatedServices = sol.relatedServiceSlugs
+  .map((sl) => ALL_SERVICES.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const relatedSolutions = SOLUTIONS.filter((s) => s.slug !== sol.slug && s.group === sol.group).slice(0, 4);
+
+const partnerHref = (name: string) => {
+  const n = name.toLowerCase();
+  if (n.includes('microsoft')) return '/partners/microsoft/';
+  if (n.includes('zilk')) return '/distribution/zilk-ai/';
+  if (n.includes('caltor')) return '/distribution/caltor-ai/';
+  if (n.includes('npcom')) return '/distribution/npcom/';
+  const match = ALL_PARTNERS.find((p) => p.name.toLowerCase() === n || n.includes(p.name.toLowerCase()));
+  return match ? `/partners/${match.slug}/` : '/partners/';
+};
+
+const solSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: sol.title,
+  serviceType: sol.category,
+  description: sol.seoDescription,
+  url: `${COMPANY.domain}/solutions/${sol.slug}/`,
+  provider: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.domain },
+  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain', 'UAE'],
+};
+
+const faqSchema =
+  sol.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: sol.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
 ---
 
 <BaseLayout
-  title={`${sol.title} in Dubai & UAE | ICT International LLC`}
-  description={sol.description}
+  title={sol.seoTitle}
+  description={sol.seoDescription}
+  keywords={sol.keywords}
+  extraSchema={faqSchema ? [solSchema, faqSchema] : [solSchema]}
 >
   <!-- UNIQUE HERO: Oversized Typographic Index Split (4 cols / 8 cols) -->
   <section class="sol-idx-hero">
@@ -114,7 +159,9 @@ const { sol, prevSol, nextSol } = Astro.props;
         <div class="ss-divider"></div>
         <div class="mono ss-kicker" style="margin-bottom:8px;">ALIGNED PARTNERS</div>
         <div class="ss-tags">
-          {sol.partners.map((p) => <span>{p}</span>)}
+          {sol.partners.map((p) => (
+            <a href={partnerHref(p)} style="text-decoration:none;">{p}</a>
+          ))}
         </div>
         <button
           type="button"
@@ -128,6 +175,58 @@ const { sol, prevSol, nextSol } = Astro.props;
           + Add {sol.shortTitle} to RFQ
         </button>
       </aside>
+    </div>
+  </section>
+
+  <!-- Connected IT Services, FAQs & Related Solutions Cross-Links -->
+  <section class="section-band">
+    <div class="container">
+      {sol.faqs.length > 0 && (
+        <div style="margin-bottom:38px;">
+          <div class="eyebrow">Solution FAQ</div>
+          <h2 class="h2-section" style="margin-bottom:16px;">Frequently Asked Questions</h2>
+          <div style="border:1px solid var(--color-line-strong);border-radius:10px;overflow:hidden;background:var(--color-logo-box);">
+            {sol.faqs.map((f, i) => (
+              <details style={i < sol.faqs.length - 1 ? 'border-bottom:1px solid var(--color-line);' : ''}>
+                <summary style="cursor:pointer;padding:15px 20px;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                  <span>{f.q}</span>
+                  <span class="mono" style="color:var(--color-brand);">+</span>
+                </summary>
+                <p style="padding:0 20px 16px;font-size:14px;color:var(--color-text-secondary);line-height:1.55;">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
+        <div style="background:var(--color-logo-box);border:1px solid var(--color-line-strong);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;">
+          <div class="mono" style="font-size:10.5px;letter-spacing:0.08em;color:var(--color-brand);padding-bottom:6px;border-bottom:1px solid var(--color-line);">CONNECTED IT SERVICES</div>
+          {relatedServices.map((srv) => (
+            <a href={`/services/${srv.slug}/`} style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--color-surface);font-size:13px;font-weight:700;">
+              <span>{srv.title}</span>
+              <span class="mono" style="font-size:10.5px;color:var(--color-brand);">&rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div style="background:var(--color-logo-box);border:1px solid var(--color-line-strong);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;">
+          <div class="mono" style="font-size:10.5px;letter-spacing:0.08em;color:var(--color-brand);padding-bottom:6px;border-bottom:1px solid var(--color-line);">RELATED SOLUTIONS</div>
+          {relatedSolutions.map((rs) => (
+            <a href={`/solutions/${rs.slug}/`} style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--color-surface);font-size:13px;font-weight:700;">
+              <span>{rs.shortTitle}</span>
+              <span class="mono" style="font-size:10.5px;color:var(--color-brand);">&rarr;</span>
+            </a>
+          ))}
+        </div>
+
+        <div style="background:var(--color-logo-box);border:1px solid var(--color-line-strong);border-radius:10px;padding:18px;display:grid;gap:10px;align-content:start;">
+          <div class="mono" style="font-size:10.5px;letter-spacing:0.08em;color:var(--color-brand);padding-bottom:6px;border-bottom:1px solid var(--color-line);">QUICK ENGINEERING LINKS</div>
+          <a href="/distribution/" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--color-surface);font-size:13px;font-weight:700;"><span>UAE Hardware Distribution</span><span class="mono" style="font-size:10.5px;color:var(--color-brand);">&rarr;</span></a>
+          <a href="/partners/" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--color-surface);font-size:13px;font-weight:700;"><span>35+ Authorized Partners</span><span class="mono" style="font-size:10.5px;color:var(--color-brand);">&rarr;</span></a>
+          <a href="/ai-agent/" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:6px;background:var(--color-brand-soft);color:var(--color-brand);font-size:13px;font-weight:700;"><span>Ask ICT AI Agent</span><span class="mono" style="font-size:10.5px;">&rarr;</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -346,13 +445,21 @@ const { sol, prevSol, nextSol } = Astro.props;
     gap: 6px;
   }
 
-  .ss-tags span {
+  .ss-tags span,
+  .ss-tags a {
     font-family: var(--font-mono);
     font-size: 11px;
     padding: 4px 8px;
     border: 1px solid var(--dark-line);
     border-radius: 4px;
     background: var(--dark-surface);
+    color: var(--dark-text);
+    transition: border-color var(--t-micro), color var(--t-micro);
+  }
+
+  .ss-tags a:hover {
+    border-color: var(--dark-accent);
+    color: var(--dark-accent);
   }
 
   .seq-nav-band {

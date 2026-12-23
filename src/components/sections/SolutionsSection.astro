@@ -1,24 +1,27 @@
 ---
 import { SOLUTIONS } from '../../data/solutions';
+
+const featured = SOLUTIONS.slice(0, 12);
+const specialized = SOLUTIONS.slice(12);
 ---
 
 <section class="section-band" id="solutions">
   <div class="container">
     <div class="section-head">
       <div>
-        <div class="eyebrow">§ 03 · 12 Core Solution Pillars</div>
+        <div class="eyebrow">§ 03 · {SOLUTIONS.length} Enterprise Solution Pillars</div>
         <h2 class="h2-section">Enterprise IT Solutions Hub</h2>
       </div>
       <div style="display:grid;gap:14px;justify-items:start;">
         <p class="lead">
-          Deeply engineered infrastructure across Zero Trust cyber security, data centers, industrial IoT, structured fiber cabling, unified comms, AV boardrooms, and proactive managed operations.
+          Deeply engineered infrastructure across Zero Trust cyber security, enterprise networking, video conferencing meeting rooms, IT AMC, data centers, industrial IoT, and proactive managed operations.
         </p>
-        <a href="/solutions/" class="btn tertiary">Explore all 12 dedicated solution pages &rarr;</a>
+        <a href="/solutions/" class="btn tertiary">Explore all {SOLUTIONS.length} dedicated solution pages &rarr;</a>
       </div>
     </div>
 
     <div class="sol-grid">
-      {SOLUTIONS.map((sol) => (
+      {featured.map((sol) => (
         <a href={`/solutions/${sol.slug}/`} class="card sol-card">
           <div class="sol-top">
             <span class="mono sol-idx">{sol.index}</span>
@@ -36,6 +39,21 @@ import { SOLUTIONS } from '../../data/solutions';
         </a>
       ))}
     </div>
+
+    {specialized.length > 0 && (
+      <div class="sol-more-strip">
+        <div class="mono sms-kicker">SPECIALIZED UAE SOLUTIONS · DIRECT DEEP LINKS</div>
+        <div class="sms-grid">
+          {specialized.map((sol) => (
+            <a href={`/solutions/${sol.slug}/`} class="sms-link">
+              <span class="mono sms-idx">{sol.index}</span>
+              <strong>{sol.shortTitle}</strong>
+              <span class="sms-arr">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
@@ -98,18 +116,84 @@ import { SOLUTIONS } from '../../data/solutions';
 
   .sol-foot {
     margin-top: auto;
-    padding-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--color-line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    color: var(--color-text-secondary);
+    font-size: 11.5px;
+    color: var(--color-text-muted);
   }
 
   .sol-foot strong {
     color: var(--color-brand);
+  }
+
+  .sol-more-strip {
+    margin-top: 26px;
+    padding: 20px 22px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    display: grid;
+    gap: 14px;
+  }
+
+  .sms-kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .sms-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 1100px) {
+    .sms-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .sms-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sms-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    font-size: 13px;
+    transition: border-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .sms-link:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .sms-idx {
+    font-size: 10.5px;
+    color: var(--color-brand);
+  }
+
+  .sms-link strong {
+    flex: 1;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sms-arr {
+    color: var(--color-brand);
+    font-weight: 700;
   }
 </style>

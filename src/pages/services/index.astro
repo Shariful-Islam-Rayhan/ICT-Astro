@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SERVICES } from '../../data/services';
-import { OUTSOURCING_SPECIALTIES } from '../../data/company';
+import { SERVICES, OUTSOURCING_SERVICES, ALL_SERVICES } from '../../data/services';
 
 const advisory = SERVICES.filter((s) => ['01', '02', '10', '11'].includes(s.index));
 const managed = SERVICES.filter((s) => ['03', '04', '05', '12'].includes(s.index));
@@ -15,8 +14,8 @@ const lanes = [
 ---
 
 <BaseLayout
-  title="IT Services, Outsourcing & Managed SLA / AMC | ICT International LLC Dubai"
-  description="12 enterprise IT service capabilities: Consulting, Infrastructure Enablement, Custom SLAs/AMC, Resource Outsourcing, 24/7 Support, Training, Software & Web Dev, Migrations, and Email Security."
+  title="Managed IT Services, AMC & Outsourcing | ICT Dubai, UAE"
+  description="Turnkey IT services in Dubai & UAE: Annual Maintenance Contracts (AMC), 24/7 NOC support, IT staffing, cloud migration, consulting & web/SEO dev."
 >
   <!-- UNIQUE HERO: Wide Newspaper Double-Rule Masthead + 3-Col Engagement Strip -->
   <section class="srv-masthead">
@@ -62,7 +61,7 @@ const lanes = [
               <div class="lr-item">
                 <div class="mono lr-idx">{srv.index}</div>
                 <div class="lr-body">
-                  <strong>{srv.title}</strong>
+                  <strong><a href={`/services/${srv.slug}/`} style="color:inherit;text-decoration:none;">{srv.title} &rarr;</a></strong>
                   <p>{srv.desc}</p>
                 </div>
                 <div class="lr-meta">
@@ -86,16 +85,17 @@ const lanes = [
       ))}
       <div class="lane-block">
         <div class="lane-head">
-          <span class="mono lane-code">OUTSOURCING</span>
-          <h2 class="h2-section">8 Resource Outsourcing Specialties</h2>
+          <span class="mono lane-code">SPECIALTIES · {ALL_SERVICES.length} TOTAL PAGES</span>
+          <h2 class="h2-section">8 Outsourcing, SME &amp; Specialist Services</h2>
         </div>
         <div class="out-grid">
-          {OUTSOURCING_SPECIALTIES.map((sp) => (
-            <div class="out-card">
-              <span class="mono">{sp.num}</span>
+          {OUTSOURCING_SERVICES.map((sp) => (
+            <a href={`/services/${sp.slug}/`} class="out-card" style="transition:border-color 160ms,transform 160ms;">
+              <span class="mono">{sp.index}</span>
               <strong>{sp.title}</strong>
               <p>{sp.desc}</p>
-            </div>
+              <em class="mono" style="font-style:normal;font-size:10.5px;color:var(--color-brand);margin-top:auto;padding-top:4px;">View details &rarr;</em>
+            </a>
           ))}
         </div>
       </div>

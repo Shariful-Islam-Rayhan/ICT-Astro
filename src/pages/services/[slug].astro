@@ -1,0 +1,574 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_SERVICES, type ServiceItem } from '../../data/services';
+import { SOLUTIONS } from '../../data/solutions';
+import { ALL_PARTNERS } from '../../data/partners';
+import { COMPANY } from '../../data/company';
+
+export function getStaticPaths() {
+  return ALL_SERVICES.map((srv, idx) => ({
+    params: { slug: srv.slug },
+    props: {
+      srv,
+      prevSrv: ALL_SERVICES[(idx - 1 + ALL_SERVICES.length) % ALL_SERVICES.length],
+      nextSrv: ALL_SERVICES[(idx + 1) % ALL_SERVICES.length],
+    },
+  }));
+}
+
+interface Props {
+  srv: ServiceItem;
+  prevSrv: ServiceItem;
+  nextSrv: ServiceItem;
+}
+const { srv, prevSrv, nextSrv } = Astro.props;
+
+const relatedSolutions = srv.relatedSolutionSlugs
+  .map((sl) => SOLUTIONS.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const relatedPartners = srv.relatedPartnerSlugs
+  .map((ps) => ALL_PARTNERS.find((p) => p.slug === ps))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const peerServices = ALL_SERVICES.filter((s) => s.slug !== srv.slug && s.category === srv.category).slice(0, 4);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: srv.title,
+  serviceType: srv.category,
+  description: srv.seoDescription,
+  url: `${COMPANY.domain}/services/${srv.slug}/`,
+  provider: {
+    '@type': 'Organization',
+    name: COMPANY.legalName,
+    url: COMPANY.domain,
+  },
+  areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain', 'UAE'],
+};
+
+const faqSchema =
+  srv.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: srv.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+---
+
+<BaseLayout
+  title={srv.seoTitle}
+  description={srv.seoDescription}
+  keywords={srv.keywords}
+  extraSchema={faqSchema ? [serviceSchema, faqSchema] : [serviceSchema]}
+>
+  <!-- UNIQUE SERVICE CHARTER HERO: Left Burgundy Accent Rail + Right SLA Spec Card -->
+  <section class="srv-detail-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/services/">Services</a><span>/</span>
+        <span>{srv.title}</span>
+      </div>
+
+      <div class="sdh-grid">
+        <div class="sdh-main">
+          <div class="sdh-tags">
+            <span class="tag brand"><i></i>{srv.category}</span>
+            <span class="tag">{srv.sla}</span>
+            <span class="tag">{srv.scope}</span>
+          </div>
+          <h1 class="h1-display sdh-h1">{srv.title}</h1>
+          <p class="lead">{srv.summary}</p>
+          <div class="sdh-ctas">
+            <button
+              type="button"
+              class="btn primary lg"
+              data-add-rfq
+              data-sku={`SRV-${srv.index}`}
+              data-name={srv.title}
+              data-brand="ICT Services"
+            >
+              + Add Service to RFQ
+            </button>
+            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="btn secondary lg">
+              WhatsApp Engineer &nearr;
+            </a>
+          </div>
+        </div>
+
+        <aside class="sdh-spec-card">
+          <div class="mono sdh-spec-k">SERVICE CHARTER · #{srv.index}</div>
+          <div class="sdh-spec-list">
+            <div><span class="mono">ENGAGEMENT</span><strong>{srv.sla}</strong></div>
+            <div><span class="mono">COVERAGE</span><strong>Dubai HQ + All 7 UAE Emirates</strong></div>
+            <div><span class="mono">SCOPE</span><strong>{srv.scope}</strong></div>
+            <div><span class="mono">DIRECT QUOTE</span><a href={COMPANY.salesEmailHref}>{COMPANY.salesEmail}</a></div>
+          </div>
+          <a href="/contact/?tab=rfq" class="btn tertiary" style="margin-top:8px;">Submit formal RFP / tender &rarr;</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deliverables & Highlights Matrix -->
+  <section class="section-band surface">
+    <div class="container sdh-body-grid">
+      <div class="sdh-block">
+        <div class="eyebrow">Key Deliverables</div>
+        <h2 class="h2-section" style="margin-bottom:16px;">What Is Included</h2>
+        <div class="sdh-cards">
+          {srv.deliverables.map((d, i) => (
+            <div class="sdh-item-card">
+              <span class="mono sdh-num">0{i + 1}</span>
+              <strong>{d}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="sdh-block">
+        <div class="eyebrow">Why ICT International</div>
+        <h2 class="h2-section" style="margin-bottom:16px;">Operational Highlights</h2>
+        <div class="sdh-cards">
+          {srv.highlights.map((h) => (
+            <div class="sdh-item-card check">
+              <span class="sdh-ck" aria-hidden="true">&#10003;</span>
+              <strong>{h}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark SLA Accountability Band -->
+  <section class="section-band dark">
+    <div class="container sdh-dark-inner">
+      <div>
+        <div class="eyebrow">UAE Delivery Standard</div>
+        <h2 class="h2-section">Headquartered in Dubai. Deployed Across All 7 Emirates.</h2>
+        <p class="lead" style="margin-top:12px;">
+          Our office and NOC desk operate from Sobha Ivory 1, Business Bay, Dubai — backed by mobile engineering and deployment teams serving Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain.
+        </p>
+      </div>
+      <div class="sdh-dark-actions">
+        <a href="/ai-agent/" class="btn primary lg">Ask ICT AI Agent &rarr;</a>
+        <a href={COMPANY.telHref} class="btn secondary lg">Call {COMPANY.tel}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs + 3-Way Cross-Link Mesh -->
+  <section class="section-band">
+    <div class="container">
+      {srv.faqs.length > 0 && (
+        <div style="margin-bottom:44px;">
+          <div class="eyebrow">Service FAQ</div>
+          <h2 class="h2-section" style="margin-bottom:18px;">Common Questions</h2>
+          <div class="sdh-faqs">
+            {srv.faqs.map((f) => (
+              <details class="sdh-faq">
+                <summary>
+                  <span>{f.q}</span>
+                  <span class="mono">+</span>
+                </summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="eyebrow">Connected Ecosystem</div>
+      <h2 class="h2-section" style="margin-bottom:20px;">Related Solutions, Partners &amp; Services</h2>
+
+      <div class="cross-mesh">
+        <div class="cm-col">
+          <div class="mono cm-k">RELATED SOLUTIONS</div>
+          <div class="cm-links">
+            {relatedSolutions.map((sol) => (
+              <a href={`/solutions/${sol.slug}/`} class="cm-link">
+                <strong>{sol.title}</strong>
+                <span class="mono">Solution &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="cm-col">
+          <div class="mono cm-k">ALIGNED PARTNERS</div>
+          <div class="cm-pills">
+            {relatedPartners.map((p) => (
+              <a href={p.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${p.slug}/`} class="cm-pill">
+                {p.name}
+              </a>
+            ))}
+            <a href="/distribution/" class="cm-pill accent">5 Distribution Brands &rarr;</a>
+          </div>
+        </div>
+
+        <div class="cm-col">
+          <div class="mono cm-k">MORE {srv.category.toUpperCase()} SERVICES</div>
+          <div class="cm-links">
+            {peerServices.map((ps) => (
+              <a href={`/services/${ps.slug}/`} class="cm-link">
+                <strong>{ps.title}</strong>
+                <span class="mono">Service &rarr;</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sequential Prev / Next -->
+  <section class="seq-nav-band">
+    <div class="container seq-nav-grid">
+      <a href={`/services/${prevSrv.slug}/`} class="seq-card">
+        <span class="mono">&larr; PREVIOUS · {prevSrv.index}</span>
+        <strong>{prevSrv.title}</strong>
+      </a>
+      <a href={`/services/${nextSrv.slug}/`} class="seq-card right">
+        <span class="mono">NEXT · {nextSrv.index} &rarr;</span>
+        <strong>{nextSrv.title}</strong>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .srv-detail-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 72px);
+  }
+
+  .sdh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.78fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .sdh-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sdh-main {
+    border-left: 4px solid var(--color-brand);
+    padding-left: clamp(18px, 2.4vw, 28px);
+    display: grid;
+    gap: 16px;
+  }
+
+  .sdh-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sdh-h1 {
+    font-size: clamp(32px, 4.2vw, 56px);
+  }
+
+  .sdh-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+  }
+
+  .sdh-spec-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 10px 24px rgba(17, 17, 16, 0.06);
+    display: grid;
+    gap: 14px;
+  }
+
+  .sdh-spec-k {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .sdh-spec-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .sdh-spec-list > div {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-line);
+    display: grid;
+    gap: 2px;
+  }
+
+  .sdh-spec-list > div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .sdh-spec-list span {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+  }
+
+  .sdh-spec-list strong,
+  .sdh-spec-list a {
+    font-size: 14.5px;
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .sdh-spec-list a:hover {
+    color: var(--color-brand);
+  }
+
+  .sdh-body-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  @media (max-width: 820px) {
+    .sdh-body-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sdh-cards {
+    display: grid;
+    gap: 10px;
+  }
+
+  .sdh-item-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 15px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14.5px;
+    box-shadow: 0 4px 12px rgba(17, 17, 16, 0.04);
+  }
+
+  .sdh-num {
+    font-size: 12px;
+    color: var(--color-brand);
+    font-weight: 600;
+    flex: none;
+  }
+
+  .sdh-ck {
+    width: 24px;
+    height: 24px;
+    border-radius: 99px;
+    background: #E3F3EE;
+    color: var(--color-success);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex: none;
+  }
+
+  .sdh-dark-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) auto;
+    gap: 28px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .sdh-dark-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .sdh-dark-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sdh-faqs {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-logo-box);
+  }
+
+  .sdh-faq {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .sdh-faq:last-child {
+    border-bottom: 0;
+  }
+
+  .sdh-faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .sdh-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sdh-faq p {
+    padding: 0 20px 18px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    line-height: 1.55;
+  }
+
+  .cross-mesh {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 920px) {
+    .cross-mesh {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cm-col {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .cm-k {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cm-links {
+    display: grid;
+    gap: 8px;
+  }
+
+  .cm-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    background: var(--color-surface);
+    font-size: 13px;
+    transition: background-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .cm-link:hover {
+    background: var(--color-brand-soft);
+    transform: translateX(2px);
+  }
+
+  .cm-link span {
+    font-size: 10.5px;
+    color: var(--color-brand);
+    white-space: nowrap;
+  }
+
+  .cm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cm-pill {
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: border-color var(--t-micro), color var(--t-micro);
+  }
+
+  .cm-pill:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  .cm-pill.accent {
+    background: var(--color-brand-soft);
+    border-color: rgba(158, 19, 50, 0.25);
+    color: var(--color-brand);
+  }
+
+  .seq-nav-band {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-line);
+    padding-block: 28px;
+  }
+
+  .seq-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 680px) {
+    .seq-nav-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .seq-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    display: grid;
+    gap: 4px;
+    transition: border-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .seq-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .seq-card.right {
+    text-align: right;
+  }
+
+  .seq-card span {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+</style>
