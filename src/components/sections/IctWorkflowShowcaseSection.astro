@@ -1,0 +1,1694 @@
+---
+const TABS = [
+  {
+    id: 'distribution',
+    label: 'Industrial Distribution',
+    kicker: 'FOR INTEGRATORS, EPCs & PROCUREMENT TEAMS',
+    titlePrefix: 'Industrial Supply:',
+    titleMain: 'Inquiry in. UAE stock dispatched.',
+    summary:
+      'Every RFQ across ORing, Bivocom, NPCOM, Zilk, and Caltor moves through one verified pipeline with live BOM sizing, UAE allocation, staging, and dispatch.',
+    bullets: [
+      { lead: 'AI BOM Matching.', text: 'Automated SKU cross-checking across extreme-heat industrial Ethernet, 5G gateways, and fiber transceivers.' },
+      { lead: 'Ask the AI Agent.', text: 'Instant datasheet specs, ORing port lookups, and tender sizing straight inside our free Dubai AI Agent.' },
+      { lead: 'Verified Staging.', text: 'Pre-configured firmware, warranty registration, and documented delivery notes for every UAE site.' },
+    ],
+    ctaLabel: 'Explore Distribution Showroom',
+    ctaHref: '/distribution/',
+  },
+  {
+    id: 'cloud',
+    label: 'Microsoft & Cloud',
+    kicker: 'FOR ENTERPRISE IT & DIGITAL LEADERS',
+    titlePrefix: 'Microsoft Hub:',
+    titleMain: 'Request in. Hardened tenant out.',
+    summary:
+      'From Microsoft 365 licensing and Exchange Online migrations to Teams Voice and Azure DR, every cloud rollout is tracked against strict SLA milestones.',
+    bullets: [
+      { lead: 'Zero-Downtime Cuts.', text: 'Coexistence routing, staged mailbox sync, and rollback checks before MX switchover.' },
+      { lead: 'Copilot & Intune Ready.', text: 'Automated compliance policies, Conditional Access, and MFA rollout across every endpoint.' },
+      { lead: 'Audited Closure.', text: 'Complete tenant hardening checklist and handover guide archived for your IT team.' },
+    ],
+    ctaLabel: 'Open Microsoft Flagship Hub',
+    ctaHref: '/partners/microsoft/',
+  },
+  {
+    id: 'security',
+    label: 'Cyber Security & SOC',
+    kicker: 'FOR CISOs, RISK & COMPLIANCE TEAMS',
+    titlePrefix: 'Zero Trust SOC:',
+    titleMain: 'Assess it. Harden it. Sign it off.',
+    summary:
+      'Combine Fortinet NGFW, Barracuda Email, EasyDMARC, ThreatDown EDR, and DNSFilter into one coordinated defense blueprint approved by your security leads.',
+    bullets: [
+      { lead: 'Blueprint-Driven.', text: 'Start from proven UAE enterprise templates for perimeter, identity, endpoint, and email authentication.' },
+      { lead: 'Automated Alerts.', text: 'Real-time threat intelligence flags exposed DNS, spoofing, or policy drift before incidents escalate.' },
+      { lead: 'Executive Sign-Off.', text: 'Clear approval workflow across Pre-Sales, Security Lead, and Client IT with live status tracking.' },
+    ],
+    ctaLabel: 'View Cyber Security Solutions',
+    ctaHref: '/solutions/cyber-security/',
+  },
+  {
+    id: 'network',
+    label: 'Network & OT Edge',
+    kicker: 'FOR ENERGY, MOBILITY & SMART CAMPUS',
+    titlePrefix: 'Resilient Core:',
+    titleMain: 'Fault detected. Traffic restored.',
+    summary:
+      'Built for -40°C to +75°C UAE substations, district cooling, and multi-branch campuses with automated O-Ring failover, SNMP telemetry, and NOC escalation.',
+    bullets: [
+      { lead: 'Ranked Telemetry.', text: 'AI ranks critical fiber rings, 5G gateways, SD-WAN uplinks, and Wi-Fi 7 health automatically.' },
+      { lead: 'Multi-Channel Alerts.', text: 'Instant notifications route through Dubai NOC, FortiGate logs, SNMP traps, and WhatsApp.' },
+      { lead: 'Sub-30ms Recovery.', text: 'Self-healing industrial rings restore link availability before field operations notice downtime.' },
+    ],
+    ctaLabel: 'Explore Industrial IoT & OT',
+    ctaHref: '/solutions/industrial-iot/',
+  },
+  {
+    id: 'amc',
+    label: '24/7 Managed AMC',
+    kicker: 'FOR OPERATIONS & FINANCE TEAMS',
+    titlePrefix: 'Managed SLA:',
+    titleMain: 'Tracked on time. Renewed zero-gap.',
+    summary:
+      'Hardware warranties, Microsoft 365 renewals, firewall firmware, and immutable backup tests stay scheduled inside one proactive Dubai AMC calendar.',
+    bullets: [
+      { lead: 'Never Miss a Renewal.', text: 'Automated reminders flag licenses, FortiCare, and hardware coverage well ahead of expiry.' },
+      { lead: 'Resident Engineers.', text: 'Dedicated on-site and remote L1–L3 engineers aligned to your business hours and SLA tiers.' },
+      { lead: 'Continuous Audit.', text: 'Quarterly health checks, DR restore drills, and executive uptime reports delivered on schedule.' },
+    ],
+    ctaLabel: 'View IT Services & AMC SLAs',
+    ctaHref: '/services/',
+  },
+  {
+    id: 'testing',
+    label: 'Testing Center',
+    kicker: 'FOR CERTIFICATION CANDIDATES IN DUBAI',
+    titlePrefix: 'Exam Delivery:',
+    titleMain: 'Booked online. Seated smoothly.',
+    summary:
+      'Sit official Pearson VUE, PSI Exams, Meazure Learning, and ICAI exams in our quiet, climate-controlled testing room at Sobha Ivory 1, Business Bay.',
+    bullets: [
+      { lead: '4 Official Portals.', text: 'Book directly on your sponsor portal and select ICT International LLC — Business Bay.' },
+      { lead: 'Clear Check-In Flow.', text: 'Automated test-day guidelines cover the 30-minute arrival window and two original IDs rule.' },
+      { lead: 'Proctor-Verified Room.', text: 'Locked candidate lockers, quiet booths, parking access, and attentive on-site proctoring.' },
+    ],
+    ctaLabel: 'Open Authorized Testing Center',
+    ctaHref: '/testing-center/',
+  },
+];
+
+const CAPS = [
+  { label: 'ICT AI Agent', sub: 'Free specs & BOM Q&A', href: '/ai-agent/', icon: 'spark' },
+  { label: '24/7 Dubai NOC', sub: 'SLA & AMC response', href: '/services/', icon: 'shield' },
+  { label: 'Direct UAE Stock', sub: '5 authorized global brands', href: '/distribution/', icon: 'box' },
+  { label: 'Official Proctoring', sub: 'Pearson · PSI · Meazure · ICAI', href: '/testing-center/', icon: 'check' },
+];
+---
+
+<section class="section-band ict-wf-section" id="how-ict-works">
+  <div class="container">
+    <div class="wf-head">
+      <div class="eyebrow">§ 02 · How ICT Works</div>
+      <h2 class="h2-section wf-h2">
+        Watch ICT deliver. <span class="wf-accent">Ask once, deploy faster.</span>
+      </h2>
+      <p class="lead wf-lead">
+        Six integrated business lines move every tender, migration, firewall rollout, AMC renewal, and certification exam through one disciplined Dubai workflow.
+      </p>
+    </div>
+
+    <div class="wf-tabs-scroll">
+      <div class="wf-tabs" role="tablist" aria-label="ICT Delivery Workflows">
+        {TABS.map((t, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`wftab-${t.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`wfpanel-${t.id}`}
+            class={i === 0 ? 'wf-tab active' : 'wf-tab'}
+            data-wftab={t.id}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="wf-stage-shell">
+      {TABS.map((t, i) => (
+        <div
+          role="tabpanel"
+          id={`wfpanel-${t.id}`}
+          aria-labelledby={`wftab-${t.id}`}
+          class={i === 0 ? 'wf-panel active' : 'wf-panel'}
+          data-wfpanel={t.id}
+          data-step={i === 0 ? '0' : '5'}
+          hidden={i !== 0}
+        >
+          <div class="wf-copy">
+            <div class="mono wf-kicker">{t.kicker}</div>
+            <h3 class="wf-panel-title">
+              <span class="wf-prefix">{t.titlePrefix}</span> {t.titleMain}
+            </h3>
+            <p class="wf-desc">{t.summary}</p>
+            <ul class="wf-bullets">
+              {t.bullets.map((b) => (
+                <li>
+                  <strong>{b.lead}</strong> {b.text}
+                </li>
+              ))}
+            </ul>
+            <a href={t.ctaHref} class="wf-cta">
+              {t.ctaLabel} <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <div class="wf-canvas" aria-hidden="true">
+            {t.id === 'distribution' && (
+              <div class="dio dio-dist">
+                <div class="dist-stepper">
+                  <div class="st-line"><span class="st-line-fill"></span></div>
+                  {['Inquiry', 'BOM Audit', 'Allocation', 'Staging', 'Dispatch', 'Active'].map((lbl, idx) => (
+                    <div class="st-node" data-n={idx}>
+                      <span class="st-dot"></span>
+                      <span class="st-lbl">{lbl}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="dist-body">
+                  <div class="d-card d-tender">
+                    <div class="d-card-head">
+                      <div>
+                        <span class="mono d-micro">TENDER BRIEF</span>
+                        <strong>Industrial Ring · 24 Nodes</strong>
+                      </div>
+                      <span class="d-pill status-flip">
+                        <span class="when-open">Open</span>
+                        <span class="when-done">Dispatched</span>
+                      </span>
+                    </div>
+                    <div class="d-checks">
+                      {[
+                        'ORing IGS-9812GP & SFP+ BOM matched',
+                        'Bivocom 5G edge gateways reserved',
+                        'NPCOM fiber optics verified (-40°C)',
+                        'Firmware staged & labeled in Dubai',
+                        'Delivery note & warranty pack issued',
+                      ].map((row, idx) => (
+                        <div class="d-check-row" data-r={idx + 1}>
+                          <span class="chk"></span>
+                          <span>{row}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div class="dist-side">
+                    <div class="d-dark-card">
+                      <div class="dd-head">
+                        <span class="dd-ico">✦</span>
+                        <div>
+                          <strong>ICT AI Pre-Sales</strong>
+                          <span class="mono dd-sub">
+                            <span class="when-open">Sizing BOM...</span>
+                            <span class="when-done">Quote ready</span>
+                          </span>
+                        </div>
+                      </div>
+                      <div class="dd-bars">
+                        <span></span><span></span><span class="short"></span>
+                      </div>
+                      <div class="dd-chip">
+                        <span class="when-open">Drafting RFQ</span>
+                        <span class="when-done">Draft ready ✓</span>
+                      </div>
+                    </div>
+
+                    <div class="d-mini-card">
+                      <span class="mono d-micro">NEXT MILESTONE</span>
+                      <strong>UAE Delivery Scheduled</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {t.id === 'cloud' && (
+              <div class="dio dio-3col">
+                <div class="d-col-card">
+                  <div class="mono d-micro">INCOMING REQUESTS</div>
+                  <div class="d-req" data-r="1">
+                    <span class="req-dot p1"></span>
+                    <div><strong>M365 E5 Rollout</strong><span>180 seats · Licensing</span></div>
+                  </div>
+                  <div class="d-req" data-r="2">
+                    <span class="req-dot p2"></span>
+                    <div><strong>Exchange Migration</strong><span>Zero-downtime cut</span></div>
+                  </div>
+                  <div class="d-req" data-r="3">
+                    <span class="req-dot p3"></span>
+                    <div><strong>Teams Voice UAE</strong><span>Direct routing setup</span></div>
+                  </div>
+                </div>
+
+                <div class="d-card d-center">
+                  <div class="d-card-head">
+                    <div>
+                      <span class="mono d-micro">CLOUD REQUEST</span>
+                      <strong>Microsoft 365 &amp; Security</strong>
+                      <span class="d-sub-sm">Business Bay Delivery</span>
+                    </div>
+                    <div class="sla-ring"><span>SLA</span></div>
+                  </div>
+                  <div class="d-owner">
+                    <span class="av">IT</span>
+                    <div><span class="d-sub-sm">Assigned to</span><strong>ICT Cloud Architect</strong></div>
+                  </div>
+                  <div class="pill-track">
+                    <span data-p="1">Logged</span>
+                    <span data-p="2">Assigned</span>
+                    <span data-p="3">Hardened</span>
+                    <span data-p="4">Approved</span>
+                  </div>
+                  <div class="d-foot-meta">
+                    <div>
+                      <span class="mono d-micro">STATUS</span>
+                      <span class="d-pill status-flip">
+                        <span class="when-open">In Review</span>
+                        <span class="when-done">Approved</span>
+                      </span>
+                    </div>
+                    <div>
+                      <span class="mono d-micro">DEADLINE</span>
+                      <span class="d-ok">On track</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-col-card">
+                  <div class="mono d-micro">TENANT RECORD</div>
+                  <div class="shield-wrap">
+                    <svg viewBox="0 0 64 64" class="shield-svg">
+                      <circle cx="32" cy="32" r="28" fill="#E3F3EE" stroke="#0D6B4A" stroke-width="1.5" />
+                      <path d="M21 33 L29 41 L44 24" fill="none" stroke="#0D6B4A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="check-draw" />
+                    </svg>
+                  </div>
+                  <div class="d-check-row" data-r="2"><span class="chk"></span><span>MFA &amp; CA enforced</span></div>
+                  <div class="d-check-row" data-r="3"><span class="chk"></span><span>SPF / DKIM / DMARC</span></div>
+                  <div class="d-check-row" data-r="4"><span class="chk"></span><span>Handover doc sent</span></div>
+                </div>
+              </div>
+            )}
+
+            {t.id === 'security' && (
+              <div class="dio dio-3col">
+                <div class="d-col-card">
+                  <div class="mono d-micro">BLUEPRINTS</div>
+                  <div class="d-bp" data-r="1"><span class="bp-ico"></span><span>FortiGate NGFW</span></div>
+                  <div class="d-bp" data-r="2"><span class="bp-ico"></span><span>ThreatDown EDR</span></div>
+                  <div class="d-bp" data-r="3"><span class="bp-ico"></span><span>EasyDMARC Email</span></div>
+                  <div class="d-bp" data-r="4"><span class="bp-ico"></span><span>DNSFilter Shield</span></div>
+                </div>
+
+                <div class="d-card d-doc">
+                  <div class="d-doc-head">
+                    <strong>Zero-Trust Architecture</strong>
+                    <span class="d-mini-tag">Policy v2.4</span>
+                  </div>
+                  <div class="doc-lines">
+                    <span></span><span></span><span class="short"></span>
+                    <div class="doc-hl">
+                      <span>Clause updated · HA Failover</span>
+                    </div>
+                    <span></span><span class="med"></span>
+                  </div>
+                  <div class="sig-area">
+                    <svg viewBox="0 0 180 42" class="sig-svg">
+                      <path d="M8 31 C22 10, 32 34, 48 22 C60 12, 68 30, 82 24 C96 18, 108 8, 118 26 C126 34, 140 16, 168 20" fill="none" stroke="#9E1332" stroke-width="2.6" stroke-linecap="round" class="sig-draw" />
+                    </svg>
+                    <span class="mono d-micro">Security Sign-Off</span>
+                  </div>
+                </div>
+
+                <div class="d-col-card">
+                  <div class="mono d-micro">APPROVALS</div>
+                  <div class="d-ap" data-r="1"><span class="ap-av">P</span><span>Pre-Sales</span></div>
+                  <div class="d-ap" data-r="2"><span class="ap-av">S</span><span>SOC Lead</span></div>
+                  <div class="d-ap" data-r="3"><span class="ap-av">C</span><span>Client IT</span></div>
+                  <div class="d-ap-foot">
+                    <span class="mono d-micro">POSTURE</span>
+                    <span class="d-pill status-flip">
+                      <span class="when-open">Pending</span>
+                      <span class="when-done">Verified</span>
+                    </span>
+                  </div>
+                  <div class="d-toast">
+                    <span class="toast-dot"></span>
+                    <div><strong>Alert cleared</strong><span>Policies synced</span></div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {t.id === 'network' && (
+              <div class="dio dio-3col dio-flow">
+                <div class="d-col-card">
+                  <div class="mono d-micro">LINKS RANKED BY AI</div>
+                  {[
+                    { name: 'Core Fiber Ring', badge: 'Crit', w: '92%' },
+                    { name: '5G Edge Gateway', badge: 'High', w: '78%' },
+                    { name: 'Branch SD-WAN', badge: 'Med', w: '60%' },
+                    { name: 'Campus Wi-Fi 7', badge: 'Low', w: '44%' },
+                  ].map((m, idx) => (
+                    <div class="d-meter" data-r={idx + 1}>
+                      <div class="m-top"><strong>{m.name}</strong><span class="m-badge">{m.badge}</span></div>
+                      <div class="m-bar"><span style={`--w:${m.w}`}></span></div>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="d-mid-hub">
+                  <div class="hub-pills">
+                    <span data-r="1">NOC</span>
+                    <span data-r="2">FortiGate</span>
+                    <span data-r="3">SNMP</span>
+                    <span data-r="4">WhatsApp</span>
+                  </div>
+                  <div class="hub-node">
+                    <div class="hub-circle">OT</div>
+                    <span>Core Ring</span>
+                  </div>
+                </div>
+
+                <div class="dist-side">
+                  <div class="d-dark-card">
+                    <div class="dd-head">
+                      <span class="dd-ico">⚡</span>
+                      <div>
+                        <strong>Auto-Failover</strong>
+                        <span class="mono dd-sub">O-Ring &lt;30ms active</span>
+                      </div>
+                    </div>
+                    <div class="dd-chip">
+                      <span class="when-open">Rerouting path...</span>
+                      <span class="when-done">Link restored ✓</span>
+                    </div>
+                  </div>
+                  <div class="d-card d-pay">
+                    <div class="d-card-head">
+                      <span class="mono d-micro">STATUS</span>
+                      <span class="d-pill status-flip">
+                        <span class="when-open">Detecting</span>
+                        <span class="when-done">Resolved</span>
+                      </span>
+                    </div>
+                    <div class="m-bar big"><span style="--w:100%"></span></div>
+                    <span class="d-sub-sm">99.99% Uptime Dashboard</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {t.id === 'amc' && (
+              <div class="dio dio-3col">
+                <div class="d-col-card">
+                  <div class="mono d-micro">MANAGED ASSETS</div>
+                  {[
+                    { name: 'Microsoft 365 E5', tag: 'Annual', cls: 'ok' },
+                    { name: 'FortiGate HA Pair', tag: 'Renewal', cls: 'warn' },
+                    { name: 'Veeam Immutable DR', tag: 'Verified', cls: 'ok' },
+                    { name: 'HPE ProLiant Host', tag: 'Active', cls: 'info' },
+                  ].map((a, idx) => (
+                    <div class="d-asset" data-r={idx + 1}>
+                      <strong>{a.name}</strong>
+                      <span class={`a-tag ${a.cls}`}>{a.tag}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="d-card d-cal">
+                  <div class="mono d-micro">SLA CALENDAR</div>
+                  <div class="cal-grid">
+                    {Array.from({ length: 16 }).map((_, idx) => (
+                      <span class={idx === 5 || idx === 10 || idx === 14 ? 'cal-cell hot' : 'cal-cell'} data-d={idx}></span>
+                    ))}
+                  </div>
+                  <div class="d-dark-toast">
+                    <span class="toast-dot red"></span>
+                    <div><strong>Renewal Alert</strong><span>90-day notice sent</span></div>
+                  </div>
+                </div>
+
+                <div class="d-col-card">
+                  <div class="mono d-micro">AMC LIFECYCLE</div>
+                  <div class="v-stepper">
+                    {['Audit', 'Plan', 'Harden', 'Monitor', 'Renew'].map((s, idx) => (
+                      <div class="vs-row" data-r={idx + 1}>
+                        <span class="vs-dot"></span>
+                        <span>{s}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {t.id === 'testing' && (
+              <div class="dio dio-3col dio-flow">
+                <div class="d-col-card">
+                  <div class="mono d-micro">EXAM PORTALS</div>
+                  {[
+                    { name: 'Pearson VUE', badge: 'Open', w: '95%' },
+                    { name: 'PSI Exams', badge: 'Open', w: '84%' },
+                    { name: 'Meazure Learning', badge: 'NTS', w: '78%' },
+                    { name: 'ICAI Dubai', badge: 'Seat', w: '88%' },
+                  ].map((m, idx) => (
+                    <div class="d-meter" data-r={idx + 1}>
+                      <div class="m-top"><strong>{m.name}</strong><span class="m-badge">{m.badge}</span></div>
+                      <div class="m-bar"><span style={`--w:${m.w}`}></span></div>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="d-mid-hub">
+                  <div class="hub-pills">
+                    <span data-r="1">Portal</span>
+                    <span data-r="2">Email</span>
+                    <span data-r="3">SMS</span>
+                    <span data-r="4">WhatsApp</span>
+                  </div>
+                  <div class="hub-node">
+                    <div class="hub-circle">✓</div>
+                    <span>Candidate</span>
+                  </div>
+                </div>
+
+                <div class="d-card d-checkin">
+                  <div class="mono d-micro">CHECK-IN DESK</div>
+                  <div class="d-check-row" data-r="1"><span class="chk"></span><span>2 Original IDs verified</span></div>
+                  <div class="d-check-row" data-r="2"><span class="chk"></span><span>Locker &amp; badge assigned</span></div>
+                  <div class="d-check-row" data-r="3"><span class="chk"></span><span>Quiet test desk ready</span></div>
+                  <div class="d-ap-foot">
+                    <div>
+                      <span class="mono d-micro">SEAT STATUS</span>
+                      <span class="d-pill status-flip">
+                        <span class="when-open">Scheduled</span>
+                        <span class="when-done">Exam Ready</span>
+                      </span>
+                    </div>
+                    <span class="d-ok">DXB · 206</span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="wf-caps">
+      {CAPS.map((c) => (
+        <a href={c.href} class="wf-cap">
+          <span class="cap-ico" aria-hidden="true">
+            {c.icon === 'spark' && (
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" /></svg>
+            )}
+            {c.icon === 'shield' && (
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z" /><path d="M9 12l2 2 4-4" /></svg>
+            )}
+            {c.icon === 'box' && (
+              <svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></svg>
+            )}
+            {c.icon === 'check' && (
+              <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8.5 12.5l2.5 2.5 4.5-5" /></svg>
+            )}
+          </span>
+          <div>
+            <strong>{c.label}</strong>
+            <span>{c.sub}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ict-wf-section {
+    background: var(--color-bg);
+    overflow-x: clip;
+  }
+
+  .wf-head {
+    max-width: 780px;
+    margin-bottom: clamp(22px, 3vw, 34px);
+  }
+
+  .wf-h2 {
+    font-size: clamp(32px, 4.1vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  .wf-accent {
+    color: var(--color-brand);
+  }
+
+  .wf-lead {
+    margin-top: 12px;
+    font-size: clamp(16px, 1.35vw, 18.5px);
+  }
+
+  /* 6-Tab Strip */
+  .wf-tabs-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--color-line-strong);
+    margin-bottom: clamp(22px, 3vw, 32px);
+  }
+
+  .wf-tabs-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wf-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(max-content, 1fr));
+    min-width: max-content;
+    width: 100%;
+    gap: 4px;
+  }
+
+  .wf-tab {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 13px 14px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    transition: color var(--t-micro) var(--ease);
+  }
+
+  .wf-tab:hover {
+    color: var(--color-text);
+  }
+
+  .wf-tab::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: -1px;
+    height: 2.5px;
+    background: var(--color-brand);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 240ms var(--ease);
+  }
+
+  .wf-tab.active {
+    color: var(--color-text);
+  }
+
+  .wf-tab.active::after {
+    transform: scaleX(1);
+  }
+
+  /* Stage Shell */
+  .wf-stage-shell {
+    min-width: 0;
+  }
+
+  .wf-panel[hidden] {
+    display: none;
+  }
+
+  .wf-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.38fr);
+    gap: clamp(22px, 3.2vw, 40px);
+    align-items: center;
+    animation: wfFadeIn 320ms var(--ease);
+  }
+
+  @keyframes wfFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 1040px) {
+    .wf-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .wf-copy {
+    display: grid;
+    gap: 13px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .wf-kicker {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .wf-panel-title {
+    font-size: clamp(22px, 2.3vw, 29px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+
+  .wf-prefix {
+    color: var(--color-brand);
+  }
+
+  .wf-desc {
+    font-size: 14.5px;
+    line-height: 1.56;
+    color: var(--color-text-secondary);
+  }
+
+  .wf-bullets {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+    margin-top: 2px;
+  }
+
+  .wf-bullets li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: var(--color-text-secondary);
+  }
+
+  .wf-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-brand);
+  }
+
+  .wf-bullets strong {
+    color: var(--color-text);
+  }
+
+  .wf-cta {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-brand);
+    transition: gap var(--t-micro) var(--ease);
+  }
+
+  .wf-cta:hover {
+    gap: 10px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Right Live Canvas */
+  .wf-canvas {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 16px;
+    padding: clamp(16px, 2.2vw, 24px);
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(17, 17, 16, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .dio {
+    width: 100%;
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .dio-3col {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.16fr) minmax(0, 0.92fr);
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dio-flow {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.7fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+
+  @media (max-width: 760px) {
+    .dio-3col,
+    .dio-flow,
+    .dist-body {
+      grid-template-columns: 1fr !important;
+    }
+    .wf-canvas {
+      min-height: auto;
+    }
+  }
+
+  .d-card,
+  .d-col-card,
+  .d-mini-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 6px 16px rgba(17, 17, 16, 0.05);
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    min-width: 0;
+  }
+
+  .d-dark-card {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-line);
+    border-radius: 12px;
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+    box-shadow: 0 10px 22px rgba(17, 17, 16, 0.16);
+  }
+
+  .dd-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .dd-ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--dark-brand-soft);
+    color: var(--dark-accent);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    flex: none;
+  }
+
+  .dd-head strong {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.2;
+  }
+
+  .dd-sub {
+    display: block;
+    font-size: 10px;
+    color: var(--dark-text-secondary);
+    margin-top: 2px;
+  }
+
+  .dd-bars {
+    display: grid;
+    gap: 6px;
+  }
+
+  .dd-bars span {
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 235, 0.18);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dd-bars span.short {
+    width: 66%;
+  }
+
+  .dd-bars span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 115, 0.65), transparent);
+    transform: translateX(-100%);
+    animation: shimmerBar 2s infinite;
+  }
+
+  @keyframes shimmerBar {
+    100% { transform: translateX(100%); }
+  }
+
+  .dd-chip {
+    display: inline-flex;
+    justify-self: start;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    background: rgba(255, 255, 235, 0.1);
+    color: var(--dark-text);
+    border: 1px solid rgba(255, 255, 235, 0.16);
+  }
+
+  .d-micro {
+    display: block;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .d-sub-sm {
+    display: block;
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+
+  .d-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .d-card-head strong {
+    display: block;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .d-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    border: 1px solid rgba(158, 19, 50, 0.25);
+    transition: background-color 280ms var(--ease), color 280ms var(--ease), border-color 280ms var(--ease);
+  }
+
+  .when-done { display: none; }
+  .wf-panel[data-step="5"] .when-open { display: none; }
+  .wf-panel[data-step="5"] .when-done { display: inline; }
+  .wf-panel[data-step="5"] .d-pill.status-flip {
+    background: #E3F3EE;
+    color: var(--color-success);
+    border-color: rgba(13, 107, 74, 0.3);
+  }
+  .wf-panel[data-step="5"] .dd-chip {
+    background: rgba(69, 185, 139, 0.2);
+    color: #9EE5C9;
+    border-color: rgba(69, 185, 139, 0.38);
+  }
+
+  /* Tab 1: Distribution stepper */
+  .dist-stepper {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 4px 2px;
+  }
+
+  .st-line {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 16px;
+    height: 2.5px;
+    background: var(--color-line-strong);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .st-line-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--color-brand);
+    transition: width 550ms var(--ease);
+  }
+
+  .wf-panel[data-step="0"] .st-line-fill { width: 0%; }
+  .wf-panel[data-step="1"] .st-line-fill { width: 20%; }
+  .wf-panel[data-step="2"] .st-line-fill { width: 40%; }
+  .wf-panel[data-step="3"] .st-line-fill { width: 60%; }
+  .wf-panel[data-step="4"] .st-line-fill { width: 80%; }
+  .wf-panel[data-step="5"] .st-line-fill { width: 100%; }
+
+  .st-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 5px;
+  }
+
+  .st-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 99px;
+    background: var(--color-logo-box);
+    border: 2.5px solid var(--color-line-strong);
+    transition: background-color 280ms var(--ease), border-color 280ms var(--ease), transform 280ms var(--ease);
+  }
+
+  .st-lbl {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    text-align: center;
+    line-height: 1.15;
+  }
+
+  .wf-panel[data-step="0"] .st-node[data-n="0"] .st-dot,
+  .wf-panel[data-step="1"] .st-node:nth-child(-n+3) .st-dot,
+  .wf-panel[data-step="2"] .st-node:nth-child(-n+4) .st-dot,
+  .wf-panel[data-step="3"] .st-node:nth-child(-n+5) .st-dot,
+  .wf-panel[data-step="4"] .st-node:nth-child(-n+6) .st-dot,
+  .wf-panel[data-step="5"] .st-node .st-dot {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    transform: scale(1.06);
+  }
+
+  .wf-panel[data-step="5"] .st-lbl {
+    color: var(--color-text);
+  }
+
+  .dist-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 12px;
+    align-items: start;
+  }
+
+  .dist-side {
+    display: grid;
+    gap: 10px;
+  }
+
+  .d-checks {
+    display: grid;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .d-check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--color-text-muted);
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--color-surface);
+    opacity: 0.55;
+    transform: translateX(-3px);
+    transition: opacity 280ms var(--ease), transform 280ms var(--ease), color 280ms var(--ease), background-color 280ms var(--ease);
+  }
+
+  .chk {
+    width: 14px;
+    height: 14px;
+    border-radius: 99px;
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-logo-box);
+    flex: none;
+    position: relative;
+    transition: background-color 240ms var(--ease), border-color 240ms var(--ease);
+  }
+
+  .chk::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 1.5px;
+    width: 4px;
+    height: 7px;
+    border: solid #fff;
+    border-width: 0 1.8px 1.8px 0;
+    transform: rotate(45deg);
+    opacity: 0;
+  }
+
+  /* Sequential row reveal tied to data-step */
+  .wf-panel[data-step="1"] [data-r="1"],
+  .wf-panel[data-step="2"] [data-r="1"], .wf-panel[data-step="2"] [data-r="2"],
+  .wf-panel[data-step="3"] [data-r="1"], .wf-panel[data-step="3"] [data-r="2"], .wf-panel[data-step="3"] [data-r="3"],
+  .wf-panel[data-step="4"] [data-r="1"], .wf-panel[data-step="4"] [data-r="2"], .wf-panel[data-step="4"] [data-r="3"], .wf-panel[data-step="4"] [data-r="4"],
+  .wf-panel[data-step="5"] [data-r] {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    color: var(--color-text) !important;
+  }
+
+  .wf-panel[data-step="1"] .d-check-row[data-r="1"] .chk,
+  .wf-panel[data-step="2"] .d-check-row[data-r="1"] .chk, .wf-panel[data-step="2"] .d-check-row[data-r="2"] .chk,
+  .wf-panel[data-step="3"] .d-check-row[data-r="1"] .chk, .wf-panel[data-step="3"] .d-check-row[data-r="2"] .chk, .wf-panel[data-step="3"] .d-check-row[data-r="3"] .chk,
+  .wf-panel[data-step="4"] .d-check-row[data-r="1"] .chk, .wf-panel[data-step="4"] .d-check-row[data-r="2"] .chk, .wf-panel[data-step="4"] .d-check-row[data-r="3"] .chk, .wf-panel[data-step="4"] .d-check-row[data-r="4"] .chk,
+  .wf-panel[data-step="5"] .d-check-row .chk {
+    background: var(--color-success);
+    border-color: var(--color-success);
+  }
+
+  .wf-panel[data-step="1"] .d-check-row[data-r="1"] .chk::after,
+  .wf-panel[data-step="2"] .d-check-row[data-r="1"] .chk::after, .wf-panel[data-step="2"] .d-check-row[data-r="2"] .chk::after,
+  .wf-panel[data-step="3"] .d-check-row[data-r="1"] .chk::after, .wf-panel[data-step="3"] .d-check-row[data-r="2"] .chk::after, .wf-panel[data-step="3"] .d-check-row[data-r="3"] .chk::after,
+  .wf-panel[data-step="4"] .d-check-row[data-r="1"] .chk::after, .wf-panel[data-step="4"] .d-check-row[data-r="2"] .chk::after, .wf-panel[data-step="4"] .d-check-row[data-r="3"] .chk::after, .wf-panel[data-step="4"] .d-check-row[data-r="4"] .chk::after,
+  .wf-panel[data-step="5"] .d-check-row .chk::after {
+    opacity: 1;
+  }
+
+  /* Tab 2: Cloud */
+  .d-req {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    opacity: 0.6;
+    transition: opacity 280ms, border-color 280ms;
+  }
+
+  .d-req strong { display: block; font-size: 11.5px; line-height: 1.2; }
+  .d-req span { display: block; font-size: 10px; color: var(--color-text-secondary); }
+  .req-dot { width: 8px; height: 8px; border-radius: 99px; flex: none; }
+  .req-dot.p1 { background: var(--color-brand); }
+  .req-dot.p2 { background: #D9822B; }
+  .req-dot.p3 { background: var(--color-success); }
+
+  .sla-ring {
+    width: 36px;
+    height: 36px;
+    border-radius: 99px;
+    border: 2.5px solid var(--color-brand);
+    background: var(--color-brand-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--color-brand);
+    flex: none;
+  }
+
+  .d-owner {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--color-surface);
+    border-radius: 8px;
+  }
+
+  .d-owner strong { display: block; font-size: 12px; }
+  .av {
+    width: 26px;
+    height: 26px;
+    border-radius: 99px;
+    background: var(--color-brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    flex: none;
+  }
+
+  .pill-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .pill-track span {
+    padding: 4px 8px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-line);
+    transition: background-color 260ms, color 260ms, border-color 260ms;
+  }
+
+  .wf-panel[data-step="1"] .pill-track [data-p="1"],
+  .wf-panel[data-step="2"] .pill-track [data-p="1"], .wf-panel[data-step="2"] .pill-track [data-p="2"],
+  .wf-panel[data-step="3"] .pill-track [data-p="1"], .wf-panel[data-step="3"] .pill-track [data-p="2"], .wf-panel[data-step="3"] .pill-track [data-p="3"],
+  .wf-panel[data-step="4"] .pill-track span,
+  .wf-panel[data-step="5"] .pill-track span {
+    background: var(--color-brand);
+    color: #fff;
+    border-color: var(--color-brand);
+  }
+
+  .d-foot-meta,
+  .d-ap-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--color-line-strong);
+  }
+
+  .d-ok {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-success);
+  }
+
+  .shield-wrap {
+    display: grid;
+    place-items: center;
+    padding: 4px 0;
+  }
+
+  .shield-svg {
+    width: 58px;
+    height: 58px;
+  }
+
+  .check-draw {
+    stroke-dasharray: 42;
+    stroke-dashoffset: 42;
+    transition: stroke-dashoffset 600ms var(--ease);
+  }
+
+  .wf-panel[data-step="4"] .check-draw,
+  .wf-panel[data-step="5"] .check-draw {
+    stroke-dashoffset: 0;
+  }
+
+  /* Tab 3: Security Blueprints & Signature */
+  .d-bp,
+  .d-ap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.55;
+    transition: opacity 280ms, border-color 280ms, color 280ms;
+  }
+
+  .bp-ico {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    border: 1.5px solid var(--color-brand);
+    flex: none;
+  }
+
+  .ap-av {
+    width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    flex: none;
+  }
+
+  .d-doc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .d-doc-head strong { font-size: 12.5px; }
+
+  .d-mini-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .doc-lines {
+    display: grid;
+    gap: 6px;
+    margin-block: 4px;
+  }
+
+  .doc-lines > span {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--color-line);
+  }
+
+  .doc-lines > span.short { width: 58%; }
+  .doc-lines > span.med { width: 76%; }
+
+  .doc-hl {
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--color-brand-soft);
+    border-left: 2.5px solid var(--color-brand);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-brand);
+  }
+
+  .sig-area {
+    padding-top: 6px;
+    border-top: 1px dashed var(--color-line-strong);
+  }
+
+  .sig-svg {
+    width: 100%;
+    height: 36px;
+    display: block;
+  }
+
+  .sig-draw {
+    stroke-dasharray: 220;
+    stroke-dashoffset: 220;
+    transition: stroke-dashoffset 800ms var(--ease);
+  }
+
+  .wf-panel[data-step="3"] .sig-draw,
+  .wf-panel[data-step="4"] .sig-draw,
+  .wf-panel[data-step="5"] .sig-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .d-toast {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #E3F3EE;
+    border: 1px solid rgba(13, 107, 74, 0.28);
+    font-size: 10.5px;
+  }
+
+  .d-toast strong { display: block; color: var(--color-success); line-height: 1.15; }
+  .d-toast span { display: block; color: var(--color-text-secondary); font-size: 9.5px; }
+
+  .toast-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--color-success);
+    flex: none;
+  }
+
+  .toast-dot.red { background: var(--dark-accent); }
+
+  /* Tabs 4 & 6: Meters + Routing Hub */
+  .d-meter {
+    display: grid;
+    gap: 4px;
+    opacity: 0.55;
+    transition: opacity 280ms;
+  }
+
+  .m-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .m-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .m-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .m-bar.big { height: 8px; }
+
+  .m-bar span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: var(--color-brand);
+    transition: width 650ms var(--ease);
+  }
+
+  .wf-panel[data-step="1"] .d-meter[data-r="1"] .m-bar span,
+  .wf-panel[data-step="2"] .d-meter[data-r="1"] .m-bar span,
+  .wf-panel[data-step="2"] .d-meter[data-r="2"] .m-bar span,
+  .wf-panel[data-step="3"] .d-meter[data-r="1"] .m-bar span,
+  .wf-panel[data-step="3"] .d-meter[data-r="2"] .m-bar span,
+  .wf-panel[data-step="3"] .d-meter[data-r="3"] .m-bar span,
+  .wf-panel[data-step="4"] .m-bar span,
+  .wf-panel[data-step="5"] .m-bar span {
+    width: var(--w);
+  }
+
+  .d-mid-hub {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 6px 0;
+  }
+
+  .hub-pills {
+    display: grid;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .hub-pills span {
+    text-align: center;
+    padding: 5px 8px;
+    border-radius: 99px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--color-text-secondary);
+    opacity: 0.55;
+    transition: opacity 260ms, border-color 260ms, color 260ms;
+  }
+
+  .wf-panel[data-step="2"] .hub-pills [data-r="1"],
+  .wf-panel[data-step="3"] .hub-pills [data-r="1"], .wf-panel[data-step="3"] .hub-pills [data-r="2"],
+  .wf-panel[data-step="4"] .hub-pills span,
+  .wf-panel[data-step="5"] .hub-pills span {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    opacity: 1;
+  }
+
+  .hub-node {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .hub-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 99px;
+    background: var(--color-brand);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 6px 16px rgba(158, 19, 50, 0.25);
+  }
+
+  /* Tab 5: AMC */
+  .d-asset {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--color-surface);
+    font-size: 11px;
+    opacity: 0.55;
+    transition: opacity 280ms;
+  }
+
+  .a-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .a-tag.ok { background: #E3F3EE; color: var(--color-success); }
+  .a-tag.warn { background: var(--color-brand-soft); color: var(--color-brand); }
+  .a-tag.info { background: #E8F0F8; color: var(--color-info); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-block: 4px;
+  }
+
+  .cal-cell {
+    height: 22px;
+    border-radius: 5px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    transition: background-color 300ms, border-color 300ms;
+  }
+
+  .wf-panel[data-step="3"] .cal-cell.hot,
+  .wf-panel[data-step="4"] .cal-cell.hot,
+  .wf-panel[data-step="5"] .cal-cell.hot {
+    background: var(--color-brand-soft);
+    border-color: var(--color-brand);
+  }
+
+  .d-dark-toast {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    font-size: 10.5px;
+    opacity: 0.4;
+    transform: translateY(4px);
+    transition: opacity 320ms, transform 320ms;
+  }
+
+  .wf-panel[data-step="4"] .d-dark-toast,
+  .wf-panel[data-step="5"] .d-dark-toast {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .d-dark-toast strong { display: block; line-height: 1.15; }
+  .d-dark-toast span { display: block; font-size: 9.5px; color: var(--dark-text-secondary); }
+
+  .v-stepper {
+    display: grid;
+    gap: 10px;
+    padding-left: 4px;
+  }
+
+  .vs-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    opacity: 0.55;
+    transition: opacity 280ms, color 280ms;
+  }
+
+  .vs-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 99px;
+    border: 2px solid var(--color-line-strong);
+    background: var(--color-logo-box);
+    flex: none;
+    transition: background-color 280ms, border-color 280ms;
+  }
+
+  .wf-panel[data-step="1"] .vs-row[data-r="1"] .vs-dot,
+  .wf-panel[data-step="2"] .vs-row[data-r="1"] .vs-dot, .wf-panel[data-step="2"] .vs-row[data-r="2"] .vs-dot,
+  .wf-panel[data-step="3"] .vs-row[data-r="1"] .vs-dot, .wf-panel[data-step="3"] .vs-row[data-r="2"] .vs-dot, .wf-panel[data-step="3"] .vs-row[data-r="3"] .vs-dot,
+  .wf-panel[data-step="4"] .vs-row[data-r="1"] .vs-dot, .wf-panel[data-step="4"] .vs-row[data-r="2"] .vs-dot, .wf-panel[data-step="4"] .vs-row[data-r="3"] .vs-dot, .wf-panel[data-step="4"] .vs-row[data-r="4"] .vs-dot,
+  .wf-panel[data-step="5"] .vs-row .vs-dot {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  /* Bottom 4-Capability Strip */
+  .wf-caps {
+    margin-top: clamp(22px, 3vw, 32px);
+    padding-top: 18px;
+    border-top: 1px solid var(--color-line-strong);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 820px) {
+    .wf-caps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .wf-cap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background-color var(--t-micro) var(--ease);
+  }
+
+  .wf-cap:hover {
+    background: var(--color-surface);
+  }
+
+  .cap-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .cap-ico svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wf-cap strong {
+    display: block;
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+
+  .wf-cap span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>('#how-ict-works');
+  if (section) {
+    const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-wftab]'));
+    const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-wfpanel]'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let activeId = tabs[0]?.dataset.wftab ?? '';
+    let step = reduced ? 5 : 0;
+    let timer: number | undefined;
+    let visible = true;
+
+    const getPanel = (id: string) => panels.find((p) => p.dataset.wfpanel === id);
+
+    const setStep = (id: string, val: number) => {
+      const p = getPanel(id);
+      if (p) p.dataset.step = String(val);
+    };
+
+    const scheduleNext = () => {
+      window.clearTimeout(timer);
+      if (reduced || !visible) return;
+      const delay = step >= 5 ? 2400 : 1050;
+      timer = window.setTimeout(() => {
+        step = step >= 5 ? 0 : step + 1;
+        setStep(activeId, step);
+        scheduleNext();
+      }, delay);
+    };
+
+    const activate = (id: string) => {
+      activeId = id;
+      tabs.forEach((b) => {
+        const on = b.dataset.wftab === id;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach((p) => {
+        const on = p.dataset.wfpanel === id;
+        p.hidden = !on;
+        p.classList.toggle('active', on);
+      });
+      step = reduced ? 5 : 1;
+      setStep(id, reduced ? 5 : 0);
+      if (!reduced) {
+        window.requestAnimationFrame(() => {
+          setStep(id, step);
+          scheduleNext();
+        });
+      }
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.wftab;
+        if (id) activate(id);
+      });
+    });
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible && !reduced) scheduleNext();
+          else window.clearTimeout(timer);
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(section);
+    }
+
+    if (reduced) {
+      panels.forEach((p) => (p.dataset.step = '5'));
+    } else {
+      scheduleNext();
+    }
+  }
+</script>
