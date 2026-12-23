@@ -55,7 +55,7 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
           <div class="vendor-grid">
             {grp.vendors.map((v) => (
               <a href={v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`} class="vendor-card">
-                <div class="vc-logo-stage" style="height:44px;display:flex;align-items:center;justify-content:flex-start;margin-bottom:4px;">
+                <div class="vc-logo-stage" style="height:48px;padding:6px 10px;border-radius:6px;background:var(--color-logo-box);border:1px solid var(--color-line);display:flex;align-items:center;justify-content:center;margin-bottom:6px;">
                   {v.logo ? (
                     <img src={v.logo} alt={`${v.name} logo`} style="max-width:128px;max-height:34px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
                   ) : (
@@ -205,11 +205,15 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
   }
 
   .vc-logo-stage {
-    height: 44px;
+    height: 48px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    margin-bottom: 4px;
+    justify-content: center;
+    margin-bottom: 6px;
   }
 
   .vc-logo-stage img {

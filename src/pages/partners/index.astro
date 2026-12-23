@@ -96,7 +96,7 @@ const groupKeys = ['All', ...PARTNER_GROUPS.map((g) => g.group), 'Distribution B
         {allVendors.map((v) => (
           <div class="vl-row" data-vname={`${v.name} ${v.focus} ${v.group}`.toLowerCase()} data-vcat={v.group}>
             <div class="vl-name" style="display:flex;align-items:center;gap:14px;">
-              <div style="width:92px;height:38px;display:grid;place-items:center;border:1px solid var(--color-line);border-radius:6px;background:var(--color-bg);padding:4px 8px;flex:none;">
+              <div style="width:92px;height:38px;display:grid;place-items:center;border:1px solid var(--color-line);border-radius:6px;background:var(--color-logo-box);padding:4px 8px;flex:none;">
                 {v.logo ? (
                   <img src={v.logo} alt={`${v.name} logo`} style="max-width:76px;max-height:26px;width:auto;height:auto;object-fit:contain;" loading="lazy" />
                 ) : (
