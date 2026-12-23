@@ -34,6 +34,8 @@ export const COMPANY = {
   salesEmail: 'sales@ict-international.ae',
   salesEmailHref: 'mailto:sales@ict-international.ae',
   mapsHref: 'https://maps.app.goo.gl/mPPRVWX55rvamNKA7',
+  gmbReviewHref: 'https://maps.app.goo.gl/zVRWW4iVstoWRTst8',
+  gmbReviewsTabHref: 'https://www.google.com/maps/place/ICT+International+LLC+(IT+Consultant+%26+Test+Center)/@25.1794098,55.2692845,1727m/data=!3m1!1e3!4m8!3m7!1s0x3e5f427c36263c49:0x733a67d162176e6d!8m2!3d25.179405!4d55.2718648!9m1!1b1!16s%2Fg%2F11c6rjyjt2',
   workingHours: 'Monday – Friday · 9:00 AM – 6:00 PM GST (Testing schedules vary by exam slot)',
   geo: { lat: 25.1846, lng: 55.2644 },
 } as const;

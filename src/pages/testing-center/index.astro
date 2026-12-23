@@ -1,7 +1,30 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import TestingGoogleReviewsSection from '../../components/sections/TestingGoogleReviewsSection.astro';
 import { EXAM_PARTNERS, CANDIDATE_CHECKLIST } from '../../data/testingCenter';
 import { COMPANY } from '../../data/company';
+
+const testingSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'ICT International LLC (IT Consultant & Test Center)',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: COMPANY.office,
+    addressLocality: 'Business Bay, Dubai',
+    addressCountry: 'AE',
+  },
+  telephone: COMPANY.tel,
+  url: 'https://ict-international.ae/testing-center/',
+  sameAs: [COMPANY.gmbReviewHref, COMPANY.gmbReviewsTabHref],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.7',
+    reviewCount: '97',
+    bestRating: '5',
+    worstRating: '1',
+  },
+};
 
 const steps = [
   { n: '01', title: 'Book Online', desc: 'Reserve your date directly on Pearson VUE, PSI, Meazure Learning, or ICAI.' },
@@ -15,6 +38,7 @@ const steps = [
 <BaseLayout
   title="Authorized Testing Center Dubai — Pearson VUE, PSI Exams, Meazure Learning & ICAI | ICT International"
   description="Sit your Pearson VUE, PSI Exams, Meazure Learning, or ICAI certification exam in Business Bay, Dubai. Direct official booking portal links, candidate ID rules, and directions to Sobha Ivory 1."
+  extraSchema={[testingSchema]}
 >
   <!-- UNIQUE HERO: Quick-Launch Candidate Dock + Framed Exam Day Boarding Pass -->
   <section class="tc-hero">
@@ -130,6 +154,9 @@ const steps = [
       ))}
     </div>
   </section>
+
+  <!-- Verified Google Business Profile Reviews (4.7★ · 97 Reviews) -->
+  <TestingGoogleReviewsSection />
 
   <!-- Horizontal 5-Step Test-Day Timeline + Full Checklist -->
   <section class="section-band subtle">
