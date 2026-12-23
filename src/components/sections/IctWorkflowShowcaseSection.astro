@@ -1620,8 +1620,10 @@ const CAPS = [
   if (section) {
     const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-wftab]'));
     const panels = Array.from(section.querySelectorAll<HTMLElement>('[data-wfpanel]'));
+    const tabsScroll = section.querySelector<HTMLElement>('.wf-tabs-scroll');
+    const tabIds = tabs.map((b) => b.dataset.wftab ?? '').filter(Boolean);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let activeId = tabs[0]?.dataset.wftab ?? '';
+    let activeId = tabIds[0] ?? '';
     let step = reduced ? 5 : 0;
     let timer: number | undefined;
     let visible = true;
@@ -1636,9 +1638,15 @@ const CAPS = [
     const scheduleNext = () => {
       window.clearTimeout(timer);
       if (reduced || !visible) return;
-      const delay = step >= 5 ? 2400 : 1050;
+      const delay = step >= 5 ? 2100 : 950;
       timer = window.setTimeout(() => {
-        step = step >= 5 ? 0 : step + 1;
+        if (step >= 5) {
+          const nextIdx = (tabIds.indexOf(activeId) + 1) % tabIds.length;
+          const nextId = tabIds[nextIdx];
+          if (nextId) activate(nextId);
+          return;
+        }
+        step += 1;
         setStep(activeId, step);
         scheduleNext();
       }, delay);
@@ -1646,20 +1654,29 @@ const CAPS = [
 
     const activate = (id: string) => {
       activeId = id;
+      let activeBtn: HTMLButtonElement | undefined;
       tabs.forEach((b) => {
         const on = b.dataset.wftab === id;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
+        if (on) activeBtn = b;
       });
+      if (activeBtn && tabsScroll && tabsScroll.scrollWidth > tabsScroll.clientWidth) {
+        tabsScroll.scrollTo({
+          left: Math.max(0, activeBtn.offsetLeft - (tabsScroll.clientWidth - activeBtn.clientWidth) / 2),
+          behavior: 'smooth',
+        });
+      }
       panels.forEach((p) => {
         const on = p.dataset.wfpanel === id;
         p.hidden = !on;
         p.classList.toggle('active', on);
       });
-      step = reduced ? 5 : 1;
-      setStep(id, reduced ? 5 : 0);
+      step = reduced ? 5 : 0;
+      setStep(id, step);
       if (!reduced) {
         window.requestAnimationFrame(() => {
+          step = 1;
           setStep(id, step);
           scheduleNext();
         });
