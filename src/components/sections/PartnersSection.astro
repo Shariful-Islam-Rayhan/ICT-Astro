@@ -55,9 +55,9 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
           <div class="vendor-grid">
             {grp.vendors.map((v) => (
               <a href={v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`} class="vendor-card">
-                <div class="vc-logo-stage" style="height:48px;padding:6px 10px;border-radius:6px;background:var(--color-logo-box);border:1px solid var(--color-line);display:flex;align-items:center;justify-content:center;margin-bottom:6px;">
+                <div class="vc-logo-stage" style="height:52px;padding:2px 4px 12px;border-bottom:1px solid var(--color-line);display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
                   {v.logo ? (
-                    <img src={v.logo} alt={`${v.name} logo`} style="max-width:128px;max-height:34px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
+                    <img src={v.logo} alt={`${v.name} logo`} style="max-width:136px;max-height:36px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
                   ) : (
                     <strong class="mono">{v.name}</strong>
                   )}
@@ -176,53 +176,89 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
   .vendor-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
 
   .vendor-card {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
-    padding: 14px;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    padding: 16px 16px 14px;
     display: flex;
     flex-direction: column;
     gap: 5px;
-    transition: border-color var(--t-micro) var(--ease), transform 220ms var(--ease);
+    box-shadow:
+      0 4px 14px rgba(17, 17, 16, 0.055),
+      0 1px 3px rgba(17, 17, 16, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition:
+      border-color var(--t-micro) var(--ease),
+      transform 220ms var(--ease),
+      box-shadow 220ms var(--ease);
+  }
+
+  .vendor-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2.5px;
+    background: var(--color-brand);
+    opacity: 0;
+    transition: opacity var(--t-micro) var(--ease);
   }
 
   .vendor-card:hover {
     border-color: var(--color-brand);
-    transform: translateY(-2px);
+    transform: translateY(-4px);
+    box-shadow:
+      0 14px 28px rgba(158, 19, 50, 0.11),
+      0 4px 10px rgba(17, 17, 16, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .vendor-card:hover::before {
+    opacity: 1;
   }
 
   .vc-more {
+    display: inline-block;
     margin-top: auto;
     padding-top: 6px;
     font-style: normal;
     font-size: 10.5px;
     color: var(--color-brand);
     letter-spacing: 0.04em;
+    transition: transform var(--t-micro) var(--ease);
+  }
+
+  .vendor-card:hover .vc-more {
+    transform: translateX(3px);
   }
 
   .vc-logo-stage {
-    height: 48px;
-    padding: 6px 10px;
-    border-radius: var(--radius-sm);
-    background: var(--color-logo-box);
-    border: 1px solid var(--color-line);
+    height: 52px;
+    padding: 2px 4px 12px;
+    border-bottom: 1px solid var(--color-line);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .vc-logo-stage img {
-    max-width: 126px;
+    max-width: 136px;
     max-height: 36px;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
+    transition: transform var(--t-micro) var(--ease);
+  }
+
+  .vendor-card:hover .vc-logo-stage img {
+    transform: scale(1.04);
   }
 
   .vendor-card strong {
