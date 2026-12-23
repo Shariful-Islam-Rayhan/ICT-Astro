@@ -1,0 +1,304 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS_DATA, type ClientProfile } from '../../data/clients';
+import { SOLUTIONS } from '../../data/solutions';
+import { ALL_SERVICES } from '../../data/services';
+import { ALL_PARTNERS } from '../../data/partners';
+import { getEmirateBySlug } from '../../data/emirates';
+
+export function getStaticPaths() {
+  return CLIENTS_DATA.map((client, idx) => ({
+    params: { slug: client.slug },
+    props: {
+      client,
+      prevClient: CLIENTS_DATA[(idx - 1 + CLIENTS_DATA.length) % CLIENTS_DATA.length],
+      nextClient: CLIENTS_DATA[(idx + 1) % CLIENTS_DATA.length],
+    },
+  }));
+}
+
+interface Props {
+  client: ClientProfile;
+  prevClient: ClientProfile;
+  nextClient: ClientProfile;
+}
+const { client, prevClient, nextClient } = Astro.props;
+
+const emirate = getEmirateBySlug(client.emirateSlug)!;
+const relatedSols = client.solutionSlugs
+  .map((sl) => SOLUTIONS.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const relatedSrvs = client.serviceSlugs
+  .map((sl) => ALL_SERVICES.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const relatedPartners = client.partnerSlugs
+  .map((ps) => ALL_PARTNERS.find((p) => p.slug === ps))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const peerClients = CLIENTS_DATA.filter((c) => c.slug !== client.slug && c.sectorGroup === client.sectorGroup).slice(0, 5);
+---
+
+<BaseLayout
+  title={client.seoTitle}
+  description={client.seoDescription}
+  keywords={client.keywords}
+>
+  <section class="cs-hero">
+    <div class="container cs-hero-grid">
+      <div>
+        <div class="breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/clients/">Clients</a><span>/</span>
+          <span>{client.name}</span>
+        </div>
+        <div class="cs-logo-plaque">
+          <img src={client.logo} alt={`${client.name} logo`} />
+        </div>
+        <span class="tag brand" style="margin-bottom:10px;"><i></i>{client.sectorGroup}</span>
+        <h1 class="h1-display">{client.name}</h1>
+        <p class="lead" style="margin-top:14px;">{client.sectorOverview}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
+          <a href="/contact/?tab=rfq" class="btn primary lg">Request Similar Sector Quote</a>
+          <a href={`/uae/${emirate.slug}/`} class="btn secondary lg">{emirate.name} Delivery Hub &rarr;</a>
+        </div>
+      </div>
+
+      <aside class="cs-focus-card">
+        <div class="mono cs-k">SECTOR ENGINEERING FOCUS · {client.sector.toUpperCase()}</div>
+        <ul>
+          {client.engineeringFocus.map((f) => <li>{f}</li>)}
+        </ul>
+        <p class="cs-note">
+          Representative capabilities aligned to {client.sector.toLowerCase()} organizations supported from our Business Bay, Dubai HQ across all 7 UAE Emirates.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 3-Way Cross-Link Mesh -->
+  <section class="section-band surface">
+    <div class="container cs-mesh">
+      <div class="cm-box">
+        <div class="mono cs-k">ALIGNED SOLUTIONS</div>
+        {relatedSols.map((s) => (
+          <a href={`/solutions/${s.slug}/`} class="cm-row"><strong>{s.shortTitle}</strong><span class="mono">&rarr;</span></a>
+        ))}
+      </div>
+      <div class="cm-box">
+        <div class="mono cs-k">ALIGNED IT SERVICES</div>
+        {relatedSrvs.map((s) => (
+          <a href={`/services/${s.slug}/`} class="cm-row"><strong>{s.title}</strong><span class="mono">&rarr;</span></a>
+        ))}
+      </div>
+      <div class="cm-box">
+        <div class="mono cs-k">TECHNOLOGY PARTNERS</div>
+        <div class="cm-pills">
+          {relatedPartners.map((p) => (
+            <a href={p.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${p.slug}/`} class="cm-pill">{p.name}</a>
+          ))}
+        </div>
+        <a href="/distribution/" class="btn tertiary" style="margin-top:6px;">Explore 5 Distribution Brands &rarr;</a>
+      </div>
+    </div>
+
+    {peerClients.length > 0 && (
+      <div class="container" style="margin-top:32px;">
+        <div class="mono cs-k" style="margin-bottom:10px;">MORE {client.sectorGroup.toUpperCase()} CLIENTS</div>
+        <div class="cm-pills">
+          {peerClients.map((pc) => (
+            <a href={`/clients/${pc.slug}/`} class="cm-pill">{pc.name}</a>
+          ))}
+        </div>
+      </div>
+    )}
+  </section>
+
+  <section class="cs-seq">
+    <div class="container cs-seq-grid">
+      <a href={`/clients/${prevClient.slug}/`} class="cs-seq-card">
+        <span class="mono">&larr; PREVIOUS CLIENT</span>
+        <strong>{prevClient.name}</strong>
+      </a>
+      <a href={`/clients/${nextClient.slug}/`} class="cs-seq-card right">
+        <span class="mono">NEXT CLIENT &rarr;</span>
+        <strong>{nextClient.name}</strong>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cs-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 72px);
+  }
+
+  .cs-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .cs-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cs-logo-plaque {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 22px;
+    border-radius: 12px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    box-shadow: 0 6px 16px rgba(17, 17, 16, 0.05);
+    margin-bottom: 16px;
+    min-width: 150px;
+    height: 76px;
+  }
+
+  .cs-logo-plaque img {
+    max-width: 160px;
+    max-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cs-focus-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: 0 8px 20px rgba(17, 17, 16, 0.05);
+    display: grid;
+    gap: 12px;
+  }
+
+  .cs-k {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .cs-focus-card ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  .cs-note {
+    font-size: 12px;
+    color: var(--color-text-muted);
+    padding-top: 10px;
+    border-top: 1px dashed var(--color-line-strong);
+  }
+
+  .cs-mesh {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 920px) {
+    .cs-mesh {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cm-box {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 9px;
+    align-content: start;
+  }
+
+  .cm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    font-size: 13px;
+  }
+
+  .cm-row:hover {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .cm-row span {
+    color: var(--color-brand);
+  }
+
+  .cm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .cm-pill {
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .cm-pill:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  .cs-seq {
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-line);
+    padding-block: 26px;
+  }
+
+  .cs-seq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .cs-seq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cs-seq-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .cs-seq-card:hover {
+    border-color: var(--color-brand);
+  }
+
+  .cs-seq-card.right {
+    text-align: right;
+  }
+
+  .cs-seq-card span {
+    font-size: 10.5px;
+    color: var(--color-brand);
+    letter-spacing: 0.08em;
+  }
+</style>

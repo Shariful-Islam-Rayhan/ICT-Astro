@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { EMIRATES, type EmirateProfile, type EmirateTopic } from '../../../data/emirates';
+import { SOLUTIONS } from '../../../data/solutions';
+import { ALL_SERVICES } from '../../../data/services';
+import { ALL_PARTNERS } from '../../../data/partners';
+import { COMPANY } from '../../../data/company';
+
+export function getStaticPaths() {
+  return EMIRATES.flatMap((emirate) =>
+    emirate.topics.map((topic) => ({
+      params: { emirate: emirate.slug, topic: topic.slug },
+      props: { emirate, topic },
+    }))
+  );
+}
+
+interface Props {
+  emirate: EmirateProfile;
+  topic: EmirateTopic;
+}
+const { emirate, topic } = Astro.props;
+
+const siblingTopics = emirate.topics.filter((t) => t.slug !== topic.slug);
+const relatedSols = topic.solutionSlugs
+  .map((sl) => SOLUTIONS.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const relatedSrvs = topic.serviceSlugs
+  .map((sl) => ALL_SERVICES.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const relatedPartners = topic.partnerSlugs
+  .map((ps) => ALL_PARTNERS.find((p) => p.slug === ps))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const svcSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: topic.title,
+  serviceType: topic.shortTitle,
+  description: topic.seoDescription,
+  url: `${COMPANY.domain}/uae/${emirate.slug}/${topic.slug}/`,
+  provider: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.domain },
+  areaServed: { '@type': 'City', name: emirate.name },
+};
+
+const faqSchema =
+  topic.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: topic.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+---
+
+<BaseLayout
+  title={topic.seoTitle}
+  description={topic.seoDescription}
+  keywords={topic.keywords}
+  extraSchema={faqSchema ? [svcSchema, faqSchema] : [svcSchema]}
+>
+  <section class="et-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/uae/">UAE</a><span>/</span>
+        <a href={`/uae/${emirate.slug}/`}>{emirate.name}</a><span>/</span>
+        <span>{topic.shortTitle}</span>
+      </div>
+
+      <div class="eth-grid">
+        <div>
+          <span class={emirate.isHq ? 'tag brand' : 'tag'}><i></i>{emirate.presenceBadge} · {emirate.code}</span>
+          <h1 class="h1-display" style="margin-top:12px;">{topic.title}</h1>
+          <p class="lead" style="margin-top:16px;">{topic.intro}</p>
+          <p class="eth-presence">{emirate.presenceNote}</p>
+          <div class="eth-ctas">
+            <button
+              type="button"
+              class="btn primary lg"
+              data-add-rfq
+              data-sku={`UAE-${emirate.code}-${topic.slug.slice(0, 6).toUpperCase()}`}
+              data-name={topic.title}
+              data-brand={`ICT ${emirate.name}`}
+            >
+              + Request {emirate.name} Quote
+            </button>
+            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="btn secondary lg">WhatsApp Engineer &nearr;</a>
+          </div>
+        </div>
+
+        <aside class="eth-card">
+          <div class="mono eth-k">KEY CAPABILITIES</div>
+          <ul>
+            {topic.keyNeeds.map((n) => <li>{n}</li>)}
+          </ul>
+          <div class="mono eth-k" style="margin-top:8px;">LOCAL ZONES COVERED</div>
+          <div class="eth-zones">
+            {topic.zones.map((z) => <span>{z}</span>)}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + 3-Way Cross-Link Mesh -->
+  <section class="section-band surface">
+    <div class="container">
+      {topic.faqs.length > 0 && (
+        <div style="margin-bottom:38px;">
+          <div class="eyebrow">Local FAQ · {emirate.name}</div>
+          <h2 class="h2-section" style="margin-bottom:16px;">Frequently Asked Questions</h2>
+          <div class="eth-faqs">
+            {topic.faqs.map((f) => (
+              <details>
+                <summary><span>{f.q}</span><span class="mono">+</span></summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="eth-mesh">
+        <div class="emesh-box">
+          <div class="mono eth-k">SOLUTIONS &amp; SERVICES</div>
+          {relatedSols.map((s) => (
+            <a href={`/solutions/${s.slug}/`} class="emesh-link"><strong>{s.shortTitle}</strong><span class="mono">Solution &rarr;</span></a>
+          ))}
+          {relatedSrvs.map((s) => (
+            <a href={`/services/${s.slug}/`} class="emesh-link"><strong>{s.title}</strong><span class="mono">Service &rarr;</span></a>
+          ))}
+        </div>
+
+        <div class="emesh-box">
+          <div class="mono eth-k">MORE IN {emirate.name.toUpperCase()}</div>
+          {siblingTopics.map((st) => (
+            <a href={`/uae/${emirate.slug}/${st.slug}/`} class="emesh-link"><strong>{st.shortTitle}</strong><span class="mono">&rarr;</span></a>
+          ))}
+          <a href={`/uae/${emirate.slug}/`} class="emesh-link accent"><strong>All {emirate.name} IT Services</strong><span class="mono">&rarr;</span></a>
+        </div>
+
+        <div class="emesh-box">
+          <div class="mono eth-k">ALIGNED PARTNERS &amp; TOOLS</div>
+          <div class="eth-zones">
+            {relatedPartners.map((p) => (
+              <a href={p.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${p.slug}/`} class="ep-pchip">{p.name}</a>
+            ))}
+          </div>
+          <a href="/ai-agent/" class="btn primary sm" style="margin-top:8px;">Ask ICT AI Agent &rarr;</a>
+          <a href="/uae/" class="btn tertiary" style="margin-top:4px;">View All 7 UAE Emirates &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .et-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 70px);
+  }
+
+  .eth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .eth-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .eth-presence {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-left: 3px solid var(--color-brand);
+    background: var(--color-surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .eth-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .eth-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(17, 17, 16, 0.05);
+    display: grid;
+    gap: 10px;
+  }
+
+  .eth-k {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .eth-card ul {
+    padding-left: 18px;
+    display: grid;
+    gap: 7px;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .eth-zones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .eth-zones span,
+  .ep-pchip {
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    font-weight: 600;
+  }
+
+  .ep-pchip:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+
+  .eth-faqs {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-logo-box);
+  }
+
+  .eth-faqs details {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .eth-faqs details:last-child {
+    border-bottom: 0;
+  }
+
+  .eth-faqs summary {
+    cursor: pointer;
+    padding: 15px 20px;
+    font-weight: 700;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eth-faqs summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .eth-faqs p {
+    padding: 0 20px 16px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  .eth-mesh {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 920px) {
+    .eth-mesh {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .emesh-box {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .emesh-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    font-size: 13px;
+  }
+
+  .emesh-link:hover {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .emesh-link.accent {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .emesh-link span {
+    font-size: 10.5px;
+    color: var(--color-brand);
+  }
+</style>

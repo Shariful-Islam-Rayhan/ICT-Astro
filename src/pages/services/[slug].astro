@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { ALL_SERVICES, type ServiceItem } from '../../data/services';
 import { SOLUTIONS } from '../../data/solutions';
 import { ALL_PARTNERS } from '../../data/partners';
+import { EMIRATES } from '../../data/emirates';
 import { COMPANY } from '../../data/company';
 
 export function getStaticPaths() {
@@ -225,6 +226,15 @@ const faqSchema =
             ))}
           </div>
         </div>
+      </div>
+
+      <div style="margin-top:20px;padding:16px 18px;border-radius:10px;background:var(--color-logo-box);border:1px solid var(--color-line-strong);display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span class="mono" style="font-size:10.5px;letter-spacing:0.08em;color:var(--color-brand);margin-right:6px;">UAE DELIVERY:</span>
+        {EMIRATES.map((em) => (
+          <a href={`/uae/${em.slug}/`} style="padding:5px 10px;border-radius:6px;background:var(--color-surface);border:1px solid var(--color-line);font-size:12px;font-weight:700;">
+            {em.name}{em.isHq ? ' (HQ)' : ''}
+          </a>
+        ))}
       </div>
     </div>
   </section>

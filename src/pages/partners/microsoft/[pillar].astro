@@ -30,11 +30,15 @@ const serviceSchema = {
   areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'UAE', 'GCC'],
   description: pillar.overview,
 };
+const rawTitle = `${pillar.shortTitle} Dubai & UAE | ICT Microsoft Hub`;
+const seoTitle = rawTitle.length <= 60 ? rawTitle : `${pillar.shortTitle} Dubai, UAE | ICT`;
+const rawDesc = `${pillar.desc} Delivered by ICT International LLC in Dubai.`;
+const seoDescription = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '.';
 ---
 
 <BaseLayout
-  title={`${pillar.title} in Dubai & UAE | ICT International LLC`}
-  description={`${pillar.desc} Delivered by Dubai-based Microsoft engineers at ICT International LLC.`}
+  title={seoTitle}
+  description={seoDescription}
   extraSchema={[serviceSchema]}
 >
   <!-- UNIQUE MICROSOFT ENGINEERING BLUEPRINT HERO -->

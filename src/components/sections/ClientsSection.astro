@@ -1,5 +1,6 @@
 ---
-import { CLIENTS, CASE_STUDIES } from '../../data/company';
+import { CASE_STUDIES } from '../../data/company';
+import { CLIENTS_DATA } from '../../data/clients';
 ---
 
 <section class="section-band surface" id="clients">
@@ -10,19 +11,19 @@ import { CLIENTS, CASE_STUDIES } from '../../data/company';
         <h2 class="h2-section">Trusted Across UAE Energy, Mobility &amp; Enterprise</h2>
       </div>
       <p class="lead">
-        Real-world infrastructure delivery across district cooling, industrial automation, telecom, financial services, hospitality, and smart real-estate groups.
+        Real-world infrastructure delivery across district cooling, industrial automation, telecom, financial services, hospitality, and smart real-estate groups. <a href="/clients/" style="color:var(--color-brand);font-weight:700;">Explore all {CLIENTS_DATA.length} client showcases &rarr;</a>
       </p>
     </div>
 
     <div class="clients-strip">
-      {CLIENTS.map((c) => (
-        <div class="client-cell" style="padding:18px 14px;display:grid;justify-items:center;text-align:center;gap:4px;">
+      {CLIENTS_DATA.map((c) => (
+        <a href={`/clients/${c.slug}/`} class="client-cell" style="padding:18px 14px;display:grid;justify-items:center;text-align:center;gap:4px;text-decoration:none;">
           <div class="cl-logo-stage" style="height:46px;width:100%;display:grid;place-items:center;margin-bottom:4px;">
             <img src={c.logo} alt={`${c.name} logo`} style="max-width:130px;max-height:38px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
           </div>
           <strong>{c.name}</strong>
           <span>{c.sector}</span>
-        </div>
+        </a>
       ))}
     </div>
 

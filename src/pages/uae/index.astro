@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMIRATES, ALL_EMIRATE_TOPICS } from '../../data/emirates';
+import { COMPANY } from '../../data/company';
+---
+
+<BaseLayout
+  title="IT Solutions Across All 7 UAE Emirates | ICT Dubai HQ"
+  description="Headquartered in Business Bay, Dubai with mobile UAE engineering teams covering Abu Dhabi, Sharjah, Ajman, RAK, Fujairah & Umm Al Quwain."
+  keywords="IT company UAE, IT solutions Dubai Abu Dhabi Sharjah Ajman RAK Fujairah UAQ, UAE IT engineering teams, IT AMC all Emirates"
+>
+  <!-- UNIQUE HERO: UAE Coverage Atlas -->
+  <section class="uae-hero">
+    <div class="container uh-grid">
+      <div>
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>UAE Coverage</span></div>
+        <div class="eyebrow">All 7 UAE Emirates · {ALL_EMIRATE_TOPICS.length} Local IT Guides</div>
+        <h1 class="h1-display">Dubai HQ Office.<br />UAE-Wide Delivery Teams.</h1>
+        <p class="lead" style="margin-top:16px;">
+          Our sole office, pre-sales desk, local stock, and Authorized Testing Center operate from <strong>Business Bay, Dubai</strong>. All other 6 Emirates are served directly by our dedicated UAE on-site engineering and deployment teams.
+        </p>
+        <div class="uh-ctas">
+          <a href="/contact/?tab=rfq" class="btn primary lg">Request UAE Quote</a>
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="btn secondary lg">WhatsApp Team &nearr;</a>
+        </div>
+      </div>
+
+      <aside class="uh-hq-card dark">
+        <div class="mono uh-k">PRIMARY OFFICE · HEADQUARTERS</div>
+        <h2>{COMPANY.legalName}</h2>
+        <p>{COMPANY.office}<br />{COMPANY.district}<br />{COMPANY.poBox}</p>
+        <div class="uh-rule"></div>
+        <div class="mono uh-sub">OTHER 6 EMIRATES</div>
+        <strong>Mobile On-Site Engineering &amp; Deployment Teams</strong>
+        <span class="uh-note">Abu Dhabi · Sharjah · Ajman · Ras Al Khaimah · Fujairah · Umm Al Quwain</span>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 7 Emirate Pillar Cards -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">7 Emirates Directory</div>
+          <h2 class="h2-section">Dedicated IT Coverage by Emirate</h2>
+        </div>
+        <p class="lead">Select any Emirate below to explore free zones served, local search topics, SLA delivery options, and connected IT solutions.</p>
+      </div>
+
+      <div class="em-grid">
+        {EMIRATES.map((em) => (
+          <article class={em.isHq ? 'em-card hq' : 'em-card'}>
+            <div class="em-top">
+              <span class="mono em-code">{em.code}</span>
+              <span class={em.isHq ? 'tag brand' : 'tag'}><i></i>{em.presenceBadge}</span>
+            </div>
+            <h3><a href={`/uae/${em.slug}/`}>{em.name}</a></h3>
+            <p class="muted-sm">{em.summary}</p>
+            <div class="em-zones">
+              {em.zones.slice(0, 4).map((z) => <span>{z}</span>)}
+            </div>
+            <div class="em-topics">
+              {em.topics.map((t) => (
+                <a href={`/uae/${em.slug}/${t.slug}/`} class="em-tlink">
+                  <span>{t.shortTitle}</span>
+                  <span class="mono">&rarr;</span>
+                </a>
+              ))}
+            </div>
+            <a href={`/uae/${em.slug}/`} class="btn primary sm" style="margin-top:auto;">Open {em.name} Hub &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Links Footer Strip -->
+  <section class="section-band">
+    <div class="container uae-cross">
+      <a href="/solutions/" class="uc-tile">
+        <span class="mono">22 PILLARS</span>
+        <strong>Enterprise IT Solutions &rarr;</strong>
+      </a>
+      <a href="/services/" class="uc-tile">
+        <span class="mono">20 SERVICES</span>
+        <strong>Managed IT, AMC &amp; Outsourcing &rarr;</strong>
+      </a>
+      <a href="/distribution/" class="uc-tile">
+        <span class="mono">5 BRANDS</span>
+        <strong>UAE Hardware Distribution &rarr;</strong>
+      </a>
+      <a href="/clients/" class="uc-tile">
+        <span class="mono">30+ CLIENTS</span>
+        <strong>Enterprise Track Record &rarr;</strong>
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .uae-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 72px);
+  }
+
+  .uh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+  }
+
+  @media (max-width: 920px) {
+    .uh-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .uh-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .uh-hq-card {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-line);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .uh-k,
+  .uh-sub {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--dark-accent);
+  }
+
+  .uh-hq-card h2 {
+    font-size: 22px;
+  }
+
+  .uh-hq-card p {
+    font-size: 14px;
+    color: var(--dark-text-secondary);
+    line-height: 1.5;
+  }
+
+  .uh-rule {
+    height: 1px;
+    background: var(--dark-line);
+    margin-block: 6px;
+  }
+
+  .uh-note {
+    font-size: 12.5px;
+    color: var(--dark-text-secondary);
+  }
+
+  .em-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 1080px) {
+    .em-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .em-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .em-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 6px 16px rgba(17, 17, 16, 0.05);
+  }
+
+  .em-card.hq {
+    border-color: var(--color-brand);
+    box-shadow: 0 10px 24px rgba(158, 19, 50, 0.09);
+  }
+
+  .em-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .em-code {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+
+  .em-card h3 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .em-card h3 a:hover {
+    color: var(--color-brand);
+  }
+
+  .em-zones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .em-zones span {
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+  }
+
+  .em-topics {
+    display: grid;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px dashed var(--color-line-strong);
+  }
+
+  .em-tlink {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background-color var(--t-micro);
+  }
+
+  .em-tlink:hover {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .em-tlink span.mono {
+    color: var(--color-brand);
+  }
+
+  .uae-cross {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 900px) {
+    .uae-cross {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .uae-cross {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .uc-tile {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 4px;
+    transition: border-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .uc-tile:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .uc-tile span {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+</style>

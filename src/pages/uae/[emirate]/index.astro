@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { EMIRATES, type EmirateProfile } from '../../../data/emirates';
+import { SOLUTIONS } from '../../../data/solutions';
+import { ALL_SERVICES } from '../../../data/services';
+import { COMPANY } from '../../../data/company';
+
+export function getStaticPaths() {
+  return EMIRATES.map((emirate) => ({
+    params: { emirate: emirate.slug },
+    props: { emirate },
+  }));
+}
+
+interface Props {
+  emirate: EmirateProfile;
+}
+const { emirate } = Astro.props;
+
+const otherEmirates = EMIRATES.filter((e) => e.slug !== emirate.slug);
+const featSols = emirate.featuredSolutions
+  .map((sl) => SOLUTIONS.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+const featSrvs = emirate.featuredServices
+  .map((sl) => ALL_SERVICES.find((s) => s.slug === sl))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const areaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `IT Solutions & Engineering Support in ${emirate.name}`,
+  serviceType: 'Enterprise IT Solutions & Hardware Supply',
+  description: emirate.seoDescription,
+  url: `${COMPANY.domain}/uae/${emirate.slug}/`,
+  provider: { '@type': 'Organization', name: COMPANY.legalName, url: COMPANY.domain },
+  areaServed: { '@type': 'City', name: emirate.name },
+};
+---
+
+<BaseLayout
+  title={emirate.seoTitle}
+  description={emirate.seoDescription}
+  keywords={emirate.keywords}
+  extraSchema={[areaSchema]}
+>
+  <section class="ep-hero">
+    <div class="container ep-grid">
+      <div>
+        <div class="breadcrumb">
+          <a href="/">Home</a><span>/</span>
+          <a href="/uae/">UAE</a><span>/</span>
+          <span>{emirate.name}</span>
+        </div>
+        <div class="ep-badges">
+          <span class={emirate.isHq ? 'tag brand' : 'tag'}><i></i>{emirate.presenceBadge}</span>
+          <span class="mono ep-code">{emirate.code} · UAE</span>
+        </div>
+        <h1 class="h1-display" style="margin-top:12px;">{emirate.headline}</h1>
+        <p class="lead" style="margin-top:16px;">{emirate.summary}</p>
+        <p class="ep-note">{emirate.presenceNote}</p>
+        <div class="ep-ctas">
+          <a href="/contact/?tab=rfq" class="btn primary lg">Request {emirate.name} Quote</a>
+          <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="btn secondary lg">WhatsApp Team &nearr;</a>
+        </div>
+      </div>
+
+      <aside class="ep-panel">
+        <div class="mono ep-pk">ZONES &amp; AREAS SERVED</div>
+        <div class="ep-zones">
+          {emirate.zones.map((z) => <span>{z}</span>)}
+        </div>
+        <div class="mono ep-pk" style="margin-top:14px;">PRIORITY SECTORS</div>
+        <ul class="ep-sectors">
+          {emirate.keySectors.map((sec) => <li>{sec}</li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 4 Local High-Intent Topic Guides -->
+  <section class="section-band surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">{emirate.name} Search Guides</div>
+          <h2 class="h2-section">Dedicated IT Services &amp; Solutions in {emirate.name}</h2>
+        </div>
+        <p class="lead">Detailed guides covering the most-searched IT, networking, cybersecurity, and AMC needs across {emirate.name}.</p>
+      </div>
+
+      <div class="et-grid">
+        {emirate.topics.map((t, i) => (
+          <a href={`/uae/${emirate.slug}/${t.slug}/`} class="et-card">
+            <span class="mono et-idx">0{i + 1} · {emirate.code}</span>
+            <h3>{t.title}</h3>
+            <p class="muted-sm">{t.intro}</p>
+            <div class="et-go mono">Open guide &rarr;</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Linked Solutions, Services & Other Emirates -->
+  <section class="section-band">
+    <div class="container">
+      <div class="ep-cross">
+        <div class="ec-box">
+          <div class="mono ep-pk">CONNECTED SOLUTIONS</div>
+          {featSols.map((s) => (
+            <a href={`/solutions/${s.slug}/`} class="ec-link"><strong>{s.title}</strong><span class="mono">&rarr;</span></a>
+          ))}
+        </div>
+        <div class="ec-box">
+          <div class="mono ep-pk">CONNECTED IT SERVICES</div>
+          {featSrvs.map((s) => (
+            <a href={`/services/${s.slug}/`} class="ec-link"><strong>{s.title}</strong><span class="mono">&rarr;</span></a>
+          ))}
+        </div>
+        <div class="ec-box">
+          <div class="mono ep-pk">OTHER UAE EMIRATES</div>
+          <div class="ec-pills">
+            {otherEmirates.map((oe) => (
+              <a href={`/uae/${oe.slug}/`} class="ec-pill">{oe.name}</a>
+            ))}
+          </div>
+          <a href="/testing-center/" class="btn tertiary" style="margin-top:8px;">Dubai Authorized Testing Center &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ep-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 72px);
+  }
+
+  .ep-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+
+  @media (max-width: 920px) {
+    .ep-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ep-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ep-code {
+    font-size: 12px;
+    color: var(--color-brand);
+  }
+
+  .ep-note {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-left: 3px solid var(--color-brand);
+    background: var(--color-surface);
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .ep-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .ep-panel {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    box-shadow: 0 8px 20px rgba(17, 17, 16, 0.05);
+    display: grid;
+    gap: 10px;
+  }
+
+  .ep-pk {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+  }
+
+  .ep-zones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ep-zones span {
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+  }
+
+  .ep-sectors {
+    padding-left: 18px;
+    display: grid;
+    gap: 5px;
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+  }
+
+  .et-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .et-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .et-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 16px rgba(17, 17, 16, 0.05);
+    transition: border-color var(--t-micro), transform var(--t-micro);
+  }
+
+  .et-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-3px);
+  }
+
+  .et-idx {
+    font-size: 11px;
+    color: var(--color-brand);
+    letter-spacing: 0.08em;
+  }
+
+  .et-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .et-go {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  .ep-cross {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 920px) {
+    .ep-cross {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ec-box {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: grid;
+    gap: 9px;
+    align-content: start;
+  }
+
+  .ec-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--color-surface);
+    font-size: 13px;
+  }
+
+  .ec-link:hover {
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+  }
+
+  .ec-link span {
+    color: var(--color-brand);
+  }
+
+  .ec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ec-pill {
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .ec-pill:hover {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+  }
+</style>

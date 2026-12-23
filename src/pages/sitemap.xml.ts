@@ -3,6 +3,8 @@ import { DISTRIBUTION_BRANDS } from '../data/distribution';
 import { SOLUTIONS } from '../data/solutions';
 import { ALL_PARTNERS, MICROSOFT_PILLARS } from '../data/partners';
 import { ALL_SERVICES } from '../data/services';
+import { EMIRATES } from '../data/emirates';
+import { CLIENTS_DATA } from '../data/clients';
 
 export const GET: APIRoute = () => {
   const site = 'https://ict-international.ae';
@@ -19,6 +21,13 @@ export const GET: APIRoute = () => {
     ...ALL_PARTNERS.filter((p) => p.slug !== 'microsoft').map((p) => `/partners/${p.slug}/`),
     '/services/',
     ...ALL_SERVICES.map((s) => `/services/${s.slug}/`),
+    '/uae/',
+    ...EMIRATES.flatMap((em) => [
+      `/uae/${em.slug}/`,
+      ...em.topics.map((t) => `/uae/${em.slug}/${t.slug}/`),
+    ]),
+    '/clients/',
+    ...CLIENTS_DATA.map((c) => `/clients/${c.slug}/`),
     '/testing-center/',
     '/ai-agent/',
     '/contact/',

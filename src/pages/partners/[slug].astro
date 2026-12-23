@@ -33,11 +33,15 @@ const serviceSchema = {
   areaServed: ['Dubai', 'Abu Dhabi', 'Sharjah', 'UAE', 'GCC'],
   description: partner.overview,
 };
+const rawTitle = `${partner.name} Partner Dubai & UAE | ICT International`;
+const seoTitle = rawTitle.length <= 60 ? rawTitle : `${partner.name} Partner Dubai, UAE | ICT`;
+const baseDesc = `Authorized ${partner.name} supply, licensing, architecture & 24/7 support in Dubai & UAE by ICT International LLC.`;
+const seoDescription = baseDesc.length <= 155 ? baseDesc : `${partner.name} supply, licensing & 24/7 support in Dubai & UAE by ICT International LLC.`;
 ---
 
 <BaseLayout
-  title={`${partner.name} Partner in Dubai & UAE — ${partner.focus} | ICT International LLC`}
-  description={`Authorized ${partner.name} supply, licensing, architecture, and 24/7 support in Dubai & UAE by ICT International LLC. ${partner.tagline}`}
+  title={seoTitle}
+  description={seoDescription}
   extraSchema={[serviceSchema]}
 >
   <!-- UNIQUE VENDOR DOSSIER HERO -->

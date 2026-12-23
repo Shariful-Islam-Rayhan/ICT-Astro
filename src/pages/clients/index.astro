@@ -1,0 +1,169 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS_DATA, CLIENT_SECTOR_GROUPS } from '../../data/clients';
+---
+
+<BaseLayout
+  title="30+ Enterprise Clients & UAE Track Record | ICT Dubai"
+  description="Explore 30+ UAE & regional enterprises supported by ICT International LLC across energy, banking, mobility, real estate, telecom & hospitality."
+  keywords="ICT International clients, UAE enterprise IT clients, Dubai IT company portfolio, energy banking telecom IT Dubai"
+>
+  <section class="cl-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Clients</span></div>
+      <div class="eyebrow">30+ Enterprise Track Record · UAE &amp; GCC</div>
+      <h1 class="h1-display">Trusted Across UAE Industry &amp; Enterprise.</h1>
+      <p class="lead" style="margin-top:16px;max-width:66ch;">
+        From district cooling and power-grid substations to global banks, hospitality, telecom, and law practices — explore dedicated sector showcase pages for organizations across our enterprise track record.
+      </p>
+
+      <div class="cl-filters" role="tablist" aria-label="Filter clients by sector">
+        {CLIENT_SECTOR_GROUPS.map((g, i) => (
+          <button type="button" class={i === 0 ? 'cf-btn active' : 'cf-btn'} data-cf={g}>{g}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band surface">
+    <div class="container">
+      <div class="cl-grid" id="clients-hub-grid">
+        {CLIENTS_DATA.map((c) => (
+          <a href={`/clients/${c.slug}/`} class="cl-card" data-cgroup={c.sectorGroup}>
+            <div class="cl-logo">
+              <img src={c.logo} alt={`${c.name} logo`} loading="lazy" decoding="async" />
+            </div>
+            <strong>{c.name}</strong>
+            <span>{c.sector}</span>
+            <em class="mono">View showcase &rarr;</em>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cl-hero {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    padding-block: clamp(40px, 5.5vw, 68px);
+  }
+
+  .cl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .cf-btn {
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-logo-box);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--t-micro), color var(--t-micro), border-color var(--t-micro);
+  }
+
+  .cf-btn.active {
+    background: var(--btn-primary-bg);
+    border-color: var(--btn-primary-bg);
+    color: #fff;
+  }
+
+  .cl-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 1100px) {
+    .cl-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .cl-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(17, 17, 16, 0.045);
+    transition: border-color var(--t-micro), transform var(--t-micro), box-shadow var(--t-micro);
+  }
+
+  .cl-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(158, 19, 50, 0.1);
+  }
+
+  .cl-card[hidden] {
+    display: none;
+  }
+
+  .cl-logo {
+    height: 52px;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 4px;
+  }
+
+  .cl-logo img {
+    max-width: 126px;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cl-card strong {
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+
+  .cl-card span {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+  }
+
+  .cl-card em {
+    margin-top: auto;
+    padding-top: 4px;
+    font-style: normal;
+    font-size: 10.5px;
+    color: var(--color-brand);
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-cf]');
+  const cards = document.querySelectorAll<HTMLElement>('#clients-hub-grid .cl-card');
+  btns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const grp = b.dataset.cf;
+      btns.forEach((x) => x.classList.toggle('active', x === b));
+      cards.forEach((c) => {
+        c.hidden = grp !== 'All' && c.dataset.cgroup !== grp;
+      });
+    });
+  });
+</script>

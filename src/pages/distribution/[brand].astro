@@ -31,11 +31,15 @@ const productSchema = brand.skus.map((sku) => ({
     seller: { '@type': 'Organization', name: 'I C T INTERNATIONAL L.L.C' },
   },
 }));
+const rawTitle = `${brand.shortName} UAE Distributor & Specs | ICT Dubai`;
+const seoTitle = rawTitle.length <= 60 ? rawTitle : `${brand.shortName} UAE Supply | ICT Dubai`;
+const rawDesc = `Authorized ${brand.shortName} UAE supply, datasheets, BOM sizing & local delivery from ICT International LLC, Business Bay, Dubai.`;
+const seoDescription = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 152).replace(/\s+\S*$/, '') + '.';
 ---
 
 <BaseLayout
-  title={`${brand.shortName} Technical Datasheet & UAE Supply | ICT International`}
-  description={`${brand.summary} Request UAE tender pricing, BOM sizing, and local delivery from ICT International LLC.`}
+  title={seoTitle}
+  description={seoDescription}
   extraSchema={productSchema}
 >
   <!-- UNIQUE HERO: Full-Width Dark Obsidian Technical Spec Dossier Header -->
