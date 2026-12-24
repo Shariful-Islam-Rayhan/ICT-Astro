@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SolutionAnimatedIcon from '../../components/solutions/SolutionAnimatedIcon.astro';
 import { SOLUTIONS, type SolutionItem } from '../../data/solutions';
 import { ALL_SERVICES } from '../../data/services';
 import { ALL_PARTNERS } from '../../data/partners';
@@ -82,7 +83,7 @@ const faqSchema =
 
       <div class="sih-grid">
         <div class="sih-left">
-          <div class="giant-num mono">{sol.index}</div>
+          <SolutionAnimatedIcon slug={sol.slug} />
           <span class="tag brand" style="justify-self:start;">{sol.category}</span>
           <div class="sih-verts">
             <span class="mono sih-vl">UAE VERTICALS</span>

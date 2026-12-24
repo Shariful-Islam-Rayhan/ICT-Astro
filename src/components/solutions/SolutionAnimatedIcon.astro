@@ -1,0 +1,331 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+
+type IconKind =
+  | 'shield'
+  | 'network'
+  | 'cabling'
+  | 'wifi'
+  | 'server'
+  | 'cloud'
+  | 'iiot'
+  | 'videoconf'
+  | 'cctv'
+  | 'phone'
+  | 'power'
+  | 'biometric'
+  | 'amc';
+
+function pickKind(s: string): IconKind {
+  if (s === 'cyber-security' || s === 'vapt-penetration-testing-uae' || s === 'firewall-security-fortinet-uae') return 'shield';
+  if (s === 'networking' || s === 'enterprise-networking-solutions' || s === 'sd-wan-multi-branch-networking') return 'network';
+  if (s === 'structured-cabling') return 'cabling';
+  if (s === 'wireless') return 'wifi';
+  if (s === 'data-centers' || s === 'server-room-setup-dubai') return 'server';
+  if (s === 'cloud-iot' || s === 'microsoft-365-deployment-uae' || s === 'cloud-backup-disaster-recovery') return 'cloud';
+  if (s === 'industrial-iot') return 'iiot';
+  if (s === 'video-conferencing-meeting-rooms' || s === 'av-rooms') return 'videoconf';
+  if (s === 'video-surveillance') return 'cctv';
+  if (s === 'telephony-uc') return 'phone';
+  if (s === 'power-backup-ups') return 'power';
+  if (s === 'access-control-biometrics-uae') return 'biometric';
+  return 'amc';
+}
+
+const kind = pickKind(slug);
+---
+
+<div class="sol-anim-box" aria-hidden="true">
+  <span class="sol-ring"></span>
+
+  {kind === 'shield' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M32 7l20 8v15c0 13-8.5 22-20 27C20.5 52 12 43 12 30V15l20-8z" class="s-stroke" />
+      <path d="M23 32l6 6 12-13" class="s-accent s-draw" />
+      <circle cx="32" cy="32" r="24" class="s-pulse-ring" />
+    </svg>
+  )}
+
+  {kind === 'network' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <line x1="32" y1="16" x2="15" y2="46" class="s-dash" />
+      <line x1="32" y1="16" x2="49" y2="46" class="s-dash" />
+      <line x1="15" y1="46" x2="49" y2="46" class="s-dash" />
+      <circle cx="32" cy="16" r="7" class="s-node-fill" />
+      <circle cx="15" cy="46" r="6" class="s-node" />
+      <circle cx="49" cy="46" r="6" class="s-node" />
+    </svg>
+  )}
+
+  {kind === 'cabling' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <rect x="8" y="14" width="12" height="36" rx="3" class="s-stroke" />
+      <rect x="44" y="14" width="12" height="36" rx="3" class="s-stroke" />
+      <path d="M20 22 C28 22, 36 22, 44 22" class="s-dash" />
+      <path d="M20 32 C28 32, 36 32, 44 32" class="s-dash d2" />
+      <path d="M20 42 C28 42, 36 42, 44 42" class="s-dash d3" />
+      <circle cx="14" cy="22" r="2" class="s-led" />
+      <circle cx="14" cy="32" r="2" class="s-led l2" />
+      <circle cx="50" cy="42" r="2" class="s-led l3" />
+    </svg>
+  )}
+
+  {kind === 'wifi' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M12 28 C23 17, 41 17, 52 28" class="s-wave w3" />
+      <path d="M19 36 C26 29, 38 29, 45 36" class="s-wave w2" />
+      <path d="M25 43 C29 39, 35 39, 39 43" class="s-wave w1" />
+      <circle cx="32" cy="50" r="4" class="s-node-fill" />
+    </svg>
+  )}
+
+  {kind === 'server' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <rect x="11" y="10" width="42" height="12" rx="3" class="s-stroke" />
+      <rect x="11" y="26" width="42" height="12" rx="3" class="s-stroke" />
+      <rect x="11" y="42" width="42" height="12" rx="3" class="s-stroke" />
+      <circle cx="18" cy="16" r="2.2" class="s-led" />
+      <circle cx="18" cy="32" r="2.2" class="s-led l2" />
+      <circle cx="18" cy="48" r="2.2" class="s-led l3" />
+      <line x1="28" y1="16" x2="46" y2="16" class="s-bar" />
+      <line x1="28" y1="32" x2="46" y2="32" class="s-bar" />
+      <line x1="28" y1="48" x2="46" y2="48" class="s-bar" />
+    </svg>
+  )}
+
+  {kind === 'cloud' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M19 46h27a11 11 0 0 0 2-21.8A15 15 0 0 0 19.2 21 10 10 0 0 0 19 46z" class="s-stroke" />
+      <path d="M32 42V27m0 0l-6 6m6-6l6 6" class="s-accent s-float" />
+    </svg>
+  )}
+
+  {kind === 'iiot' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <circle cx="32" cy="32" r="19" class="s-dash" />
+      <rect x="24" y="24" width="16" height="16" rx="3" class="s-stroke" />
+      <circle cx="32" cy="13" r="3.5" class="s-node-fill" />
+      <circle cx="51" cy="32" r="3.5" class="s-node-fill" />
+      <circle cx="32" cy="51" r="3.5" class="s-node-fill" />
+      <circle cx="13" cy="32" r="3.5" class="s-node-fill" />
+    </svg>
+  )}
+
+  {kind === 'videoconf' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <rect x="8" y="18" width="32" height="28" rx="5" class="s-stroke" />
+      <path d="M40 27l14-7v24l-14-7z" class="s-stroke" />
+      <circle cx="20" cy="28" r="3.2" class="s-led" />
+      <circle cx="24" cy="32" r="8" class="s-pulse-ring" />
+    </svg>
+  )}
+
+  {kind === 'cctv' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M12 22l30-8 6 16-30 8z" class="s-stroke" />
+      <path d="M22 37l-4 13h14" class="s-stroke" />
+      <circle cx="46" cy="24" r="3" class="s-led" />
+      <path d="M49 27l8 8" class="s-dash" />
+    </svg>
+  )}
+
+  {kind === 'phone' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M18 14h8l4 10-5 4a24 24 0 0 0 11 11l4-5 10 4v8a4 4 0 0 1-4 4C27 50 14 37 14 18a4 4 0 0 1 4-4z" class="s-stroke" />
+      <path d="M38 14c7 1 12 6 13 13" class="s-wave w2" />
+      <path d="M38 22c3 1 5 3 6 6" class="s-wave w1" />
+    </svg>
+  )}
+
+  {kind === 'power' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <rect x="12" y="12" width="40" height="40" rx="8" class="s-stroke" />
+      <path d="M35 17L22 34h10l-3 13 13-17H32l3-13z" class="s-bolt" />
+    </svg>
+  )}
+
+  {kind === 'biometric' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <path d="M16 22V14h8M40 14h8v8M48 42v8h-8M24 50h-8v-8" class="s-stroke" />
+      <circle cx="32" cy="27" r="6" class="s-stroke" />
+      <path d="M22 43c2-5 6-7 10-7s8 2 10 7" class="s-stroke" />
+      <line x1="16" y1="32" x2="48" y2="32" class="s-scan" />
+    </svg>
+  )}
+
+  {kind === 'amc' && (
+    <svg viewBox="0 0 64 64" class="sol-svg">
+      <circle cx="32" cy="32" r="20" class="s-dash" />
+      <circle cx="32" cy="32" r="10" class="s-stroke" />
+      <path d="M28 32l3 3 6-6" class="s-accent" />
+      <circle cx="32" cy="12" r="3" class="s-led" />
+    </svg>
+  )}
+</div>
+
+<style>
+  .sol-anim-box {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 20px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    box-shadow: 0 10px 26px rgba(158, 19, 50, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .sol-ring {
+    position: absolute;
+    inset: 6px;
+    border-radius: 15px;
+    border: 1px dashed rgba(158, 19, 50, 0.22);
+    pointer-events: none;
+  }
+
+  .sol-svg {
+    width: 58px;
+    height: 58px;
+    display: block;
+    overflow: visible;
+  }
+
+  .s-stroke {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .s-bar {
+    stroke: var(--color-line-strong);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+
+  .s-accent {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .s-bolt {
+    fill: var(--color-brand);
+    animation: solPulse 1.8s ease-in-out infinite;
+  }
+
+  .s-node {
+    fill: var(--color-logo-box);
+    stroke: var(--color-text);
+    stroke-width: 2.3;
+  }
+
+  .s-node-fill {
+    fill: var(--color-brand);
+    animation: solPulse 2s ease-in-out infinite;
+  }
+
+  .s-dash {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-dasharray: 5 5;
+    animation: solFlow 1.8s linear infinite;
+  }
+
+  .s-dash.d2 { animation-delay: 0.35s; }
+  .s-dash.d3 { animation-delay: 0.7s; }
+
+  .s-led {
+    fill: var(--color-brand);
+    animation: solBlink 1.5s ease-in-out infinite;
+  }
+
+  .s-led.l2 { fill: var(--color-success); animation-delay: 0.5s; }
+  .s-led.l3 { animation-delay: 1s; }
+
+  .s-wave {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0.25;
+    animation: solWave 1.8s ease-in-out infinite;
+  }
+
+  .s-wave.w2 { animation-delay: 0.25s; }
+  .s-wave.w3 { animation-delay: 0.5s; }
+
+  .s-pulse-ring {
+    fill: none;
+    stroke: var(--color-brand);
+    stroke-width: 1.5;
+    opacity: 0.3;
+    transform-origin: center;
+    animation: solRadar 2.4s ease-out infinite;
+  }
+
+  .s-float {
+    animation: solFloat 2s ease-in-out infinite;
+  }
+
+  .s-scan {
+    stroke: var(--color-brand);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    animation: solScan 2s ease-in-out infinite;
+  }
+
+  .s-draw {
+    stroke-dasharray: 36;
+    animation: solDraw 2.6s ease-in-out infinite;
+  }
+
+  @keyframes solFlow {
+    to { stroke-dashoffset: -20; }
+  }
+  @keyframes solPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @keyframes solBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  @keyframes solWave {
+    0%, 100% { opacity: 0.22; }
+    50% { opacity: 1; }
+  }
+  @keyframes solRadar {
+    0% { transform: scale(0.86); opacity: 0.5; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+  @keyframes solFloat {
+    0%, 100% { transform: translateY(2px); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes solScan {
+    0%, 100% { transform: translateY(-12px); }
+    50% { transform: translateY(12px); }
+  }
+  @keyframes solDraw {
+    0%, 20% { stroke-dashoffset: 36; }
+    55%, 85% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sol-svg * {
+      animation: none !important;
+    }
+  }
+</style>
