@@ -1,59 +1,735 @@
 ---
 import { SERVICES, ALL_SERVICES } from '../../data/services';
+
+const STAGES = [
+  {
+    short: 'Consult',
+    tag: 'Advisory',
+    icon: 'clipboard',
+    service: SERVICES[0],
+  },
+  {
+    short: 'Enable',
+    tag: 'Turnkey',
+    icon: 'layers',
+    service: SERVICES[1],
+  },
+  {
+    short: 'Protect',
+    tag: 'NBD / 4-Hr',
+    icon: 'shield',
+    service: SERVICES[2],
+  },
+  {
+    short: 'Outsource',
+    tag: 'Dedicated',
+    icon: 'users',
+    service: SERVICES[3],
+  },
+  {
+    short: 'Monitor',
+    tag: '24/7 NOC',
+    icon: 'pulse',
+    service: SERVICES[4],
+  },
+  {
+    short: 'Train',
+    tag: 'Certified',
+    icon: 'academic',
+    service: SERVICES[5],
+  },
+  {
+    short: 'Build',
+    tag: 'Agile',
+    icon: 'code',
+    service: SERVICES[6],
+  },
+];
 ---
 
-<section class="section-band surface" id="services">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">§ 05 · Lifecycle &amp; Managed Delivery</div>
-        <h2 class="h2-section">IT Services, Outsourcing &amp; Custom SLAs</h2>
-      </div>
-      <div style="display:grid;gap:14px;justify-items:start;">
-        <p class="lead">
-          Structured consulting, turnkey deployment, zero-downtime migrations, resident engineers, and 24/7 annual maintenance contracts across Dubai and all 7 UAE Emirates.
-        </p>
-        <a href="/services/" class="btn tertiary">Explore all {ALL_SERVICES.length} dedicated service pages &rarr;</a>
-      </div>
+<section class="srv-section" id="services" aria-label="IT Services, Outsourcing and Custom SLAs">
+  <!-- Section Intro Band -->
+  <div class="container srv-intro-head">
+    <div>
+      <div class="eyebrow">&sect; 05 &middot; Lifecycle &amp; Managed Delivery</div>
+      <h2 class="h2-section">IT Services, Outsourcing &amp; Custom SLAs</h2>
     </div>
+    <div class="srv-intro-right">
+      <p class="lead">
+        Structured consulting, turnkey deployment, resident engineers, and 24/7 annual maintenance contracts across Dubai and all 7 UAE Emirates.
+      </p>
+      <a href="/services/" class="btn tertiary">Explore all {ALL_SERVICES.length} dedicated service pages &rarr;</a>
+    </div>
+  </div>
 
-    <div class="table-wrap">
-      <table class="spec-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Service Capability</th>
-            <th>Description &amp; Technical Execution</th>
-            <th>Scope</th>
-            <th>Tier</th>
-          </tr>
-        </thead>
-        <tbody>
-          {SERVICES.map((srv) => (
-            <tr>
-              <td class="sku">{srv.index}</td>
-              <td style="font-weight:700;white-space:nowrap;">
-                <a href={`/services/${srv.slug}/`} class="srv-row-link">{srv.title} &rarr;</a>
-              </td>
-              <td style="color:var(--color-text-secondary);font-size:13.5px;">{srv.desc}</td>
-              <td class="mono" style="font-size:12px;white-space:nowrap;">{srv.scope}</td>
-              <td><span class="tag">{srv.sla}</span></td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+  <!-- Scroll-Driven 7-Stage Stacking Track (Desktop Sticky, Mobile Interactive Stack) -->
+  <div class="srv-scroll-track" id="srv-scroll-track">
+    <div class="srv-sticky-stage" id="srv-sticky-stage">
+      <div class="srv-grid-bg" aria-hidden="true"></div>
+      <div class="srv-radial-glow" aria-hidden="true"></div>
+
+      <div class="container srv-stage-grid">
+        <!-- LEFT COLUMN: Active Stage Copy + 7 Progress Dashes + Summary State -->
+        <div class="srv-left-col">
+          <div class="srv-panels-wrap">
+            {STAGES.map((st, idx) => (
+              <div
+                class={`srv-stage-copy ${idx === 0 ? 'is-active' : ''}`}
+                data-srv-copy={idx}
+                aria-hidden={idx === 0 ? 'false' : 'true'}
+              >
+                <div class="srv-stage-kicker mono">Stage {st.service.index}</div>
+                <h3 class="srv-stage-big">{st.short}</h3>
+                <div class="srv-stage-sub">{st.service.title}</div>
+                <p class="srv-stage-desc">{st.service.desc}</p>
+                <div class="srv-stage-meta mono">
+                  <span>{st.service.scope}</span>
+                  <span>&middot;</span>
+                  <span>{st.service.sla}</span>
+                </div>
+                <a href={`/services/${st.service.slug}/`} class="srv-stage-link">
+                  View service deliverables &rarr;
+                </a>
+              </div>
+            ))}
+
+            <!-- Stage 8: Summary State after all 7 cards are stacked -->
+            <div class="srv-stage-copy srv-summary-copy" data-srv-copy="7" aria-hidden="true">
+              <div class="srv-stage-kicker mono">FULL LIFECYCLE &middot; DUBAI &amp; UAE</div>
+              <h3 class="srv-summary-title">Seven stages, one UAE team</h3>
+              <p class="srv-stage-desc">
+                One accountable Business Bay engineering partner from initial IT audit and turnkey deployment to 24/7 NOC monitoring and resident outsourcing.
+              </p>
+              <div class="srv-summary-ctas">
+                <a href="/contact/" class="btn primary">Start your project &rarr;</a>
+                <a href="/services/" class="btn secondary">All {ALL_SERVICES.length} Services</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 Horizontal Progress Dashes (matches reference video) -->
+          <div class="srv-dashes" role="tablist" aria-label="Service lifecycle stages">
+            {STAGES.map((st, idx) => (
+              <button
+                type="button"
+                class={`srv-dash ${idx === 0 ? 'is-active' : ''}`}
+                data-srv-dash={idx}
+                aria-label={`Stage ${st.service.index}: ${st.service.title}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+              ></button>
+            ))}
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Bottom-Up Stacking Service Cards (01 at bottom -> 07 at top) -->
+        <div class="srv-right-col">
+          <div class="srv-stack-shell" id="srv-stack-shell">
+            <div class="srv-top-rule" aria-hidden="true"></div>
+            <div class="srv-stack-list">
+              {STAGES.map((st, idx) => (
+                <a
+                  href={`/services/${st.service.slug}/`}
+                  class={`srv-stack-card ${idx === 0 ? 'is-visible is-active' : ''}`}
+                  data-srv-card={idx}
+                  style={`--card-order: ${idx};`}
+                >
+                  <span class="ssc-num mono">{st.service.index}</span>
+                  <span class="ssc-icon" aria-hidden="true">
+                    {st.icon === 'clipboard' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="3.5" width="12" height="13.5" rx="2" />
+                        <path d="M7.5 3.5V2.5h5v1M7 8.5h6M7 12h4" />
+                      </svg>
+                    )}
+                    {st.icon === 'layers' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3L2.5 7l7.5 4 7.5-4L10 3z" />
+                        <path d="M2.5 10.5l7.5 4 7.5-4M2.5 14l7.5 4 7.5-4" />
+                      </svg>
+                    )}
+                    {st.icon === 'shield' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 2.5l6.5 2.5v4.8c0 3.8-2.7 6.8-6.5 7.7-3.8-.9-6.5-3.9-6.5-7.7V5L10 2.5z" />
+                        <path d="M7.2 10.2l1.9 1.9 3.8-4" />
+                      </svg>
+                    )}
+                    {st.icon === 'users' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="7" r="2.8" />
+                        <path d="M3 16c0-2.6 2.2-4.2 5-4.2s5 1.6 5 4.2" />
+                        <path d="M13.5 5.2a2.4 2.4 0 0 1 0 4.6M15 12.2c1.4.5 2.3 1.7 2.3 3.4" />
+                      </svg>
+                    )}
+                    {st.icon === 'pulse' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2.5 10.5h3.2l2-5.5 3.6 10 2-4.5h4.2" />
+                      </svg>
+                    )}
+                    {st.icon === 'academic' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3.5L2 7.5l8 4 8-4-8-4z" />
+                        <path d="M5 9.2v4.3c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V9.2" />
+                      </svg>
+                    )}
+                    {st.icon === 'code' && (
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 6L3 10l4 4M13 6l4 4-4 4M11.2 4.5l-2.4 11" />
+                      </svg>
+                    )}
+                  </span>
+                  <span class="ssc-title">{st.service.title}</span>
+                  <span class="ssc-tag mono">{st.tag}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .srv-row-link {
-    color: var(--color-text);
-    transition: color var(--t-micro) var(--ease);
+  .srv-section {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    padding-top: clamp(56px, 7vw, 88px);
   }
-  .srv-row-link:hover {
+
+  .srv-intro-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(20px, 3vw, 48px);
+    align-items: end;
+    padding-bottom: clamp(28px, 3.5vw, 44px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .srv-intro-right {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+  }
+
+  /* Scroll-Driven Track on Desktop */
+  .srv-scroll-track {
+    position: relative;
+    height: 410vh;
+    background: var(--color-bg);
+  }
+
+  .srv-sticky-stage {
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 76px);
+    min-height: 600px;
+    max-height: 920px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding-block: 24px 72px;
+  }
+
+  /* Subtle Architectural Grid + Soft Royal Burgundy Radial Glow */
+  .srv-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(26, 26, 26, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 26, 26, 0.035) 1px, transparent 1px);
+    background-size: 46px 46px;
+    pointer-events: none;
+  }
+
+  .srv-radial-glow {
+    position: absolute;
+    right: 12%;
+    top: 12%;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(158, 19, 50, 0.075) 0%, rgba(158, 19, 50, 0.02) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .srv-stage-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  /* LEFT COLUMN */
+  .srv-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .srv-panels-wrap {
+    position: relative;
+    min-height: 250px;
+  }
+
+  .srv-stage-copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    pointer-events: none;
+    transition:
+      opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .srv-stage-copy.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .srv-stage-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: var(--color-brand);
+    text-transform: uppercase;
+  }
+
+  .srv-stage-big {
+    font-family: var(--font-sans);
+    font-size: clamp(38px, 4.2vw, 56px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: var(--dark-bg);
+  }
+
+  .srv-stage-sub {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: 2px;
+  }
+
+  .srv-stage-desc {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+  }
+
+  .srv-stage-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--color-text-muted);
+    margin-top: 2px;
+  }
+
+  .srv-stage-link {
+    margin-top: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-brand);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 180ms var(--ease);
+  }
+
+  .srv-stage-link:hover {
+    transform: translateX(4px);
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* Summary State (Stage 8: "Seven stages, one UAE team") */
+  .srv-summary-title {
+    font-family: var(--font-sans);
+    font-size: clamp(34px, 3.6vw, 48px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: var(--color-brand);
+  }
+
+  .srv-summary-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  /* 7 Progress Dashes */
+  .srv-dashes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .srv-dash {
+    width: 30px;
+    height: 4px;
+    border-radius: 99px;
+    border: 0;
+    padding: 0;
+    background: var(--color-line-strong);
+    cursor: pointer;
+    transition: background-color 240ms var(--ease), transform 240ms var(--ease), width 240ms var(--ease);
+  }
+
+  .srv-dash.is-done {
+    background: rgba(158, 19, 50, 0.36);
+  }
+
+  .srv-dash.is-active {
+    background: var(--color-brand);
+    width: 38px;
+  }
+
+  .srv-scroll-track.is-summary .srv-dash {
+    background: var(--color-brand);
+    width: 30px;
+  }
+
+  /* RIGHT COLUMN: Bottom-Up Stacking Cards */
+  .srv-right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 490px;
+  }
+
+  .srv-stack-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    padding-top: 14px;
+  }
+
+  /* Royal Burgundy top accent line that appears cleanly in the completed Summary state */
+  .srv-top-rule {
+    height: 3px;
+    width: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--color-brand) 0%, #52091B 100%);
+    margin-bottom: 14px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 420ms var(--ease), opacity 320ms var(--ease);
+  }
+
+  .srv-scroll-track.is-summary .srv-top-rule {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* column-reverse puts 01 at the bottom and stacks 02 -> 07 upwards! */
+  .srv-stack-list {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .srv-stack-card {
+    display: grid;
+    grid-template-columns: 34px 24px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 22px;
+    border-radius: 12px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    box-shadow: 0 6px 18px rgba(17, 17, 16, 0.05);
+    color: var(--color-text);
+
+    /* Hidden until reached by scroll */
+    opacity: 0;
+    transform: translate3d(0, -24px, 0) scale(0.97);
+    pointer-events: none;
+    transition:
+      opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 280ms var(--ease),
+      border-color 240ms var(--ease),
+      box-shadow 280ms var(--ease),
+      color 240ms var(--ease);
+    will-change: transform, opacity;
+  }
+
+  .srv-stack-card.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+  }
+
+  .srv-stack-card.is-visible:hover {
+    border-color: var(--color-brand);
+    transform: translate3d(0, -2px, 0) scale(1.006);
+  }
+
+  /* Active top card in ICT Royal Burgundy -> Obsidian gradient! */
+  .srv-stack-card.is-active {
+    background: linear-gradient(110deg, #7B0C25 0%, #9E1332 58%, #1A1A18 100%);
+    border-color: #7B0C25;
+    color: #FFFFEB;
+    box-shadow: 0 14px 32px rgba(158, 19, 50, 0.28);
+  }
+
+  .ssc-num {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .ssc-icon {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-brand);
+  }
+
+  .ssc-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ssc-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+  }
+
+  .ssc-tag {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+
+  .srv-stack-card.is-active .ssc-num,
+  .srv-stack-card.is-active .ssc-icon,
+  .srv-stack-card.is-active .ssc-title {
+    color: #FFFFEB;
+  }
+
+  .srv-stack-card.is-active .ssc-tag {
+    color: rgba(255, 255, 235, 0.86);
+  }
+
+  /* ==========================================================================
+     MOBILE & TABLET (<= 960px) + REDUCED MOTION
+     Clean interactive stacked view with zero scroll trap and zero overflow.
+     ========================================================================== */
+  @media (max-width: 960px) {
+    .srv-intro-head {
+      grid-template-columns: 1fr;
+    }
+
+    .srv-scroll-track {
+      height: auto;
+      padding-block: 36px 52px;
+    }
+
+    .srv-sticky-stage {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+      padding-block: 0;
+    }
+
+    .srv-stage-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .srv-panels-wrap {
+      min-height: 0;
+    }
+
+    .srv-stage-copy {
+      position: relative;
+      display: none;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .srv-stage-copy.is-active {
+      display: flex;
+    }
+
+    .srv-right-col {
+      min-height: 0;
+    }
+
+    .srv-stack-list {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .srv-stack-card {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      padding: 14px 16px;
+      grid-template-columns: 28px 20px minmax(0, 1fr) auto;
+      gap: 10px;
+    }
+
+    .ssc-title {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .srv-scroll-track {
+      height: auto;
+      padding-block: 44px 56px;
+    }
+
+    .srv-sticky-stage {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      padding-block: 0;
+    }
+
+    .srv-stage-copy {
+      display: none;
+    }
+
+    .srv-stage-copy[data-srv-copy="7"] {
+      position: relative;
+      display: flex;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .srv-stack-card {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .srv-top-rule {
+      transform: scaleX(1);
+      opacity: 1;
+    }
   }
 </style>
+
+<script>
+  const srvTrack = document.getElementById('srv-scroll-track');
+  const srvSticky = document.getElementById('srv-sticky-stage');
+
+  if (srvTrack && srvSticky) {
+    const copies = Array.from(srvTrack.querySelectorAll<HTMLElement>('[data-srv-copy]'));
+    const cards = Array.from(srvTrack.querySelectorAll<HTMLAnchorElement>('[data-srv-card]'));
+    const dashes = Array.from(srvTrack.querySelectorAll<HTMLButtonElement>('[data-srv-dash]'));
+
+    const mqDesktop = window.matchMedia('(min-width: 961px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let currentStep = 0; // 0..6 = stages 01..07, 7 = final summary stage
+
+    const renderStep = (step: number) => {
+      currentStep = step;
+      const isSummary = step >= 7;
+      srvTrack.classList.toggle('is-summary', isSummary);
+
+      copies.forEach((el, idx) => {
+        const active = idx === step;
+        el.classList.toggle('is-active', active);
+        el.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+
+      dashes.forEach((btn, idx) => {
+        const active = !isSummary && idx === step;
+        const done = isSummary || idx < step;
+        btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-done', done && !active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      cards.forEach((card, idx) => {
+        if (mqDesktop.matches && !mqReduced.matches) {
+          const visible = isSummary || idx <= step;
+          const active = !isSummary && idx === step;
+          card.classList.toggle('is-visible', visible);
+          card.classList.toggle('is-active', active);
+        } else {
+          card.classList.add('is-visible');
+          card.classList.toggle('is-active', !isSummary && idx === step);
+        }
+      });
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      rafId = 0;
+      if (!mqDesktop.matches || mqReduced.matches) return;
+
+      const rect = srvTrack.getBoundingClientRect();
+      const stickyOffset = 76;
+      const scrollable = Math.max(1, srvTrack.offsetHeight - srvSticky.offsetHeight);
+      const raw = (stickyOffset - rect.top) / scrollable;
+      const p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
+
+      // Map 0..1 across 8 discrete stages (0..6 = stages 01..07, 7 = summary)
+      const step = Math.min(7, Math.floor(p * 8));
+      if (step !== currentStep) {
+        renderStep(step);
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(onScroll);
+    };
+
+    // Clicking any dash smoothly scrolls to that stage on desktop, or selects it on mobile
+    dashes.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        if (mqDesktop.matches && !mqReduced.matches) {
+          const trackTop = window.scrollY + srvTrack.getBoundingClientRect().top - 76;
+          const scrollable = Math.max(1, srvTrack.offsetHeight - srvSticky.offsetHeight);
+          const targetY = trackTop + ((idx + 0.45) / 8) * scrollable;
+          window.scrollTo({ top: targetY, behavior: 'smooth' });
+        } else {
+          renderStep(idx);
+        }
+      });
+    });
+
+    renderStep(0);
+    onScroll();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    mqDesktop.addEventListener('change', () => {
+      renderStep(currentStep);
+      schedule();
+    });
+  }
+</script>
