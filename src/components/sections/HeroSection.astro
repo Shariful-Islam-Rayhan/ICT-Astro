@@ -210,7 +210,7 @@ import { COMPANY } from '../../data/company';
     height: calc(100vh - 76px);
     min-height: 640px;
     max-height: 980px;
-    padding-block: 14px 16px;
+    padding-block: 12px 76px;
     display: flex;
     align-items: stretch;
     overflow: hidden;
@@ -220,12 +220,12 @@ import { COMPANY } from '../../data/company';
   .hero-stage-inner {
     position: relative;
     width: 100%;
-    max-width: min(1420px, 95vw);
-    padding-inline: clamp(16px, 2vw, 28px);
+    max-width: min(1400px, 94vw);
+    padding-inline: clamp(16px, 2vw, 26px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 14px;
+    gap: 12px;
   }
 
   /* Stage 0 Eyebrow */
@@ -388,11 +388,11 @@ import { COMPANY } from '../../data/company';
   /* Browser Main Canvas */
   .browser-canvas {
     flex: 1;
-    padding: clamp(22px, 2.6vw, 34px) clamp(24px, 3vw, 40px);
+    padding: clamp(16px, 2vw, 26px) clamp(22px, 2.8vw, 36px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 22px;
+    gap: 16px;
   }
 
   .canvas-top-grid {
@@ -601,14 +601,14 @@ import { COMPANY } from '../../data/company';
   .burgundy-showcase {
     position: relative;
     width: 100%;
-    min-height: 280px;
+    min-height: 230px;
     border-radius: 14px;
     overflow: hidden;
-    padding: 26px 28px;
+    padding: 20px 24px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 20px;
+    gap: 14px;
     color: #FFFFEB;
     background: linear-gradient(135deg, #111110 0%, #3E0B1A 44%, #9E1332 100%);
     border: 1px solid rgba(158, 19, 50, 0.45);
@@ -740,8 +740,8 @@ import { COMPANY } from '../../data/company';
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 18px 20px 20px;
+    gap: 5px;
+    padding: 13px 18px 15px;
     border-radius: 10px;
     background: var(--color-bg);
     border: 1px solid var(--color-line);
@@ -812,8 +812,8 @@ import { COMPANY } from '../../data/company';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 16px 26px;
+    gap: 18px;
+    padding: 12px 24px;
     border-radius: 12px;
     background: var(--color-surface);
     border: 1px solid var(--color-line-strong);
@@ -824,13 +824,13 @@ import { COMPANY } from '../../data/company';
 
   .hab-title {
     font-weight: 800;
-    font-size: clamp(16px, 1.45vw, 19px);
+    font-size: clamp(15px, 1.4vw, 18px);
     letter-spacing: -0.02em;
     color: var(--dark-bg);
   }
 
   .hab-sub {
-    font-size: 13.5px;
+    font-size: 13px;
     color: var(--color-text-secondary);
     margin-top: 2px;
   }
@@ -842,11 +842,11 @@ import { COMPANY } from '../../data/company';
     flex-shrink: 0;
   }
 
-  /* Bottom-right Scroll Cue at 0% */
+  /* Bottom-right Scroll Cue at 0% (clear of fixed scroll buttons) */
   .hero-scroll-cue {
     position: absolute;
-    right: clamp(20px, 3vw, 32px);
-    bottom: -6px;
+    right: 84px;
+    bottom: 8px;
     display: inline-flex;
     align-items: center;
     gap: 10px;
