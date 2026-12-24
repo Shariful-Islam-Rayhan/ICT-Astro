@@ -1,809 +1,1019 @@
 ---
-import { COMPANY, KEY_METRICS } from '../../data/company';
+import { COMPANY } from '../../data/company';
 ---
 
-<section class="hero-band">
-  <div class="container hero-grid">
-    <div class="hero-left">
-      <div class="hero-cred-row">
-        <span class="tag brand"><i></i>Dubai, UAE · {COMPANY.registeredLabel}</span>
-        <span class="tag">Business Bay</span>
+<section class="ict-hero-track" id="ict-hero-track" aria-label="ICT International LLC Hero">
+  <div class="ict-hero-sticky" id="ict-hero-sticky">
+    <div class="container hero-stage-inner">
+      <!-- Stage 0 Eyebrow (visible at scroll 0%, fades out as browser frame forms) -->
+      <div class="hero-stage-eyebrow mono" aria-hidden="true">
+        <span class="eyebrow-dots">
+          <i class="dot-burgundy"></i>
+          <i class="dot-green"></i>
+          <i class="dot-ink"></i>
+        </span>
+        <span>BUSINESS BAY, DUBAI &middot; {COMPANY.registeredLabel.toUpperCase()}</span>
       </div>
 
-      <h1 class="h1-display hero-title">
-        <span class="hero-line-mask"><span class="hero-line hero-line-1">Welcome</span></span>
-        <span class="hero-line-mask"><span class="hero-line hero-line-2 accent-word">ICT International LLC</span></span>
-      </h1>
+      <!-- Browser / Application Showcase Frame (morphs in on scroll) -->
+      <div class="hero-browser" id="hero-browser">
+        <!-- macOS-style Browser Chrome -->
+        <div class="browser-chrome">
+          <div class="chrome-dots" aria-hidden="true">
+            <span class="cd cd-1"></span>
+            <span class="cd cd-2"></span>
+            <span class="cd cd-3"></span>
+          </div>
+          <div class="chrome-url mono">
+            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>ict-international.ae</span>
+          </div>
+          <div class="chrome-status mono">
+            <i aria-hidden="true"></i>
+            <span>UAE LIVE</span>
+          </div>
+        </div>
 
-      <p class="lead hero-lead">
-        Recognized among the best IT companies in Dubai, we deliver authorized UAE hardware distribution, enterprise IT and cybersecurity solutions, 24/7 managed services, and certified Pearson VUE, PSI, Meazure, and ICAI testing from Business Bay.
-      </p>
+        <!-- Mini Navigation Bar Inside Browser Frame -->
+        <div class="browser-nav" aria-hidden="true">
+          <div class="bnav-brand">
+            <img src="/assets/brand/ict-icon.svg" alt="" width="22" height="14" />
+            <span>ICT International</span>
+          </div>
+          <div class="bnav-links mono">
+            <span>Distribution</span>
+            <span>Solutions</span>
+            <span>Services</span>
+            <span>Testing Center</span>
+          </div>
+          <div class="bnav-pill">UAE Quote</div>
+        </div>
 
-      <div class="hero-ctas">
-        <a href="/distribution/" class="btn primary lg">Explore Distribution Catalog</a>
-        <a href="/contact/" class="btn secondary lg">Request UAE Quote</a>
-        <a href="/testing-center/" class="btn tertiary">Book Certification Exam &rarr;</a>
+        <!-- Browser Main Canvas -->
+        <div class="browser-canvas">
+          <div class="canvas-top-grid">
+            <!-- Left Column: Morphing Giant Headline + SEO Lead + CTAs -->
+            <div class="canvas-left">
+              <div class="hero-headline-mover" id="hero-headline-mover">
+                <h1 class="hero-giant-title">
+                  <span class="hgt-line hgt-l1">Welcome</span>
+                  <span class="hgt-line hgt-l2">ICT <span class="hgt-accent">International</span></span>
+                  <span class="hgt-line hgt-l3">
+                    <span>L.L.C.</span>
+                    <span class="hgt-orbs" aria-hidden="true">
+                      <span class="orb orb-1"></span>
+                      <span class="orb orb-2"></span>
+                      <span class="orb orb-3"></span>
+                    </span>
+                  </span>
+                </h1>
+              </div>
+
+              <div class="canvas-copy-reveal">
+                <p class="canvas-lead">
+                  Recognized among the best IT companies in Dubai &mdash; authorized UAE hardware distribution, 22 enterprise IT &amp; cybersecurity solutions, 24/7 managed AMC, and certified Pearson VUE, PSI, Meazure &amp; ICAI testing from Business Bay.
+                </p>
+                <div class="canvas-ctas">
+                  <a href="/contact/" class="btn primary">Request UAE Quote &rarr;</a>
+                  <a href="/ai-agent/" class="btn secondary">Launch AI Agent</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Animated Royal Burgundy Diagonal-Striped Showcase Panel -->
+            <div class="canvas-right">
+              <div class="burgundy-showcase">
+                <div class="bs-stripes" aria-hidden="true"></div>
+                <div class="bs-glow" aria-hidden="true"></div>
+
+                <div class="bs-top mono">
+                  <span class="bs-tag"><i></i>ICT &middot; UAE ARCHITECTURE</span>
+                  <span class="bs-est">EST. 2017</span>
+                </div>
+
+                <div class="bs-center">
+                  <div class="bs-eyebrow mono">ENTERPRISE &middot; INDUSTRIAL &middot; AI</div>
+                  <div class="bs-headline">Built for UAE<br />Mission-Critical IT.</div>
+                </div>
+
+                <div class="bs-metrics mono">
+                  <div class="bs-m">
+                    <strong>7</strong>
+                    <span>UAE EMIRATES</span>
+                  </div>
+                  <div class="bs-m">
+                    <strong>24/7</strong>
+                    <span>MANAGED SLA</span>
+                  </div>
+                  <div class="bs-m">
+                    <strong>4.7&#9733;</strong>
+                    <span>GMB RATING</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom 3 Pillar Cards Inside Browser Frame (reveal left-to-right) -->
+          <div class="canvas-pillars">
+            <a href="/distribution/" class="pillar-card pc-1">
+              <span class="pc-bar"></span>
+              <div class="pc-head mono">
+                <span>01 &middot; DISTRIBUTION</span>
+                <span>&nearr;</span>
+              </div>
+              <strong>Industrial &amp; AI Hardware</strong>
+              <p>Authorized UAE supply for Caltor, Zilk, ORing, Bivocom &amp; NPCOM.</p>
+            </a>
+
+            <a href="/solutions/" class="pillar-card pc-2">
+              <span class="pc-bar"></span>
+              <div class="pc-head mono">
+                <span>02 &middot; SOLUTIONS &amp; AMC</span>
+                <span>&nearr;</span>
+              </div>
+              <strong>22 Solutions &amp; 20 Services</strong>
+              <p>Microsoft 365, Fortinet NGFW, enterprise networking &amp; 24/7 IT AMC.</p>
+            </a>
+
+            <a href="/testing-center/" class="pillar-card pc-3">
+              <span class="pc-bar"></span>
+              <div class="pc-head mono">
+                <span>03 &middot; TESTING CENTER</span>
+                <span>&nearr;</span>
+              </div>
+              <strong>Business Bay Exam Hub</strong>
+              <p>Authorized Pearson VUE, PSI, Meazure Learning &amp; ICAI delivery site.</p>
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-metrics">
-        {KEY_METRICS.map((m) => (
-          <div class="metric-cell">
-            <div class="metric-val mono">{m.value}</div>
-            <div class="metric-lbl">{m.label}</div>
-            <div class="metric-sub">{m.detail}</div>
-          </div>
-        ))}
+      <!-- Stage 4 Bottom Anchor Summary Bar (slides up below frame at 78%-96% scroll) -->
+      <div class="hero-anchor-bar">
+        <div class="hab-left">
+          <div class="hab-title">ENGINEERED IN DUBAI. DEPLOYED ACROSS UAE.</div>
+          <div class="hab-sub">Sole HQ in Business Bay, Dubai &middot; Dedicated on-site engineering teams across all 7 Emirates.</div>
+        </div>
+        <div class="hab-actions">
+          <a href="/contact/" class="btn primary">Request UAE Quote &rarr;</a>
+          <a href="/distribution/" class="btn secondary">Explore Distribution</a>
+        </div>
       </div>
-    </div>
 
-    <div class="hero-right">
-      <div class="console-frame dark" id="hero-console">
-        <div class="console-top">
-          <div class="console-id mono">
-            <img src="/assets/brand/ict-icon.svg" alt="" width="20" height="13" aria-hidden="true" />
-            <span>ICT · ESTATE ARCHITECTURE</span>
-          </div>
-          <span class="console-live mono"><i></i>UAE ACTIVE</span>
-        </div>
-
-        <div class="console-tabs" role="tablist" aria-label="Architecture views">
-          <button type="button" role="tab" class="ctab active" aria-selected="true" data-ctab="edge">
-            Industrial Edge
-            <span class="ctab-bar" aria-hidden="true"></span>
-          </button>
-          <button type="button" role="tab" class="ctab" aria-selected="false" data-ctab="core">
-            Enterprise Core
-            <span class="ctab-bar" aria-hidden="true"></span>
-          </button>
-          <button type="button" role="tab" class="ctab" aria-selected="false" data-ctab="exam">
-            Testing Hub
-            <span class="ctab-bar" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="console-panel" data-cpanel="edge">
-          <svg viewBox="0 0 460 225" class="topo-svg" aria-label="Industrial Edge Network Topology">
-            <defs>
-              <marker id="arr-edge-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A4A42" />
-              </marker>
-              <marker id="arr-edge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF4D73" />
-              </marker>
-              <marker id="arr-edge-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#68D112" />
-              </marker>
-            </defs>
-            <g stroke="#2C2C26" stroke-width="1" stroke-dasharray="3 4">
-              <line x1="20" y1="45" x2="440" y2="45" />
-              <line x1="20" y1="115" x2="440" y2="115" />
-              <line x1="20" y1="185" x2="440" y2="185" />
-            </g>
-
-            <!-- Connectors (animated step-by-step) -->
-            <path class="topo-wire" data-wire="0" d="M126 62 H178" marker-end="url(#arr-edge-dim)" />
-            <path class="topo-wire is-green" data-wire="1" d="M292 62 H342" marker-end="url(#arr-edge-dim)" />
-            <path class="topo-wire" data-wire="2" d="M235 90 V135" marker-end="url(#arr-edge-dim)" />
-            <path class="topo-wire" data-wire="3" d="M126 162 H178" marker-end="url(#arr-edge-dim)" />
-            <path class="topo-wire" data-wire="4" d="M292 162 H342" marker-end="url(#arr-edge-dim)" />
-
-            <!-- Nodes -->
-            <g class="topo-node is-active" data-step="0">
-              <rect x="18" y="34" width="108" height="56" rx="6" />
-              <text x="30" y="56" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">ORING · OT</text>
-              <text x="30" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">IGS-9812GP</text>
-            </g>
-
-            <g class="topo-node" data-step="1">
-              <rect x="178" y="34" width="114" height="56" rx="6" />
-              <text x="190" y="56" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">NPCOM · 10G</text>
-              <text x="190" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">SFP+ BIDI Ring</text>
-            </g>
-
-            <g class="topo-node is-green" data-step="2">
-              <rect x="342" y="34" width="100" height="56" rx="6" />
-              <text x="354" y="56" fill="#68D112" font-family="IBM Plex Mono, monospace" font-size="9">ZILK.AI</text>
-              <text x="354" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">NMS Pro</text>
-            </g>
-
-            <g class="topo-node" data-step="3">
-              <rect x="18" y="135" width="108" height="56" rx="6" />
-              <text x="30" y="157" fill="#D4D4BE" font-family="IBM Plex Mono, monospace" font-size="9">FIELD RTU</text>
-              <text x="30" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">Modbus / PLC</text>
-            </g>
-
-            <g class="topo-node" data-step="4">
-              <rect x="178" y="135" width="114" height="56" rx="6" />
-              <text x="190" y="157" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">BIVOCOM · 5G</text>
-              <text x="190" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">TG465 Gateway</text>
-            </g>
-
-            <g class="topo-node" data-step="5">
-              <rect x="342" y="135" width="100" height="56" rx="6" />
-              <text x="354" y="157" fill="#D4D4BE" font-family="IBM Plex Mono, monospace" font-size="9">FAILOVER</text>
-              <text x="354" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">&lt;30ms O-Ring</text>
-            </g>
-          </svg>
-          <div class="console-specs mono">
-            <div><span>THERMAL</span><strong>-40°C ~ 75°C</strong></div>
-            <div><span>COMPLIANCE</span><strong>EN50155 / 61850-3</strong></div>
-            <div><span>UPLINK</span><strong>10G BIDI + 5G</strong></div>
-          </div>
-        </div>
-
-        <div class="console-panel" data-cpanel="core" hidden>
-          <svg viewBox="0 0 460 225" class="topo-svg" aria-label="Enterprise Core Architecture">
-            <defs>
-              <marker id="arr-core-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4A4A42" />
-              </marker>
-              <marker id="arr-core" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF4D73" />
-              </marker>
-              <marker id="arr-core-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#68D112" />
-              </marker>
-            </defs>
-            <g stroke="#2C2C26" stroke-width="1" stroke-dasharray="3 4">
-              <line x1="20" y1="45" x2="440" y2="45" />
-              <line x1="20" y1="115" x2="440" y2="115" />
-              <line x1="20" y1="185" x2="440" y2="185" />
-            </g>
-
-            <path class="topo-wire" data-wire="0" d="M128 62 H176" marker-end="url(#arr-core-dim)" />
-            <path class="topo-wire is-green" data-wire="1" d="M294 62 H340" marker-end="url(#arr-core-dim)" />
-            <path class="topo-wire" data-wire="2" d="M235 90 V135" marker-end="url(#arr-core-dim)" />
-            <path class="topo-wire" data-wire="3" d="M128 162 H176" marker-end="url(#arr-core-dim)" />
-            <path class="topo-wire" data-wire="4" d="M294 162 H340" marker-end="url(#arr-core-dim)" />
-
-            <g class="topo-node" data-step="0">
-              <rect x="18" y="34" width="110" height="56" rx="6" />
-              <text x="30" y="56" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">EDGE SEC</text>
-              <text x="30" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">Fortinet NGFW</text>
-            </g>
-
-            <g class="topo-node" data-step="1">
-              <rect x="176" y="34" width="118" height="56" rx="6" />
-              <text x="188" y="56" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">MICROSOFT HUB</text>
-              <text x="188" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">M365 · Azure</text>
-            </g>
-
-            <g class="topo-node is-green" data-step="2">
-              <rect x="340" y="34" width="102" height="56" rx="6" />
-              <text x="352" y="56" fill="#68D112" font-family="IBM Plex Mono, monospace" font-size="9">AI LAYER</text>
-              <text x="352" y="74" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">Caltor.ai Ops</text>
-            </g>
-
-            <g class="topo-node" data-step="3">
-              <rect x="18" y="135" width="110" height="56" rx="6" />
-              <text x="30" y="157" fill="#D4D4BE" font-family="IBM Plex Mono, monospace" font-size="9">CAMPUS</text>
-              <text x="30" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">Cisco / Meraki</text>
-            </g>
-
-            <g class="topo-node" data-step="4">
-              <rect x="176" y="135" width="118" height="56" rx="6" />
-              <text x="188" y="157" fill="#D4D4BE" font-family="IBM Plex Mono, monospace" font-size="9">COMPUTE / HCI</text>
-              <text x="188" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">HPE / Dell EMC</text>
-            </g>
-
-            <g class="topo-node" data-step="5">
-              <rect x="340" y="135" width="102" height="56" rx="6" />
-              <text x="352" y="157" fill="#D4D4BE" font-family="IBM Plex Mono, monospace" font-size="9">DR BACKUP</text>
-              <text x="352" y="175" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="11" font-weight="600">Veeam / Acronis</text>
-            </g>
-          </svg>
-          <div class="console-specs mono">
-            <div><span>SECURITY</span><strong>Zero Trust / EDR</strong></div>
-            <div><span>SLA TIER</span><strong>24/7 AMC Ready</strong></div>
-            <div><span>PARTNERS</span><strong>30+ Vendors</strong></div>
-          </div>
-        </div>
-
-        <div class="console-panel" data-cpanel="exam" hidden>
-          <div class="exam-console-list">
-            <a href="https://www.pearsonvue.com" target="_blank" rel="noopener" class="ec-row" data-step="0">
-              <div>
-                <div class="mono ec-tag">PORTAL 01 · AUTHORIZED</div>
-                <strong>Pearson VUE</strong>
-                <span>Microsoft, Cisco, AWS, CompTIA, Fortinet, PMI</span>
-              </div>
-              <span class="ec-go">Book &nearr;</span>
-            </a>
-            <a href="https://www.psiexams.com" target="_blank" rel="noopener" class="ec-row" data-step="1">
-              <div>
-                <div class="mono ec-tag">PORTAL 02 · AUTHORIZED</div>
-                <strong>PSI Exams</strong>
-                <span>Kubernetes, Cloud, Corporate &amp; Licensing</span>
-              </div>
-              <span class="ec-go">Book &nearr;</span>
-            </a>
-            <a href="https://assessments.meazurelearning.com/registration" target="_blank" rel="noopener" class="ec-row" data-step="2">
-              <div>
-                <div class="mono ec-tag">PORTAL 03 · AUTHORIZED</div>
-                <strong>Meazure Learning</strong>
-                <span>Professional Boards, NTS &amp; Healthcare</span>
-              </div>
-              <span class="ec-go">Book &nearr;</span>
-            </a>
-            <a href="https://www.icai.org/" target="_blank" rel="noopener" class="ec-row" data-step="3">
-              <div>
-                <div class="mono ec-tag">PORTAL 04 · AUTHORIZED</div>
-                <strong>ICAI</strong>
-                <span>Chartered Accountants Examinations &amp; Boards</span>
-              </div>
-              <span class="ec-go">Visit &nearr;</span>
-            </a>
-          </div>
-          <div class="console-specs mono">
-            <div><span>LOCATION</span><strong>Business Bay</strong></div>
-            <div><span>CHECK-IN</span><strong>30 Min Early</strong></div>
-            <div><span>ID RULE</span><strong>Emirates ID / Passport</strong></div>
-          </div>
-        </div>
-
-        <div class="console-foot mono">
-          <span>Sobha Ivory 1 · Office 206 · Al Asayel St</span>
-          <a href="/ai-agent/">Launch ICT AI Agent &rarr;</a>
-        </div>
+      <!-- Scroll Cue (bottom-right at scroll 0%, fades out immediately on scroll) -->
+      <div class="hero-scroll-cue mono" aria-hidden="true">
+        <span>SCROLL</span>
+        <span class="cue-line"><i></i></span>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero-band {
+  /* ==========================================================================
+     ICT Scroll-Scrubbed Sticky Hero (Desktop: 4-Stage Bidirectional Scrub)
+     Progress CSS Variables set by JS (0 -> 1 on scroll down, 1 -> 0 on up):
+       --p-eyebrow : 1 -> 0   (0.00 -> 0.16)
+       --p-morph   : 0 -> 1   (0.04 -> 0.48) headline shrink + de-indent
+       --p-frame   : 0 -> 1   (0.14 -> 0.46) browser shell & chrome fade-in
+       --p-copy    : 0 -> 1   (0.40 -> 0.64) lead text + CTAs inside frame
+       --p-panel   : 0 -> 1   (0.28 -> 0.68) right Burgundy diagonal card
+       --p-c1      : 0 -> 1   (0.50 -> 0.66) pillar card 1
+       --p-c2      : 0 -> 1   (0.58 -> 0.74) pillar card 2
+       --p-c3      : 0 -> 1   (0.66 -> 0.82) pillar card 3
+       --p-bar     : 0 -> 1   (0.76 -> 0.94) bottom summary anchor bar
+     ========================================================================== */
+
+  .ict-hero-track {
+    --p-eyebrow: 1;
+    --p-morph: 0;
+    --p-frame: 0;
+    --p-copy: 0;
+    --p-panel: 0;
+    --p-c1: 0;
+    --p-c2: 0;
+    --p-c3: 0;
+    --p-bar: 0;
+
+    position: relative;
+    height: 265vh;
     background: var(--color-bg);
     border-bottom: 1px solid var(--color-line);
-    padding-block: clamp(44px, 5.5vw, 76px);
   }
 
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-    gap: clamp(28px, 4vw, 56px);
-    align-items: start;
-  }
-
-  @media (max-width: 1020px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .hero-cred-row {
+  .ict-hero-sticky {
+    position: sticky;
+    top: 76px;
+    height: calc(100vh - 76px);
+    min-height: 610px;
+    max-height: 920px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
-  }
-
-  .hero-title {
-    font-size: clamp(40px, 4.4vw, 62px);
-    line-height: 1.06;
-    margin-bottom: 18px;
-  }
-
-  .hero-line-mask {
-    display: block;
+    align-items: center;
     overflow: hidden;
-    padding-bottom: 0.06em;
+    background: var(--color-bg);
   }
 
-  .hero-line {
-    display: inline-block;
+  .hero-stage-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Stage 0 Eyebrow */
+  .hero-stage-eyebrow {
+    position: absolute;
+    top: -10px;
+    left: clamp(20px, 3vw, 32px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+    opacity: var(--p-eyebrow);
+    transform: translate3d(0, calc((1 - var(--p-eyebrow)) * -18px), 0);
+    pointer-events: none;
+    z-index: 4;
     will-change: transform, opacity;
   }
 
-  .hero-line-1 {
-    animation: heroSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+  .eyebrow-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 
-  .hero-line-2 {
-    animation: heroSlideUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both, accentSheen 5.5s ease-in-out 1.2s infinite;
+  .eyebrow-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    display: block;
   }
 
-  .accent-word {
-    background: linear-gradient(100deg, #9E1332 0%, #9E1332 38%, #D6284F 50%, #9E1332 62%, #9E1332 100%);
+  .dot-burgundy { background: var(--color-brand); }
+  .dot-green { background: #2E9E36; }
+  .dot-ink { background: var(--dark-bg); }
+
+  /* Browser Window Shell */
+  .hero-browser {
+    position: relative;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-logo-box) calc(var(--p-frame) * 100%), transparent);
+    border: 1px solid color-mix(in srgb, var(--color-line-strong) calc(var(--p-frame) * 100%), transparent);
+    box-shadow:
+      0 22px 54px rgba(17, 17, 16, calc(var(--p-frame) * 0.09)),
+      0 2px 10px rgba(17, 17, 16, calc(var(--p-frame) * 0.04));
+    transition: none;
+    will-change: background, border-color, box-shadow;
+  }
+
+  /* Browser Chrome Bar */
+  .browser-chrome {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 15px 15px 0 0;
+    opacity: var(--p-frame);
+    transform: translate3d(0, calc((1 - var(--p-frame)) * -14px), 0);
+    will-change: transform, opacity;
+  }
+
+  .chrome-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cd {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    display: block;
+  }
+  .cd-1 { background: #9E1332; }
+  .cd-2 { background: #C9C9B2; }
+  .cd-3 { background: #2E9E36; }
+
+  .chrome-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 16px;
+    border-radius: 99px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    font-size: 11px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.03em;
+  }
+
+  .chrome-status {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #217A28;
+  }
+
+  .chrome-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: #2E9E36;
+    animation: heroLivePulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes heroLivePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  /* Mini Nav Bar Inside Frame */
+  .browser-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 22px;
+    border-bottom: 1px solid var(--color-line);
+    opacity: var(--p-frame);
+    transform: translate3d(0, calc((1 - var(--p-frame)) * -10px), 0);
+    will-change: transform, opacity;
+  }
+
+  .bnav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+  }
+
+  .bnav-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+  }
+
+  .bnav-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--color-brand);
+    color: #FFFFEB;
+  }
+
+  /* Browser Main Canvas */
+  .browser-canvas {
+    padding: clamp(18px, 2.2vw, 26px) clamp(18px, 2.4vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .canvas-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(18px, 2.6vw, 34px);
+    align-items: stretch;
+  }
+
+  .canvas-left {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    z-index: 3;
+  }
+
+  /* ==========================================================================
+     THE MORPHING GIANT HEADLINE ("Welcome / ICT International / L.L.C.")
+     At --p-morph: 0 -> scaled ~2.12x, centered in viewport, staggered line 2
+     At --p-morph: 1 -> scale(1), translate(0,0), docked cleanly inside frame!
+     ========================================================================== */
+  .hero-headline-mover {
+    transform-origin: 0 0;
+    --m-inv: calc(1 - var(--p-morph));
+    transform:
+      translate3d(
+        calc(var(--m-inv) * -12px),
+        calc(var(--m-inv) * -62px),
+        0
+      )
+      scale(calc(1 + var(--m-inv) * 1.12));
+    will-change: transform;
+  }
+
+  .hero-giant-title {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(29px, 3vw, 42px);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    color: var(--dark-bg);
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  .hgt-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  /* Staggered indent on Line 2 at scroll 0%, smoothly aligns left on scroll down */
+  .hgt-l2 {
+    transform: translate3d(calc((1 - var(--p-morph)) * 56px), 0, 0);
+    will-change: transform;
+  }
+
+  .hgt-accent {
+    background: linear-gradient(100deg, #9E1332 0%, #9E1332 40%, #D6284F 52%, #9E1332 64%, #9E1332 100%);
     background-size: 220% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: heroSheen 5.5s ease-in-out infinite;
   }
 
-  .hero-lead {
-    margin-bottom: 28px;
-    max-width: 58ch;
-    font-weight: 400;
-    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
-  }
-
-  .hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
-    margin-bottom: 34px;
-    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
-  }
-
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--color-line-strong);
-    padding-top: 20px;
-    gap: 16px;
-  }
-
-  .hero-metrics .metric-cell {
-    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .hero-metrics .metric-cell:nth-child(1) { animation-delay: 0.56s; }
-  .hero-metrics .metric-cell:nth-child(2) { animation-delay: 0.64s; }
-  .hero-metrics .metric-cell:nth-child(3) { animation-delay: 0.72s; }
-  .hero-metrics .metric-cell:nth-child(4) { animation-delay: 0.80s; }
-
-  .hero-right {
-    animation: heroConsoleIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-  }
-
-  @keyframes heroSlideUp {
-    from { opacity: 0; transform: translateY(105%); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes heroFadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes heroConsoleIn {
-    from { opacity: 0; transform: translateY(20px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
-  @keyframes accentSheen {
+  @keyframes heroSheen {
     0%, 100% { background-position: 100% 0; }
     50% { background-position: 0% 0; }
   }
 
-  @media (max-width: 640px) {
-    .hero-metrics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .hgt-l3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
   }
 
-  .metric-val {
-    font-size: clamp(22px, 2.2vw, 28px);
-    font-weight: 500;
-    color: var(--color-text);
-    line-height: 1.1;
+  /* 3 Playful Animated ICT Orbs beside Line 3 (like the reference video's 3 accent marks) */
+  .hgt-orbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    opacity: calc(1 - var(--p-morph) * 0.65);
+    transform: scale(calc(1 - var(--p-morph) * 0.28));
+    transform-origin: left center;
   }
 
-  .metric-lbl {
-    font-size: 13px;
-    font-weight: 700;
-    margin-top: 4px;
+  .orb {
+    display: inline-block;
+    border-radius: 99px;
   }
 
-  .metric-sub {
-    font-size: 11.5px;
-    color: var(--color-text-secondary);
-    line-height: 1.35;
-    margin-top: 2px;
+  .orb-1 {
+    width: 22px;
+    height: 11px;
+    background: var(--color-brand);
+    animation: orbFloat 3.2s ease-in-out infinite;
   }
 
-  /* Right Interactive Topology Console */
-  .console-frame {
+  .orb-2 {
+    width: 11px;
+    height: 11px;
+    background: #2E9E36;
+    animation: orbFloat 3.2s ease-in-out 0.35s infinite;
+  }
+
+  .orb-3 {
+    width: 11px;
+    height: 11px;
     background: var(--dark-bg);
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    color: var(--dark-text);
-    box-shadow: var(--shadow);
+    animation: orbFloat 3.2s ease-in-out 0.7s infinite;
   }
 
-  .console-top {
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* Left Column SEO Copy & CTA Reveal */
+  .canvas-copy-reveal {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: var(--p-copy);
+    transform: translate3d(0, calc((1 - var(--p-copy)) * 22px), 0);
+    will-change: transform, opacity;
+  }
+
+  .canvas-lead {
+    font-size: 14.5px;
+    line-height: 1.58;
+    color: var(--color-text-secondary);
+    max-width: 50ch;
+  }
+
+  .canvas-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Right Column: Animated Royal Burgundy Diagonal-Striped Showcase Panel */
+  .canvas-right {
+    display: flex;
+    opacity: var(--p-panel);
+    transform:
+      translate3d(calc((1 - var(--p-panel)) * 28px), 0, 0)
+      scale(calc(0.92 + var(--p-panel) * 0.08));
+    will-change: transform, opacity;
+  }
+
+  .burgundy-showcase {
+    position: relative;
+    width: 100%;
+    min-height: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    color: #FFFFEB;
+    background: linear-gradient(135deg, #111110 0%, #3E0B1A 44%, #9E1332 100%);
+    border: 1px solid rgba(158, 19, 50, 0.45);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 235, 0.14);
+  }
+
+  .bs-stripes {
+    position: absolute;
+    inset: -40%;
+    background-image: repeating-linear-gradient(
+      -42deg,
+      rgba(255, 255, 235, 0.09) 0px,
+      rgba(255, 255, 235, 0.09) 10px,
+      transparent 10px,
+      transparent 28px
+    );
+    animation: bsStripeDrift 18s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes bsStripeDrift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(54px, 54px, 0); }
+  }
+
+  .bs-glow {
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 77, 115, 0.45) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .bs-top,
+  .bs-center,
+  .bs-metrics {
+    position: relative;
+    z-index: 2;
+  }
+
+  .bs-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--dark-line);
-    background: var(--dark-surface);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-  }
-
-  .console-id {
-    display: inline-flex;
-    align-items: center;
     gap: 8px;
-    color: var(--dark-text-secondary);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 235, 0.85);
   }
 
-  .console-live {
+  .bs-tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #68D112;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: rgba(17, 17, 16, 0.48);
+    border: 1px solid rgba(255, 255, 235, 0.18);
   }
 
-  .console-live i {
-    width: 7px;
-    height: 7px;
+  .bs-tag i {
+    width: 6px;
+    height: 6px;
     border-radius: 99px;
     background: #68D112;
-    animation: livePulse 1.8s ease-in-out infinite;
   }
 
-  @keyframes livePulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  .bs-est {
+    color: rgba(255, 255, 235, 0.72);
   }
 
-  .console-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid var(--dark-line);
-    background: var(--dark-bg);
+  .bs-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: #FFB3C3;
+    margin-bottom: 6px;
   }
 
-  .ctab {
-    position: relative;
-    background: transparent;
-    border: 0;
-    padding: 12px 10px 14px;
-    color: var(--dark-text-secondary);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    overflow: hidden;
-    transition: color var(--t-micro) var(--ease), background-color var(--t-micro);
+  .bs-headline {
+    font-size: clamp(21px, 2.1vw, 27px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #FFFFEB;
   }
 
-  .ctab:hover {
-    color: var(--dark-text);
-  }
-
-  .ctab.active {
-    color: var(--dark-text);
-    background: var(--dark-raised);
-  }
-
-  .ctab-bar {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 2px;
-    width: 0%;
-    background: var(--dark-accent);
-    transition: width 360ms var(--ease);
-  }
-
-  .console-panel {
-    padding: 18px 18px 16px;
-  }
-
-  .console-panel[hidden] {
-    display: none;
-  }
-
-  .topo-svg {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: #141412;
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-sm);
-  }
-
-  /* Animated SVG nodes & signal wires */
-  .topo-node rect {
-    fill: #1A1A18;
-    stroke: #3F3F38;
-    stroke-width: 1.1;
-    transition: fill 260ms var(--ease), stroke 260ms var(--ease), stroke-width 260ms var(--ease);
-  }
-
-  .topo-node.is-visited rect {
-    fill: #1F181A;
-    stroke: #9E1332;
-    stroke-width: 1.25;
-  }
-
-  .topo-node.is-green.is-visited rect {
-    fill: #161E14;
-    stroke: #4EA00E;
-  }
-
-  .topo-node.is-active rect {
-    fill: #36101C;
-    stroke: #FF4D73;
-    stroke-width: 1.9;
-  }
-
-  .topo-node.is-green.is-active rect {
-    fill: #192B11;
-    stroke: #68D112;
-    stroke-width: 1.9;
-  }
-
-  .topo-wire {
-    fill: none;
-    stroke: #3A3A33;
-    stroke-width: 1.4;
-    stroke-dasharray: 5 5;
-    stroke-dashoffset: 0;
-    transition: stroke 260ms var(--ease), stroke-width 260ms var(--ease);
-  }
-
-  .topo-wire.is-active {
-    stroke: #FF4D73;
-    stroke-width: 2;
-    animation: wireFlow 0.9s linear infinite;
-  }
-
-  .topo-wire.is-green.is-active {
-    stroke: #68D112;
-    stroke-width: 2;
-    animation: wireFlow 0.9s linear infinite;
-  }
-
-  @keyframes wireFlow {
-    to { stroke-dashoffset: -20; }
-  }
-
-  .console-specs {
-    margin-top: 14px;
+  .bs-metrics {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
-  .console-specs div {
-    padding: 10px 12px;
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-sm);
-    background: var(--dark-surface);
-    display: grid;
-    gap: 3px;
+  .bs-m {
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: rgba(17, 17, 16, 0.44);
+    border: 1px solid rgba(255, 255, 235, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
   }
 
-  .console-specs span {
-    font-size: 9.5px;
+  .bs-m strong {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    color: #FFFFEB;
+    line-height: 1.1;
+  }
+
+  .bs-m span {
+    font-size: 8.5px;
     letter-spacing: 0.06em;
-    color: var(--dark-text-secondary);
+    color: rgba(255, 255, 235, 0.72);
   }
 
-  .console-specs strong {
-    font-size: 12px;
-    color: var(--dark-text);
-    font-weight: 500;
-  }
-
-  @media (max-width: 500px) {
-    .console-specs {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .exam-console-list {
+  /* Bottom 3 Pillar Cards Inside Browser Frame */
+  .canvas-pillars {
     display: grid;
-    gap: 7px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 4px;
   }
 
-  .ec-row {
+  .pillar-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px 15px;
+    border-radius: 10px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    overflow: hidden;
+    transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    will-change: transform, opacity;
+  }
+
+  .pillar-card:hover {
+    border-color: var(--color-brand);
+    box-shadow: 0 8px 20px rgba(158, 19, 50, 0.09);
+  }
+
+  .pc-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .pc-1 .pc-bar { background: var(--color-brand); }
+  .pc-2 .pc-bar { background: var(--dark-bg); }
+  .pc-3 .pc-bar { background: #2E9E36; }
+
+  .pc-1 {
+    opacity: var(--p-c1);
+    transform: translate3d(0, calc((1 - var(--p-c1)) * 22px), 0);
+  }
+
+  .pc-2 {
+    opacity: var(--p-c2);
+    transform: translate3d(0, calc((1 - var(--p-c2)) * 22px), 0);
+  }
+
+  .pc-3 {
+    opacity: var(--p-c3);
+    transform: translate3d(0, calc((1 - var(--p-c3)) * 22px), 0);
+  }
+
+  .pc-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 8.5px 12px;
-    border: 1px solid var(--dark-line);
-    border-radius: var(--radius-sm);
-    background: var(--dark-surface);
-    transition: border-color 240ms var(--ease), background-color 240ms var(--ease);
-  }
-
-  .ec-row:hover,
-  .ec-row.is-active {
-    border-color: var(--dark-accent);
-    background: #24141A;
-  }
-
-  .ec-row.is-visited {
-    border-color: #7B0C25;
-  }
-
-  .ec-tag {
     font-size: 9.5px;
-    color: var(--dark-accent);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
   }
 
-  .ec-row strong {
-    display: block;
-    font-size: 13.5px;
-    margin-top: 1px;
-    line-height: 1.2;
+  .pc-2 .pc-head { color: var(--color-text-secondary); }
+  .pc-3 .pc-head { color: #217A28; }
+
+  .pillar-card strong {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.25;
   }
 
-  .ec-row span {
-    font-size: 11px;
-    color: var(--dark-text-secondary);
+  .pillar-card p {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
   }
 
-  .ec-go {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--dark-accent);
-    white-space: nowrap;
-  }
-
-  .console-foot {
+  /* Stage 4 Bottom Anchor Summary Bar */
+  .hero-anchor-bar {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 12px 18px;
-    border-top: 1px solid var(--dark-line);
-    background: var(--dark-surface);
-    font-size: 11px;
-    color: var(--dark-text-secondary);
+    gap: 18px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    opacity: var(--p-bar);
+    transform: translate3d(0, calc((1 - var(--p-bar)) * 26px), 0);
+    will-change: transform, opacity;
   }
 
-  .console-foot a {
-    color: var(--dark-accent);
+  .hab-title {
+    font-weight: 800;
+    font-size: clamp(14px, 1.35vw, 17px);
+    letter-spacing: -0.02em;
+    color: var(--dark-bg);
+  }
+
+  .hab-sub {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+  }
+
+  .hab-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Bottom-right Scroll Cue at 0% */
+  .hero-scroll-cue {
+    position: absolute;
+    right: clamp(20px, 3vw, 32px);
+    bottom: -6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    opacity: var(--p-eyebrow);
+    transform: translate3d(0, calc((1 - var(--p-eyebrow)) * 14px), 0);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .cue-line {
+    width: 34px;
+    height: 2px;
+    background: var(--color-line-strong);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .cue-line i {
+    position: absolute;
+    inset: 0;
+    width: 50%;
+    background: var(--color-brand);
+    animation: cueSlide 1.6s ease-in-out infinite;
+  }
+
+  @keyframes cueSlide {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(220%); }
+  }
+
+  /* ==========================================================================
+     RESPONSIVE: Compact / Tablet / Mobile (<= 960px)
+     Clean stacked layout with zero horizontal overflow and zero scroll trap.
+     ========================================================================== */
+  @media (max-width: 960px) {
+    .ict-hero-track {
+      height: auto;
+      padding-block: 28px 40px;
+      --p-eyebrow: 1;
+      --p-morph: 1;
+      --p-frame: 1;
+      --p-copy: 1;
+      --p-panel: 1;
+      --p-c1: 1;
+      --p-c2: 1;
+      --p-c3: 1;
+      --p-bar: 1;
+    }
+
+    .ict-hero-sticky {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .hero-stage-eyebrow {
+      position: static;
+      transform: none;
+      margin-bottom: 2px;
+    }
+
+    .hero-scroll-cue,
+    .bnav-links {
+      display: none;
+    }
+
+    .hero-headline-mover {
+      transform: none !important;
+    }
+
+    .hero-giant-title {
+      font-size: clamp(30px, 8.2vw, 44px);
+    }
+
+    .hgt-line {
+      white-space: normal;
+    }
+
+    .hgt-l2 {
+      transform: none !important;
+    }
+
+    .canvas-top-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .canvas-pillars {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-anchor-bar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hab-actions {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .chrome-status {
+      display: none;
+    }
+
+    .browser-chrome {
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+    }
+
+    .chrome-url {
+      justify-self: end;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .console-live i,
-    .topo-wire.is-active,
-    .topo-wire.is-green.is-active,
-    .hero-cred-row,
-    .hero-line-1,
-    .hero-line-2,
-    .hero-lead,
-    .hero-ctas,
-    .hero-metrics .metric-cell,
-    .hero-right {
+    .ict-hero-track {
+      height: auto;
+      padding-block: 36px 48px;
+      --p-eyebrow: 0;
+      --p-morph: 1;
+      --p-frame: 1;
+      --p-copy: 1;
+      --p-panel: 1;
+      --p-c1: 1;
+      --p-c2: 1;
+      --p-c3: 1;
+      --p-bar: 1;
+    }
+
+    .ict-hero-sticky {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+    }
+
+    .hero-scroll-cue {
+      display: none;
+    }
+
+    .bs-stripes,
+    .orb,
+    .chrome-status i,
+    .hgt-accent {
       animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
     }
   }
 </style>
 
 <script>
-  const frame = document.getElementById('hero-console');
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ctab]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-cpanel]'));
-  const tabOrder = ['edge', 'core', 'exam'];
-  const stepCounts: Record<string, number> = { edge: 6, core: 6, exam: 4 };
-  const wireMap: Record<number, number[]> = {
-    0: [],
-    1: [0],
-    2: [0, 1],
-    3: [0, 1, 2],
-    4: [0, 1, 2, 3],
-    5: [0, 1, 2, 3, 4],
-  };
+  const track = document.getElementById('ict-hero-track');
+  const sticky = document.getElementById('ict-hero-sticky');
 
-  let tabIdx = 0;
-  let stepIdx = 0;
-  let paused = false;
-  let timer: number | undefined;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (track && sticky) {
+    const mqDesktop = window.matchMedia('(min-width: 961px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  const setActiveTab = (name: string) => {
-    tabs.forEach((t) => {
-      const active = t.dataset.ctab === name;
-      t.classList.toggle('active', active);
-      t.setAttribute('aria-selected', String(active));
-      const bar = t.querySelector<HTMLElement>('.ctab-bar');
-      if (bar && !active) bar.style.width = '0%';
-    });
-    panels.forEach((p) => {
-      p.hidden = p.dataset.cpanel !== name;
-    });
-  };
+    const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const seg = (p: number, start: number, end: number) => {
+      const t = clamp01((p - start) / (end - start));
+      // Smooth cubic ease-out-in feel for silky bidirectional scrubbing
+      return t * t * (3 - 2 * t);
+    };
 
-  const renderStep = (name: string, step: number) => {
-    const total = stepCounts[name] ?? 4;
-    const panel = panels.find((p) => p.dataset.cpanel === name);
-    if (!panel) return;
+    let rafId = 0;
 
-    const nodes = panel.querySelectorAll<HTMLElement | SVGElement>('[data-step]');
-    nodes.forEach((el) => {
-      const s = Number(el.getAttribute('data-step'));
-      el.classList.toggle('is-active', s === step);
-      el.classList.toggle('is-visited', s < step);
-    });
-
-    const activeWires = wireMap[step] ?? [];
-    const markerPrefix = name === 'edge' ? 'arr-edge' : 'arr-core';
-    panel.querySelectorAll<SVGPathElement>('[data-wire]').forEach((wire) => {
-      const w = Number(wire.getAttribute('data-wire'));
-      const on = activeWires.includes(w);
-      wire.classList.toggle('is-active', on);
-      const isGreen = wire.classList.contains('is-green');
-      wire.setAttribute(
-        'marker-end',
-        on ? `url(#${markerPrefix}${isGreen ? '-green' : ''})` : `url(#${markerPrefix}-dim)`
-      );
-    });
-
-    const activeTab = tabs.find((t) => t.dataset.ctab === name);
-    const bar = activeTab?.querySelector<HTMLElement>('.ctab-bar');
-    if (bar) {
-      bar.style.width = `${Math.round(((step + 1) / total) * 100)}%`;
-    }
-  };
-
-  const advance = () => {
-    if (paused) return;
-    const currentName = tabOrder[tabIdx];
-    const maxSteps = stepCounts[currentName];
-    stepIdx += 1;
-    if (stepIdx >= maxSteps) {
-      stepIdx = 0;
-      tabIdx = (tabIdx + 1) % tabOrder.length;
-      setActiveTab(tabOrder[tabIdx]);
-    }
-    renderStep(tabOrder[tabIdx], stepIdx);
-  };
-
-  const startLoop = () => {
-    if (reducedMotion || timer) return;
-    timer = window.setInterval(advance, 950);
-  };
-
-  // Initial state: Industrial Edge tab open, step 0 lit
-  setActiveTab(tabOrder[0]);
-  renderStep(tabOrder[0], reducedMotion ? 5 : 0);
-
-  tabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.ctab;
-      if (!target) return;
-      tabIdx = Math.max(0, tabOrder.indexOf(target));
-      stepIdx = 0;
-      setActiveTab(target);
-      renderStep(target, reducedMotion ? (stepCounts[target] - 1) : 0);
-      if (timer) {
-        window.clearInterval(timer);
-        timer = undefined;
+    const applyProgress = () => {
+      rafId = 0;
+      if (!mqDesktop.matches || mqReduced.matches) {
+        track.style.removeProperty('--p-eyebrow');
+        track.style.removeProperty('--p-morph');
+        track.style.removeProperty('--p-frame');
+        track.style.removeProperty('--p-copy');
+        track.style.removeProperty('--p-panel');
+        track.style.removeProperty('--p-c1');
+        track.style.removeProperty('--p-c2');
+        track.style.removeProperty('--p-c3');
+        track.style.removeProperty('--p-bar');
+        return;
       }
-      startLoop();
-    });
-  });
 
-  frame?.addEventListener('mouseenter', () => { paused = true; });
-  frame?.addEventListener('mouseleave', () => { paused = false; });
-  frame?.addEventListener('focusin', () => { paused = true; });
-  frame?.addEventListener('focusout', () => { paused = false; });
+      const rect = track.getBoundingClientRect();
+      const stickyOffset = 76;
+      const scrollable = Math.max(1, track.offsetHeight - sticky.offsetHeight);
+      const p = clamp01((stickyOffset - rect.top) / scrollable);
 
-  startLoop();
+      const eyebrow = 1 - seg(p, 0.0, 0.16);
+      const morph = seg(p, 0.04, 0.48);
+      const frame = seg(p, 0.14, 0.46);
+      const copy = seg(p, 0.40, 0.64);
+      const panel = seg(p, 0.28, 0.68);
+      const c1 = seg(p, 0.50, 0.66);
+      const c2 = seg(p, 0.58, 0.74);
+      const c3 = seg(p, 0.66, 0.82);
+      const bar = seg(p, 0.76, 0.94);
 
-  // Smooth metric count-up on load (9+ Yrs, 30+, 5, 4)
-  if (!reducedMotion) {
-    document.querySelectorAll<HTMLElement>('.hero-metrics .metric-val').forEach((el) => {
-      const raw = (el.textContent || '').trim();
-      const match = raw.match(/^(\d+)(.*)$/);
-      if (!match) return;
-      const target = Number(match[1]);
-      const suffix = match[2];
-      const duration = 900;
-      const start = performance.now();
-      const tick = (now: number) => {
-        const p = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.max(1, Math.round(eased * target));
-        el.textContent = `${val}${suffix}`;
-        if (p < 1) requestAnimationFrame(tick);
-        else el.textContent = raw;
-      };
-      requestAnimationFrame(tick);
-    });
+      track.style.setProperty('--p-eyebrow', eyebrow.toFixed(4));
+      track.style.setProperty('--p-morph', morph.toFixed(4));
+      track.style.setProperty('--p-frame', frame.toFixed(4));
+      track.style.setProperty('--p-copy', copy.toFixed(4));
+      track.style.setProperty('--p-panel', panel.toFixed(4));
+      track.style.setProperty('--p-c1', c1.toFixed(4));
+      track.style.setProperty('--p-c2', c2.toFixed(4));
+      track.style.setProperty('--p-c3', c3.toFixed(4));
+      track.style.setProperty('--p-bar', bar.toFixed(4));
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyProgress);
+      }
+    };
+
+    applyProgress();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate, { passive: true });
+    mqDesktop.addEventListener('change', scheduleUpdate);
+    mqReduced.addEventListener('change', scheduleUpdate);
   }
 </script>
