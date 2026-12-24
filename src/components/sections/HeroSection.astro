@@ -59,10 +59,10 @@ import { COMPANY } from '../../data/company';
             <div class="canvas-left">
               <div class="hero-headline-mover" id="hero-headline-mover">
                 <h1 class="hero-giant-title">
-                  <span class="hgt-line hgt-l1">Welcome</span>
-                  <span class="hgt-line hgt-l2">ICT <span class="hgt-accent">International</span></span>
+                  <span class="hgt-line hgt-l1 hgt-ink-sweep">Welcome</span>
+                  <span class="hgt-line hgt-l2 hgt-brand-green">ICT International</span>
                   <span class="hgt-line hgt-l3">
-                    <span>L.L.C.</span>
+                    <span class="hgt-ink-sweep">L.L.C.</span>
                     <span class="hgt-orbs" aria-hidden="true">
                       <span class="orb orb-1"></span>
                       <span class="orb orb-2"></span>
@@ -229,7 +229,7 @@ import { COMPANY } from '../../data/company';
   /* Stage 0 Eyebrow */
   .hero-stage-eyebrow {
     position: absolute;
-    top: -10px;
+    top: -36px;
     left: clamp(20px, 3vw, 32px);
     display: inline-flex;
     align-items: center;
@@ -406,7 +406,7 @@ import { COMPANY } from '../../data/company';
 
   /* ==========================================================================
      THE MORPHING GIANT HEADLINE ("Welcome / ICT International / L.L.C.")
-     At --p-morph: 0 -> scaled ~2.12x, centered in viewport, staggered line 2
+     At --p-morph: 0 -> scaled ~2.55x, commanding full viewport width
      At --p-morph: 1 -> scale(1), translate(0,0), docked cleanly inside frame!
      ========================================================================== */
   .hero-headline-mover {
@@ -414,23 +414,25 @@ import { COMPANY } from '../../data/company';
     --m-inv: calc(1 - var(--p-morph));
     transform:
       translate3d(
-        calc(var(--m-inv) * -12px),
-        calc(var(--m-inv) * -62px),
+        calc(var(--m-inv) * -28px),
+        calc(var(--m-inv) * -96px),
         0
       )
-      scale(calc(1 + var(--m-inv) * 1.12));
+      scale(calc(1 + var(--m-inv) * 1.55));
     will-change: transform;
   }
 
   .hero-giant-title {
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: clamp(29px, 3vw, 42px);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
+    font-size: clamp(30px, 3.1vw, 43px);
+    line-height: 0.94;
+    letter-spacing: -0.042em;
     color: var(--dark-bg);
     text-transform: uppercase;
     margin: 0;
+    animation: heroShadowSweep 4.2s ease-in-out infinite alternate;
+    will-change: filter;
   }
 
   .hgt-line {
@@ -440,23 +442,71 @@ import { COMPANY } from '../../data/company';
 
   /* Staggered indent on Line 2 at scroll 0%, smoothly aligns left on scroll down */
   .hgt-l2 {
-    transform: translate3d(calc((1 - var(--p-morph)) * 56px), 0, 0);
+    transform: translate3d(calc((1 - var(--p-morph)) * 34px), 0, 0);
     will-change: transform;
   }
 
-  .hgt-accent {
-    background: linear-gradient(100deg, #9E1332 0%, #9E1332 40%, #D6284F 52%, #9E1332 64%, #9E1332 100%);
-    background-size: 220% 100%;
+  /* Sweeping sheen across WELCOME & L.L.C. */
+  .hgt-ink-sweep {
+    background: linear-gradient(
+      105deg,
+      #111110 0%,
+      #111110 38%,
+      #3D4F3B 47%,
+      #6E8A6A 50%,
+      #3D4F3B 53%,
+      #111110 62%,
+      #111110 100%
+    );
+    background-size: 240% 100%;
     background-position: 100% 0;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: heroSheen 5.5s ease-in-out infinite;
+    animation: heroSweepRL 4.2s ease-in-out infinite alternate;
   }
 
-  @keyframes heroSheen {
-    0%, 100% { background-position: 100% 0; }
-    50% { background-position: 0% 0; }
+  /* ICT International in ICT Logo Emerald/Forest Green with sweeping luminous highlight */
+  .hgt-brand-green {
+    background: linear-gradient(
+      105deg,
+      #0E5215 0%,
+      #177A1D 34%,
+      #2FB827 46%,
+      #7CE630 50%,
+      #2FB827 54%,
+      #177A1D 66%,
+      #0E5215 100%
+    );
+    background-size: 240% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: heroSweepRL 4.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroSweepRL {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0% 0; }
+  }
+
+  @keyframes heroShadowSweep {
+    0% {
+      filter:
+        drop-shadow(10px 8px 6px rgba(17, 17, 16, 0.24))
+        drop-shadow(3px 2px 0px rgba(23, 122, 29, 0.22));
+    }
+    50% {
+      filter:
+        drop-shadow(0px 10px 7px rgba(17, 17, 16, 0.16))
+        drop-shadow(0px 3px 0px rgba(23, 122, 29, 0.14));
+    }
+    100% {
+      filter:
+        drop-shadow(-10px 8px 6px rgba(17, 17, 16, 0.24))
+        drop-shadow(-3px 2px 0px rgba(23, 122, 29, 0.22));
+    }
   }
 
   .hgt-l3 {
@@ -940,7 +990,9 @@ import { COMPANY } from '../../data/company';
     .bs-stripes,
     .orb,
     .chrome-status i,
-    .hgt-accent {
+    .hero-giant-title,
+    .hgt-ink-sweep,
+    .hgt-brand-green {
       animation: none !important;
     }
   }
