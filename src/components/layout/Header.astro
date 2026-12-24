@@ -1,20 +1,76 @@
 ---
 import { DISTRIBUTION_BRANDS } from '../../data/distribution';
-import { SOLUTIONS } from '../../data/solutions';
-import { MICROSOFT_PILLARS } from '../../data/partners';
-import { OUTSOURCING_SPECIALTIES } from '../../data/company';
+import { COMPANY } from '../../data/company';
 import IctBrandLogo from '../brand/IctBrandLogo.astro';
 
 interface Props {
   currentPath?: string;
 }
 const { currentPath = '/' } = Astro.props;
-const isActive = (prefix: string) =>
-  prefix === '/' ? currentPath === '/' : currentPath.startsWith(prefix);
+const isAny = (prefixes: string[]) =>
+  prefixes.some((p) => (p === '/' ? currentPath === '/' : currentPath.startsWith(p)));
 
-const secCloud = SOLUTIONS.filter((s) => ['cyber-security', 'cloud-iot', 'data-centers'].includes(s.slug));
-const netOt = SOLUTIONS.filter((s) => ['networking', 'industrial-iot', 'structured-cabling', 'wireless'].includes(s.slug));
-const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance', 'av-rooms', 'power-backup-ups', 'managed-it-support'].includes(s.slug));
+const WHAT_WE_DO = [
+  { title: 'Enterprise Networking', desc: 'Core switching, SD-WAN & fiber backbones across the UAE.', href: '/solutions/enterprise-networking-solutions/' },
+  { title: 'Video Conferencing & AV', desc: 'Meeting room cameras, mics, lighting & Teams/Zoom kits.', href: '/solutions/video-conferencing-meeting-rooms/' },
+  { title: 'Cyber Security & SOC', desc: 'Fortinet NGFW, EDR, VAPT, DMARC & Zero Trust.', href: '/solutions/cyber-security/' },
+  { title: 'Microsoft 365 & Cloud', desc: 'Licensing, Exchange migration, Azure & Copilot setup.', href: '/partners/microsoft/' },
+  { title: 'Industrial IoT & OT', desc: 'Rugged ORing switches, Bivocom 5G & NPCOM optics.', href: '/solutions/industrial-iot/' },
+  { title: 'Structured Cabling & Wi-Fi', desc: 'Cat6A copper, OS2 fiber & Wi-Fi 6E/7 RF surveys.', href: '/solutions/structured-cabling/' },
+  { title: 'IT AMC & Managed SLAs', desc: 'Fixed-fee annual maintenance & 1–4 hr P1 response.', href: '/services/it-amc-custom-sla-dubai/' },
+  { title: 'IT Resource Outsourcing', desc: 'Resident L1–L3 engineers embedded inside your team.', href: '/services/it-resource-outsourcing-uae/' },
+  { title: 'Authorized Testing Center', desc: 'Official Pearson VUE, PSI, Meazure & ICAI in Dubai.', href: '/testing-center/' },
+];
+
+const INDUSTRIES = [
+  { code: 'IND · 01', title: 'Energy & Oil/Gas', desc: 'District cooling, substations & harsh-heat OT rings.', href: '/uae/abu-dhabi/industrial-iot-oil-gas-ot/' },
+  { code: 'IND · 02', title: 'Finance & Legal', desc: 'Banking, ADGM/DIFC Zero Trust, DMARC & VAPT.', href: '/uae/dubai/cybersecurity-managed-soc/' },
+  { code: 'IND · 03', title: 'Ports & Industrial', desc: 'Maritime terminals, FOIZ, RAKEZ & logistics yards.', href: '/uae/fujairah/industrial-ot-switches-port-energy/' },
+  { code: 'IND · 04', title: 'Corporate & Real Estate', desc: 'Towers, boardroom AV, Wi-Fi 7 & structured cabling.', href: '/uae/dubai/enterprise-networking-solutions/' },
+  { code: 'IND · 05', title: 'SMEs & Free Zones', desc: 'SAIF, AFZ, UAQ FTZ office setups & managed AMC.', href: '/uae/sharjah/structured-cabling-saif-zone/' },
+];
+
+const OUR_WORK_LOGOS = [
+  ...DISTRIBUTION_BRANDS.map((b) => ({
+    name: b.shortName,
+    sub: b.originTag,
+    logo: b.logo,
+    href: `/distribution/${b.slug}/`,
+  })),
+  {
+    name: 'Microsoft Hub',
+    sub: 'M365, Azure & Copilot',
+    logo: '/assets/partners/microsoft.webp',
+    href: '/partners/microsoft/',
+  },
+];
+
+const WHO_WE_ARE = [
+  { title: 'About the firm', desc: 'Established in Business Bay, Dubai in 2017 (9+ years).', href: '/about/' },
+  { title: 'The partners', desc: '35+ global vendors: Microsoft, Fortinet, Cisco, HPE & more.', href: '/partners/' },
+  { title: 'How we work', desc: 'Watch our 6-pillar UAE delivery workflow move live.', href: '/#how-ict-works' },
+  { title: 'Enterprise clients', desc: '30+ UAE & GCC organizations across key industries.', href: '/clients/' },
+  { title: 'All 7 UAE Emirates', desc: 'Dubai HQ office + dedicated UAE engineering teams.', href: '/uae/' },
+  { title: 'Testing Center', desc: '4.7★ Google rated exam site for Pearson, PSI & ICAI.', href: '/testing-center/' },
+];
+
+const OUR_THINKING = [
+  {
+    title: 'Enterprise Networking Brands & Examples',
+    desc: 'Compare Cisco, Fortinet, H3C & ORing topologies, SD-WAN, and core-access network blueprints.',
+    href: '/solutions/enterprise-networking-solutions/',
+  },
+  {
+    title: 'Video Conference Systems for Meeting Rooms',
+    desc: 'Sizing small huddle rooms vs. large boardrooms: 4K cameras, mics, lighting & Teams/Zoom apps.',
+    href: '/solutions/video-conferencing-meeting-rooms/',
+  },
+  {
+    title: 'UAE Cybersecurity, VAPT & Zero Trust',
+    desc: 'Practical steps for ADGM, DESC, NESA compliance, DMARC enforcement & ransomware backups.',
+    href: '/solutions/vapt-penetration-testing-uae/',
+  },
+];
 ---
 
 <header class="site-header" id="site-header">
@@ -24,198 +80,193 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="/about/" class={isActive('/about/') ? 'nav-link active' : 'nav-link'}>About Us</a>
-
-      <!-- DISTRIBUTION MEGA MENU -->
+      <!-- 1. WHAT WE DO -->
       <div class="nav-item has-mega">
-        <button type="button" class={isActive('/distribution/') ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'} aria-expanded="false" aria-haspopup="true">
-          Distribution
+        <button
+          type="button"
+          class={isAny(['/solutions/', '/services/', '/testing-center/']) ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          What we do
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
         </button>
         <div class="mega-panel" role="menu">
-          <div class="mega-grid distro-mega">
-            <div class="mega-col span-4">
-              <div class="mega-eyebrow mono">GLOBAL DISTRIBUTION BRANDS · UAE SUPPLY</div>
-              <div class="mega-brand-row">
-                {DISTRIBUTION_BRANDS.map((b) => (
-                  <a href={`/distribution/${b.slug}/`} class="mega-brand-tile" role="menuitem">
-                    <div class="mbt-logo">
-                      <img src={b.logo} alt={`${b.name} logo`} />
-                    </div>
-                    <strong>{b.shortName}</strong>
-                    <span>{b.originTag}</span>
-                  </a>
-                ))}
+          <div class="cm-split">
+            <div class="cm-intro">
+              <div class="cm-heading">What we do</div>
+              <p>Nine enterprise practices engineered, deployed, and supported under SLA from Dubai across all 7 UAE Emirates.</p>
+              <div class="cm-intro-links">
+                <a href="/solutions/" class="cm-more">All 22 solutions &rarr;</a>
+                <a href="/services/" class="cm-more">All 20 services &rarr;</a>
               </div>
             </div>
-            <div class="mega-cta-col">
-              <div class="mega-eyebrow mono">CONSOLIDATED RFQ</div>
-              <strong>Need UAE tender pricing?</strong>
-              <p>Combine Caltor, Zilk, ORing, Bivocom &amp; NPCOM SKUs into one consolidated quotation brief.</p>
-              <a href="/distribution/" class="btn primary sm">Open Showroom &rarr;</a>
-              <button type="button" class="btn secondary sm" data-open-rfq>View RFQ Cart (<span data-rfq-count>0</span>)</button>
+            <div class="cm-grid-3x3">
+              {WHAT_WE_DO.map((item) => (
+                <a href={item.href} class="cm-item" role="menuitem">
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SOLUTIONS MEGA MENU -->
+      <!-- 2. INDUSTRIES -->
       <div class="nav-item has-mega">
-        <button type="button" class={isActive('/solutions/') ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'} aria-expanded="false" aria-haspopup="true">
-          Solutions
+        <button
+          type="button"
+          class={isAny(['/uae/']) ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Industries
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
         </button>
         <div class="mega-panel" role="menu">
-          <div class="mega-grid sol-mega">
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">SECURITY &amp; CLOUD</div>
-              {secCloud.map((s) => (
-                <a href={`/solutions/${s.slug}/`} class="mega-link" role="menuitem">
-                  <strong>{s.title}</strong>
-                  <span>{s.subTopics.slice(0, 2).join(' · ')}</span>
+          <div class="cm-split">
+            <div class="cm-intro">
+              <div class="cm-heading">Industries</div>
+              <p>Sectors where uptime, regulation, and extreme-heat engineering decide how infrastructure must perform.</p>
+              <div class="cm-intro-links">
+                <a href="/uae/" class="cm-more">All 7 UAE Emirates &rarr;</a>
+                <a href="/clients/" class="cm-more">30+ Enterprise clients &rarr;</a>
+              </div>
+            </div>
+            <div class="cm-ind-grid">
+              {INDUSTRIES.map((ind) => (
+                <a href={ind.href} class="cm-ind-card" role="menuitem">
+                  <div class="cm-ind-band">
+                    <span class="mono">{ind.code}</span>
+                    <span class="cm-ind-arrow">&nearr;</span>
+                  </div>
+                  <strong>{ind.title}</strong>
+                  <span>{ind.desc}</span>
                 </a>
               ))}
-            </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">NETWORKS &amp; OT EDGE</div>
-              {netOt.map((s) => (
-                <a href={`/solutions/${s.slug}/`} class="mega-link" role="menuitem">
-                  <strong>{s.title}</strong>
-                  <span>{s.subTopics.slice(0, 2).join(' · ')}</span>
-                </a>
-              ))}
-            </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">WORKSPACE, AV &amp; SUPPORT</div>
-              {wsSupport.map((s) => (
-                <a href={`/solutions/${s.slug}/`} class="mega-link" role="menuitem">
-                  <strong>{s.title}</strong>
-                  <span>{s.subTopics.slice(0, 2).join(' · ')}</span>
-                </a>
-              ))}
-            </div>
-            <div class="mega-cta-col">
-              <div class="mega-eyebrow mono">ARCHITECTURE DESK</div>
-              <strong>12 Enterprise Pillars</strong>
-              <p>Designed, deployed, and maintained across Dubai, Abu Dhabi &amp; Sharjah.</p>
-              <a href="/solutions/" class="btn primary sm">All 12 Solutions &rarr;</a>
-              <a href="/contact/" class="btn secondary sm">Book Review</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PARTNERS MEGA MENU -->
+      <!-- 3. OUR WORK -->
       <div class="nav-item has-mega">
-        <button type="button" class={isActive('/partners/') ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'} aria-expanded="false" aria-haspopup="true">
-          Partners
+        <button
+          type="button"
+          class={isAny(['/distribution/', '/clients/']) ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Our work
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
         </button>
         <div class="mega-panel" role="menu">
-          <div class="mega-grid sol-mega">
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">FLAGSHIP MICROSOFT HUB</div>
-              {MICROSOFT_PILLARS.slice(0, 4).map((m) => (
-                <a href={`/partners/microsoft/${m.slug}/`} class="mega-link" role="menuitem">
-                  <strong>{m.title}</strong>
-                  <span>{m.code} · UAE Delivery</span>
+          <div class="cm-split">
+            <div class="cm-intro">
+              <div class="cm-heading">Our work</div>
+              <p>Five authorized global distribution brands, Microsoft Flagship Hub, and 30+ major UAE client engagements.</p>
+              <div class="cm-intro-links">
+                <a href="/distribution/" class="cm-more">Distribution showroom &rarr;</a>
+                <a href="/clients/" class="cm-more">What we have built &rarr;</a>
+              </div>
+            </div>
+            <div class="cm-work-grid">
+              {OUR_WORK_LOGOS.map((w) => (
+                <a href={w.href} class="cm-work-tile" role="menuitem">
+                  <div class="cm-work-logo">
+                    <img src={w.logo} alt={`${w.name} logo`} />
+                  </div>
+                  <div class="cm-work-meta">
+                    <strong>{w.name}</strong>
+                    <span>{w.sub}</span>
+                  </div>
                 </a>
               ))}
-              <div class="mega-pills">
-                <a href="/partners/microsoft/defender-security/">Defender Security</a>
-                <a href="/partners/microsoft/intune-copilot/">Intune &amp; Copilot</a>
-              </div>
-            </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">SECURITY &amp; NETWORKING</div>
-              <a href="/partners/fortinet/" class="mega-link"><strong>Fortinet</strong><span>NGFW, SD-WAN, FortiGate, FortiAP</span></a>
-              <a href="/partners/cisco/" class="mega-link"><strong>Cisco</strong><span>Catalyst, Meraki Cloud Wi-Fi &amp; UC</span></a>
-              <a href="/partners/barracuda/" class="mega-link"><strong>Barracuda</strong><span>Email Security, WAF &amp; CloudGen</span></a>
-              <a href="/partners/threatdown/" class="mega-link"><strong>ThreatDown</strong><span>Malwarebytes Enterprise EDR / MDR</span></a>
-              <div class="mega-pills">
-                <a href="/partners/easydmarc/">EasyDMARC</a>
-                <a href="/partners/dnsfilter/">DNSFilter</a>
-                <a href="/partners/lastpass/">LastPass</a>
-                <a href="/partners/saaspass/">SAASPASS</a>
-                <a href="/partners/h3c/">H3C</a>
-                <a href="/partners/eoptolink/">Eoptolink</a>
-              </div>
-            </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">CLOUD, COMPUTE &amp; AV</div>
-              <a href="/partners/hpe/" class="mega-link"><strong>HPE</strong><span>ProLiant Servers, Storage &amp; Aruba</span></a>
-              <a href="/partners/dell-emc/" class="mega-link"><strong>Dell EMC</strong><span>PowerEdge, PowerStore &amp; Workstations</span></a>
-              <a href="/partners/vmware/" class="mega-link"><strong>VMware</strong><span>vSphere, ESXi &amp; vSAN Virtualization</span></a>
-              <a href="/partners/veeam/" class="mega-link"><strong>Veeam</strong><span>Immutable Backup &amp; M365 DR</span></a>
-              <div class="mega-pills">
-                <a href="/partners/acronis/">Acronis</a>
-                <a href="/partners/synology/">Synology</a>
-                <a href="/partners/google-cloud/">Google Cloud</a>
-                <a href="/partners/lenovo/">Lenovo</a>
-                <a href="/partners/crestron/">Crestron</a>
-                <a href="/partners/red-hat/">Red Hat</a>
-                <a href="/partners/hp/">HP</a>
-                <a href="/partners/anydesk/">AnyDesk</a>
-              </div>
-            </div>
-            <div class="mega-cta-col">
-              <div class="mega-eyebrow mono">35+ GLOBAL VENDORS</div>
-              <strong>Authorized Ecosystem</strong>
-              <p>Search and filter our complete partner stack with instant licensing RFQ.</p>
-              <a href="/partners/" class="btn primary sm">Browse Directory &rarr;</a>
-              <a href="/partners/microsoft/" class="btn secondary sm">Microsoft Hub</a>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- SERVICES MEGA MENU -->
+      <!-- 4. WHO WE ARE -->
       <div class="nav-item has-mega">
-        <button type="button" class={isActive('/services/') ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'} aria-expanded="false" aria-haspopup="true">
-          Services
+        <button
+          type="button"
+          class={isAny(['/about/', '/partners/']) ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Who we are
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
         </button>
         <div class="mega-panel" role="menu">
-          <div class="mega-grid sol-mega">
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">ADVISORY &amp; ROLLOUT</div>
-              <a href="/services/" class="mega-link"><strong>Technology Consulting</strong><span>Architecture &amp; RFP Audits</span></a>
-              <a href="/services/" class="mega-link"><strong>Infrastructure Enablement</strong><span>Turnkey Dubai Deployments</span></a>
-              <a href="/services/" class="mega-link"><strong>Design &amp; Deployment</strong><span>HLD/LLD &amp; Commissioning</span></a>
-              <a href="/services/" class="mega-link"><strong>Integration &amp; Migration</strong><span>Zero-Downtime Cutovers</span></a>
+          <div class="cm-split-3">
+            <div class="cm-intro">
+              <div class="cm-heading">Who we are</div>
+              <p>An enterprise IT consultancy, distributor, and authorized testing center headquartered in Business Bay, Dubai since 2017.</p>
+              <div class="cm-intro-links">
+                <a href="/about/" class="cm-more">About the firm &rarr;</a>
+              </div>
             </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">MANAGED SLA &amp; SUPPORT</div>
-              <a href="/services/" class="mega-link"><strong>Service Level Agreements</strong><span>Custom AMC &amp; NBD Response</span></a>
-              <a href="/services/" class="mega-link"><strong>24/7 Support &amp; NOC</strong><span>Continuous Monitoring</span></a>
-              <a href="/services/" class="mega-link"><strong>Email Solutions</strong><span>Exchange, DKIM &amp; DMARC</span></a>
-              <a href="/services/" class="mega-link"><strong>Vendor Training</strong><span>Team &amp; Admin Workshops</span></a>
-            </div>
-            <div class="mega-col">
-              <div class="mega-eyebrow mono">RESOURCE OUTSOURCING (8)</div>
-              {OUTSOURCING_SPECIALTIES.slice(0, 4).map((sp) => (
-                <a href="/services/" class="mega-link">
-                  <strong>{sp.title}</strong>
-                  <span>Dedicated UAE Specialists</span>
+            <div class="cm-grid-3x2">
+              {WHO_WE_ARE.map((item) => (
+                <a href={item.href} class="cm-item" role="menuitem">
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
                 </a>
               ))}
             </div>
-            <div class="mega-cta-col">
-              <div class="mega-eyebrow mono">ENGAGEMENT MODELS</div>
-              <strong>Turnkey · AMC · Dedicated</strong>
-              <p>Clear incident SLAs and resident Dubai engineers tailored to your operations.</p>
-              <a href="/services/" class="btn primary sm">Explore Services &rarr;</a>
-              <a href="/contact/" class="btn secondary sm">Request SLA Proposal</a>
-            </div>
+            <a href="/contact/" class="cm-dark-card" role="menuitem">
+              <span class="mono cm-dk-k">OFFICE · HEADQUARTERS</span>
+              <strong>Dubai, UAE</strong>
+              <p>{COMPANY.office}<br />{COMPANY.district}<br />{COMPANY.poBox}</p>
+              <span class="mono cm-dk-foot">UAE-wide field teams &rarr;</span>
+            </a>
           </div>
         </div>
       </div>
 
-      <a href="/testing-center/" class={isActive('/testing-center/') ? 'nav-link active' : 'nav-link'}>Testing Center</a>
+      <!-- 5. OUR THINKING -->
+      <div class="nav-item has-mega">
+        <button
+          type="button"
+          class={isAny(['/ai-agent/']) ? 'nav-link mega-trigger active' : 'nav-link mega-trigger'}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          Our Thinking
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+        </button>
+        <div class="mega-panel" role="menu">
+          <div class="cm-split-3">
+            <div class="cm-intro">
+              <div class="cm-heading">Our Thinking</div>
+              <p>Architecture playbooks, UAE compliance guides, and live AI pre-sales tooling from our Dubai engineers.</p>
+              <div class="cm-intro-links">
+                <a href="/ai-agent/" class="cm-more">Open ICT AI Agent &rarr;</a>
+              </div>
+            </div>
+            <div class="cm-think-list">
+              {OUR_THINKING.map((item) => (
+                <a href={item.href} class="cm-item" role="menuitem">
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </a>
+              ))}
+            </div>
+            <a href="/ai-agent/" class="cm-dark-card" role="menuitem">
+              <span class="mono cm-dk-k">FREE AI WORKSPACE</span>
+              <strong>Ask the ICT AI Agent</strong>
+              <p>Live ORing industrial switch lookups, enterprise networking sizing, Microsoft 365 &amp; Testing Center answers — zero login required.</p>
+              <span class="mono cm-dk-foot">Launch workspace &rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </nav>
 
     <div class="header-actions">
-      <a href="/ai-agent/" class={isActive('/ai-agent/') ? 'btn-ai-header active' : 'btn-ai-header'}>
+      <a href="/ai-agent/" class={isAny(['/ai-agent/']) ? 'btn-ai-header active' : 'btn-ai-header'}>
         <img src="/assets/brand/ict-icon.svg" alt="" width="20" height="13" aria-hidden="true" />
         <span>AI Agent</span>
       </a>
@@ -237,13 +288,15 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     </div>
     <div class="md-links">
       <a href="/">Home</a>
-      <a href="/about/">About Us</a>
-      <a href="/distribution/">Distribution (Caltor, Zilk, ORing, Bivocom, NPCOM)</a>
-      <a href="/solutions/">Enterprise IT Solutions (12 Pillars)</a>
-      <a href="/partners/">Partners (35+ &amp; Microsoft Hub)</a>
-      <a href="/services/">IT Services, Outsourcing &amp; SLAs</a>
+      <a href="/solutions/">What we do — 22 Solutions</a>
+      <a href="/services/">What we do — 20 Services &amp; AMC</a>
+      <a href="/uae/">Industries — All 7 UAE Emirates</a>
+      <a href="/distribution/">Our work — Distribution Showroom</a>
+      <a href="/clients/">Our work — 30+ Enterprise Clients</a>
+      <a href="/about/">Who we are — About ICT</a>
+      <a href="/partners/">Who we are — 35+ Partners &amp; Microsoft</a>
       <a href="/testing-center/">Authorized Testing Center</a>
-      <a href="/ai-agent/">Free ICT AI Agent</a>
+      <a href="/ai-agent/">Our Thinking — Free AI Agent</a>
       <a href="/contact/">Contact Us</a>
     </div>
     <div class="md-cta">
@@ -261,11 +314,10 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     top: 0;
     z-index: 50;
     height: 78px;
-    background: var(--color-bg);
+    background: color-mix(in srgb, var(--color-bg) 96%, transparent);
+    backdrop-filter: blur(12px);
     border-bottom: 0;
-    display: flex;
-    align-items: center;
-    transition: box-shadow 220ms var(--ease), background-color 220ms var(--ease);
+    transition: box-shadow 220ms var(--ease);
   }
 
   .site-header.is-scrolled {
@@ -273,12 +325,12 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
   }
 
   .header-inner {
-    position: relative;
+    height: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 18px;
-    height: 100%;
+    position: relative;
   }
 
   .brand-link {
@@ -290,15 +342,10 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
   .main-nav {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-inline: auto;
-    height: 100%;
+    gap: 4px;
   }
 
-  /* Crucial: position static so mega-panel spans full container from ICT logo to Contact Us button! */
-  .nav-item.has-mega {
-    position: static;
-    height: 100%;
+  .nav-item {
     display: flex;
     align-items: center;
   }
@@ -307,41 +354,39 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 38px;
-    padding: 0 11px;
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--color-text);
+    padding: 9px 13px;
     border: 0;
     background: transparent;
-    font-family: inherit;
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    transition: color var(--t-micro) var(--ease), background-color var(--t-micro) var(--ease);
     white-space: nowrap;
+    border-radius: 8px;
+    transition: color var(--t-micro) var(--ease), background-color var(--t-micro) var(--ease);
   }
 
   .nav-link svg {
-    width: 13px;
-    height: 13px;
+    width: 14px;
+    height: 14px;
     stroke: currentColor;
-    stroke-width: 2.1;
+    stroke-width: 2;
     fill: none;
     transition: transform var(--t-micro) var(--ease);
   }
 
-  .has-mega.is-open > .nav-link svg {
+  .has-mega.is-open .nav-link svg {
     transform: rotate(180deg);
   }
 
   .nav-link:hover,
   .nav-link.active,
-  .has-mega.is-open > .nav-link {
+  .has-mega.is-open .nav-link {
     color: var(--color-brand);
     background: var(--color-brand-soft);
   }
 
-  /* FULL-WIDTH MEGA PANEL: click-to-open, spans from logo left edge to Contact Us right edge! */
+  /* FULL-WIDTH CALTOR-STYLE MEGA PANEL IN ICT BRANDING */
   .mega-panel {
     position: absolute;
     top: 100%;
@@ -350,8 +395,8 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     background: var(--color-logo-box);
     border: 1px solid var(--color-line-strong);
     border-top: 2px solid var(--color-brand);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-    padding: 26px 28px;
+    border-radius: 0 0 16px 16px;
+    padding: 28px 30px;
     box-shadow: 0 22px 48px rgba(17, 17, 16, 0.14);
     opacity: 0;
     visibility: hidden;
@@ -368,151 +413,254 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     transform: translateY(0);
   }
 
-  .mega-grid {
+  .cm-split {
     display: grid;
-    gap: 24px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
   }
 
-  .mega-grid.sol-mega {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) 250px;
+  .cm-split-3 {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 265px;
+    gap: 28px;
+    align-items: start;
   }
 
-  .mega-grid.distro-mega {
-    grid-template-columns: minmax(0, 1fr) 260px;
+  .cm-intro {
+    display: grid;
+    gap: 10px;
+    padding-right: 12px;
   }
 
-  .mega-col {
+  .cm-heading {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .cm-intro p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+
+  .cm-intro-links {
     display: grid;
     gap: 6px;
-    align-content: start;
+    margin-top: 6px;
   }
 
-  .mega-eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
+  .cm-more {
+    font-size: 13px;
+    font-weight: 700;
     color: var(--color-brand);
-    padding-bottom: 8px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid var(--color-line);
   }
 
-  .mega-brand-row {
+  .cm-more:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* 3x3 & 3x2 Clean Editorial Item Grids */
+  .cm-grid-3x3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+
+  .cm-grid-3x2 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+  }
+
+  .cm-think-list {
+    display: grid;
+    gap: 8px;
+  }
+
+  .cm-item {
+    display: grid;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background-color var(--t-micro) var(--ease);
+  }
+
+  .cm-item:hover {
+    background: var(--color-surface);
+  }
+
+  .cm-item strong {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .cm-item:hover strong {
+    color: var(--color-brand);
+  }
+
+  .cm-item span {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+  }
+
+  /* Industries 5-Card Strip */
+  .cm-ind-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .mega-brand-tile {
+  .cm-ind-card {
     display: grid;
     gap: 6px;
-    padding: 14px 12px;
+    align-content: start;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--color-surface);
     border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-md);
+    transition: border-color var(--t-micro), transform var(--t-micro), background-color var(--t-micro);
+  }
+
+  .cm-ind-card:hover {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    transform: translateY(-2px);
+  }
+
+  .cm-ind-band {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--dark-bg);
+    color: var(--dark-accent);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .cm-ind-arrow {
+    color: var(--dark-text);
+    font-size: 12px;
+  }
+
+  .cm-ind-card strong {
+    font-size: 13.5px;
+    color: var(--color-text);
+  }
+
+  .cm-ind-card span:last-child {
+    font-size: 11.5px;
+    line-height: 1.38;
+    color: var(--color-text-secondary);
+  }
+
+  /* Our Work 3x2 Logo Tiles */
+  .cm-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cm-work-tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
     background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
     box-shadow: 0 3px 10px rgba(17, 17, 16, 0.045);
     transition: border-color var(--t-micro), transform var(--t-micro), box-shadow var(--t-micro);
   }
 
-  .mega-brand-tile:hover {
+  .cm-work-tile:hover {
     border-color: var(--color-brand);
     transform: translateY(-2px);
     box-shadow: 0 10px 20px rgba(158, 19, 50, 0.1);
   }
 
-  .mbt-logo {
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 2px 4px 10px;
-    background: transparent;
-    border-radius: 0;
-    border: 0;
-    border-bottom: 1px solid var(--color-line);
+  .cm-work-logo {
+    width: 78px;
+    height: 40px;
+    border-radius: 7px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    display: grid;
+    place-items: center;
+    padding: 5px 8px;
+    flex: none;
   }
 
-  .mbt-logo img {
+  .cm-work-logo img {
     max-width: 100%;
-    max-height: 24px;
+    max-height: 26px;
     width: auto;
     height: auto;
     object-fit: contain;
+    display: block;
   }
 
-  .mega-brand-tile strong {
+  .cm-work-meta strong {
+    display: block;
     font-size: 13.5px;
+    color: var(--color-text);
   }
 
-  .mega-brand-tile span {
-    font-size: 11px;
+  .cm-work-meta span {
+    display: block;
+    font-size: 11.5px;
     color: var(--color-text-secondary);
     line-height: 1.3;
   }
 
-  .mega-link {
+  /* Obsidian Dark Feature Card (Office & AI Workspace) */
+  .cm-dark-card {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    border: 1px solid var(--dark-line);
+    border-radius: 12px;
+    padding: 20px;
     display: grid;
-    gap: 2px;
-    padding: 8px 10px;
-    border-radius: var(--radius-sm);
-    transition: background-color var(--t-micro);
+    gap: 8px;
+    align-content: start;
+    transition: border-color var(--t-micro), transform var(--t-micro);
   }
 
-  .mega-link:hover {
-    background: var(--color-surface);
+  .cm-dark-card:hover {
+    border-color: var(--dark-accent);
+    transform: translateY(-2px);
   }
 
-  .mega-link strong {
-    font-size: 13.5px;
-    color: var(--color-text);
+  .cm-dk-k {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--dark-accent);
   }
 
-  .mega-link span {
-    font-size: 11.5px;
-    color: var(--color-text-secondary);
-  }
-
-  .mega-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 10px 0;
-  }
-
-  .mega-pills a {
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 4px 8px;
-    border: 1px solid var(--color-line-strong);
-    border-radius: 5px;
-    background: var(--color-bg);
-    color: var(--color-text);
-    transition: border-color var(--t-micro), color var(--t-micro);
-  }
-
-  .mega-pills a:hover {
-    border-color: var(--color-brand);
-    color: var(--color-brand);
-  }
-
-  .mega-cta-col {
-    background: var(--color-surface);
-    border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-md);
-    padding: 18px;
-    display: grid;
-    gap: 10px;
-  }
-
-  .mega-cta-col strong {
-    font-size: 17px;
+  .cm-dark-card strong {
+    font-size: 18px;
     line-height: 1.2;
+    color: var(--dark-text);
   }
 
-  .mega-cta-col p {
+  .cm-dark-card p {
     font-size: 12.5px;
-    color: var(--color-text-secondary);
     line-height: 1.48;
+    color: var(--dark-text-secondary);
+  }
+
+  .cm-dk-foot {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--dark-accent);
   }
 
   .header-actions {
@@ -605,14 +753,14 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
 
   .md-links {
     display: grid;
-    margin-block: 18px;
+    margin-block: 16px;
   }
 
   .md-links a {
-    padding: 13px 4px;
+    padding: 12px 4px;
     border-bottom: 1px solid var(--color-line);
     font-weight: 600;
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
   .md-links a:hover {
@@ -625,7 +773,7 @@ const wsSupport = SOLUTIONS.filter((s) => ['telephony-uc', 'video-surveillance',
     gap: 10px;
   }
 
-  @media (max-width: 1180px) {
+  @media (max-width: 1120px) {
     .main-nav {
       display: none;
     }
