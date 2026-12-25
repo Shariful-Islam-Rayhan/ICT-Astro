@@ -6,7 +6,7 @@
 
 :root {
   color-scheme: light;
-  --font-sans: "Plus Jakarta Sans", "Archivo", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", "Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -51,16 +51,16 @@
   --color-surface: #EFE8DE;
   --color-surface-subtle: #EFE8DE;
   --color-surface-hover: #E6DDD0;
-  --color-text: #1B2026;
-  --color-text-secondary: #5E5952;
-  --color-text-muted: #7A746C;
+  --color-text: #182026;
+  --color-text-secondary: #5E5A54;
+  --color-text-muted: #7C776F;
   --color-line: #E3DACD;
   --color-line-strong: #CEC3B3;
-  --color-brand: #C81E35;
-  --color-brand-dark: #9E1332;
+  --color-brand: #D61F33;
+  --color-brand-dark: #A61527;
   --color-brand-soft: #FBE9EC;
-  --btn-primary-bg: #1B2026;
-  --btn-primary-hover: #C81E35;
+  --btn-primary-bg: #182026;
+  --btn-primary-hover: #D61F33;
   --btn-primary-fg: #F6F1EA;
   --btn-glow: rgba(27, 32, 38, 0.16);
   --ict-ink: #1B2026;

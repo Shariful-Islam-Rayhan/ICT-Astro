@@ -1,10 +1,16 @@
 ---
-// Homepage-only: Fast ICT liquid-fill intro ("ICT" -> "Welcome To ICT International")
-// + Left-side glowing bidirectional vertical scroll-progress beam (meraia.it style).
+// Homepage-only:
+// 1) Visible ICT liquid-fill intro (00% -> 100%) -> "Welcome To ICT International" ->
+//    Diagonal 2-door split opening (left panel slides left, right panel slides right!).
+// 2) Brighter left-side glowing vertical scroll-progress line shifted safely inward.
 ---
 
-<!-- Fast Cinematic Intro Preloader (~1.35s total, skips on prefers-reduced-motion) -->
 <div class="ict-intro" id="ict-intro" aria-hidden="true">
+  <!-- Two Diagonal Sliding Door Panels -->
+  <div class="ii-door ii-door-left"></div>
+  <div class="ii-door ii-door-right"></div>
+  <div class="ii-seam-slash"></div>
+
   <div class="ii-corners mono">
     <span class="ii-c tl">ICT INTERNATIONAL</span>
     <span class="ii-c tr">BUSINESS BAY &middot; DUBAI</span>
@@ -12,7 +18,7 @@
     <span class="ii-c br">UAE ENTERPRISE IT &middot; DISTRIBUTION</span>
   </div>
 
-  <!-- Stage 1: Giant "ICT" Liquid-Fill Load -->
+  <!-- Stage 1: Clearly Visible Giant "ICT" Liquid-Fill Load -->
   <div class="ii-stage-load" id="ii-stage-load">
     <div class="ii-ict-wrap">
       <div class="ii-ict-outline">ICT</div>
@@ -21,9 +27,8 @@
     <div class="ii-pct mono" id="ii-pct">00%</div>
   </div>
 
-  <!-- Stage 2: Diagonal Slash + "Welcome To ICT International" -->
+  <!-- Stage 2: "Welcome To ICT International" before Doors Split Open -->
   <div class="ii-stage-welcome" id="ii-stage-welcome">
-    <div class="ii-slash" aria-hidden="true"></div>
     <div class="ii-welcome-text">
       <span class="ii-wt-sub mono">WELCOME TO</span>
       <strong>ICT International</strong>
@@ -42,24 +47,71 @@
 
 <style>
   /* ==========================================================================
-     FAST CINEMATIC INTRO PRELOADER (ICT Fill -> Diagonal Slash -> Welcome)
+     CINEMATIC 2-DOOR SPLIT INTRO (ICT Fill -> Welcome -> Left/Right Doors Open)
      ========================================================================== */
   .ict-intro {
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background: #181E24;
     color: #F6F1EA;
     display: grid;
     place-items: center;
     overflow: hidden;
-    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms;
+    pointer-events: auto;
   }
 
-  .ict-intro.is-done {
-    opacity: 0;
-    visibility: hidden;
+  .ict-intro.is-opening {
     pointer-events: none;
+  }
+
+  /* Left & Right Diagonal Sliding Doors */
+  .ii-door {
+    position: absolute;
+    inset: 0;
+    background: #181E24;
+    will-change: transform;
+    transition: transform 720ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .ii-door-left {
+    clip-path: polygon(0 0, 57% 0, 43% 100%, 0 100%);
+  }
+
+  .ii-door-right {
+    clip-path: polygon(56.6% 0, 100% 0, 100% 100%, 42.6% 100%);
+  }
+
+  .ict-intro.is-opening .ii-door-left {
+    transform: translate3d(-105%, 0, 0);
+  }
+
+  .ict-intro.is-opening .ii-door-right {
+    transform: translate3d(105%, 0, 0);
+  }
+
+  /* Glowing Diagonal Seam Line between the 2 doors */
+  .ii-seam-slash {
+    position: absolute;
+    width: 8px;
+    height: 150vh;
+    background: linear-gradient(180deg, #F27D26 0%, #FFB067 50%, #D61F33 100%);
+    box-shadow: 0 0 34px rgba(242, 125, 38, 0.72);
+    transform: rotate(13.5deg) scaleY(0);
+    transform-origin: center;
+    opacity: 0;
+    z-index: 3;
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  }
+
+  .ict-intro.is-phase-2 .ii-seam-slash {
+    transform: rotate(13.5deg) scaleY(1);
+    opacity: 0.92;
+  }
+
+  .ict-intro.is-opening .ii-seam-slash {
+    opacity: 0;
+    transform: rotate(13.5deg) scaleY(1.15);
+    transition: opacity 220ms ease, transform 380ms ease;
   }
 
   .ii-corners {
@@ -68,12 +120,16 @@
     pointer-events: none;
     font-size: 10.5px;
     letter-spacing: 0.14em;
-    color: rgba(246, 241, 234, 0.62);
+    color: rgba(246, 241, 234, 0.65);
+    z-index: 4;
+    transition: opacity 280ms ease;
   }
 
-  .ii-c {
-    position: absolute;
+  .ict-intro.is-opening .ii-corners {
+    opacity: 0;
   }
+
+  .ii-c { position: absolute; }
   .ii-c.tl { top: 0; left: 0; }
   .ii-c.tr { top: 0; right: 0; }
   .ii-c.bl { bottom: 0; left: 0; }
@@ -81,13 +137,15 @@
 
   .ii-stage-load {
     position: relative;
+    z-index: 5;
     display: flex;
     align-items: flex-start;
-    gap: 14px;
-    transition: opacity 220ms ease, transform 240ms ease;
+    gap: 16px;
+    transition: opacity 240ms ease, transform 260ms ease;
   }
 
-  .ict-intro.is-phase-2 .ii-stage-load {
+  .ict-intro.is-phase-2 .ii-stage-load,
+  .ict-intro.is-opening .ii-stage-load {
     opacity: 0;
     transform: scale(0.92);
   }
@@ -96,7 +154,7 @@
     position: relative;
     font-family: var(--font-sans);
     font-weight: 800;
-    font-size: clamp(110px, 22vw, 250px);
+    font-size: clamp(115px, 23vw, 260px);
     line-height: 0.88;
     letter-spacing: -0.04em;
     user-select: none;
@@ -104,7 +162,7 @@
 
   .ii-ict-outline {
     color: transparent;
-    -webkit-text-stroke: 2px rgba(232, 122, 93, 0.72);
+    -webkit-text-stroke: 2.2px rgba(242, 138, 91, 0.82);
   }
 
   .ii-ict-fill {
@@ -116,52 +174,40 @@
   }
 
   .ii-pct {
-    font-size: clamp(16px, 2vw, 24px);
+    font-size: clamp(18px, 2.2vw, 26px);
     font-weight: 600;
     color: #F27D26;
-    margin-top: 10px;
-    min-width: 54px;
+    margin-top: 12px;
+    min-width: 60px;
   }
 
-  /* Stage 2: Diagonal Orange Slash + "Welcome To ICT International" */
+  /* Stage 2: "Welcome To ICT International" */
   .ii-stage-welcome {
     position: absolute;
     inset: 0;
+    z-index: 6;
     display: grid;
     place-items: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 200ms ease;
+    transition: opacity 240ms ease, transform 340ms ease;
   }
 
   .ict-intro.is-phase-2 .ii-stage-welcome {
     opacity: 1;
   }
 
-  .ii-slash {
-    position: absolute;
-    width: 14px;
-    height: 150vh;
-    background: linear-gradient(180deg, #F27D26 0%, #FF9B4A 50%, #C81E35 100%);
-    box-shadow: 0 0 40px rgba(242, 125, 38, 0.55);
-    transform: rotate(17deg) scaleY(0);
-    transform-origin: center;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
-    opacity: 0.25;
-  }
-
-  .ict-intro.is-phase-2 .ii-slash {
-    transform: rotate(17deg) scaleY(1);
+  .ict-intro.is-opening .ii-stage-welcome {
+    opacity: 0;
+    transform: scale(1.06);
   }
 
   .ii-welcome-text {
-    position: relative;
-    z-index: 2;
     text-align: center;
     padding-inline: 24px;
     transform: translateY(14px) scale(0.96);
     opacity: 0;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, opacity 260ms ease 40ms;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, opacity 260ms ease 40ms;
   }
 
   .ict-intro.is-phase-2 .ii-welcome-text {
@@ -173,7 +219,7 @@
     display: block;
     font-size: clamp(12px, 1.4vw, 15px);
     letter-spacing: 0.26em;
-    color: #F2A65A;
+    color: #FFB067;
     margin-bottom: 10px;
   }
 
@@ -185,17 +231,18 @@
     letter-spacing: -0.035em;
     line-height: 1.04;
     color: #F6F1EA;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
   }
 
   /* ==========================================================================
-     HOMEPAGE-ONLY LEFT GLOWING VERTICAL SCROLL LINE (Bidirectional Down & Up)
+     HOMEPAGE-ONLY LEFT GLOWING VERTICAL SCROLL LINE (More Visible & Inward)
      ========================================================================== */
   .home-scroll-rail {
     position: fixed;
-    left: 14px;
+    left: 24px;
     top: 86px;
-    bottom: 86px;
-    width: 10px;
+    bottom: 84px;
+    width: 14px;
     z-index: 44;
     pointer-events: none;
     display: flex;
@@ -204,45 +251,52 @@
 
   .hsr-track {
     position: relative;
-    width: 6px;
+    width: 8px;
     height: 100%;
     border-radius: 99px;
-    background: rgba(206, 195, 179, 0.22);
+    background: rgba(206, 195, 179, 0.34);
+    border: 1px solid rgba(242, 145, 61, 0.16);
   }
 
   .hsr-beam {
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
-    height: 0%;
+    left: -1px;
+    right: -1px;
+    height: 5%;
     border-radius: 99px;
     background: linear-gradient(
       90deg,
-      rgba(242, 166, 90, 0.95) 0%,
-      rgba(255, 240, 224, 0.95) 50%,
-      rgba(242, 166, 90, 0.95) 100%
+      #F28D38 0%,
+      #FFF4E6 50%,
+      #F28D38 100%
     );
     box-shadow:
-      0 0 12px rgba(242, 154, 74, 0.65),
-      0 0 24px rgba(242, 154, 74, 0.35);
+      0 0 14px rgba(242, 141, 56, 0.8),
+      0 0 28px rgba(242, 141, 56, 0.45);
     will-change: height;
   }
 
   .hsr-tip {
     position: absolute;
     left: 50%;
-    bottom: -4px;
-    width: 10px;
-    height: 10px;
+    bottom: -6px;
+    width: 13px;
+    height: 13px;
     border-radius: 99px;
     transform: translateX(-50%);
-    background: #FFF6EB;
-    border: 2px solid #F29A4A;
-    box-shadow: 0 0 14px rgba(242, 154, 74, 0.95);
+    background: #FFF9F2;
+    border: 2.5px solid #F28D38;
+    box-shadow: 0 0 16px rgba(242, 141, 56, 1);
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1320px) {
+    .home-scroll-rail {
+      left: 10px;
+    }
+  }
+
+  @media (max-width: 1120px) {
     .home-scroll-rail {
       display: none;
     }
@@ -269,30 +323,34 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (intro && !reduced) {
-    const start = performance.now();
-    const fillDur = 680; // Snappy 0.68s ICT fill (never slow!)
+    // Wait one frame so initial 00% outline is clearly painted, then fill smoothly over 1.2s
+    window.requestAnimationFrame(() => {
+      const start = performance.now();
+      const fillDur = 1200;
 
-    const tick = (now: number) => {
-      const elapsed = now - start;
-      const t = Math.min(1, elapsed / fillDur);
-      const eased = 1 - Math.pow(1 - t, 2.2);
-      const pct = Math.round(eased * 100);
+      const tick = (now: number) => {
+        const elapsed = now - start;
+        const t = Math.min(1, elapsed / fillDur);
+        const eased = 1 - Math.pow(1 - t, 2.1);
+        const pct = Math.round(eased * 100);
 
-      if (fillEl) fillEl.style.clipPath = `inset(${(100 - pct).toFixed(1)}% 0 0 0)`;
-      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+        if (fillEl) fillEl.style.clipPath = `inset(${(100 - pct).toFixed(1)}% 0 0 0)`;
+        if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
 
-      if (t < 1) {
-        window.requestAnimationFrame(tick);
-      } else {
-        // Phase 2: Diagonal slash + "Welcome To ICT International"
-        intro.classList.add('is-phase-2');
-        window.setTimeout(() => {
-          intro.classList.add('is-done');
-          window.setTimeout(() => intro.remove(), 420);
-        }, 560);
-      }
-    };
-    window.requestAnimationFrame(tick);
+        if (t < 1) {
+          window.requestAnimationFrame(tick);
+        } else {
+          // Stage 2: "Welcome To ICT International" + Diagonal Glowing Seam
+          intro.classList.add('is-phase-2');
+          window.setTimeout(() => {
+            // Stage 3: Doors Split Open Left & Right to reveal website!
+            intro.classList.add('is-opening');
+            window.setTimeout(() => intro.remove(), 760);
+          }, 680);
+        }
+      };
+      window.requestAnimationFrame(tick);
+    });
   } else if (intro) {
     intro.remove();
   }
@@ -305,8 +363,7 @@
       rafId = 0;
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / docH));
-      // Minimum 4% glow visible at top, grows smoothly to 100% down & retracts up
-      const h = 4 + p * 96;
+      const h = 5 + p * 95;
       beam.style.height = `${h.toFixed(2)}%`;
     };
     const sched = () => {
