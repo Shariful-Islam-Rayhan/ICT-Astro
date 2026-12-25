@@ -79,16 +79,9 @@ const faqSchema =
           <p class="lead" style="margin-top:16px;">{topic.intro}</p>
           <p class="eth-presence">{emirate.presenceNote}</p>
           <div class="eth-ctas">
-            <button
-              type="button"
-              class="btn primary lg"
-              data-add-rfq
-              data-sku={`UAE-${emirate.code}-${topic.slug.slice(0, 6).toUpperCase()}`}
-              data-name={topic.title}
-              data-brand={`ICT ${emirate.name}`}
-            >
-              + Request {emirate.name} Quote
-            </button>
+            <a href="/contact/" class="btn primary lg">
+              Request {emirate.name} Quote &rarr;
+            </a>
             <a href={COMPANY.whatsappHref} target="_blank" rel="noopener noreferrer" class="btn secondary lg">WhatsApp Engineer &nearr;</a>
           </div>
         </div>

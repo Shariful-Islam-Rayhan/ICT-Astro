@@ -514,9 +514,6 @@ const OUR_THINKING = [
       <a href="/contact/">Contact Us</a>
     </div>
     <div class="md-cta">
-      <button type="button" class="btn secondary" style="width:100%;" data-open-rfq>
-        Open RFQ Cart (<span data-rfq-count>0</span>)
-      </button>
       <a href="/contact/" class="btn primary" style="width:100%;">Contact Us</a>
     </div>
   </div>
@@ -1432,7 +1429,7 @@ const OUR_THINKING = [
   drawer?.addEventListener('click', (e) => {
     if (e.target === drawer) setOpen(false);
   });
-  drawer?.querySelectorAll('a, [data-open-rfq]').forEach((el) => {
+  drawer?.querySelectorAll('a').forEach((el) => {
     el.addEventListener('click', () => setOpen(false));
   });
 

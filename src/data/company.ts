@@ -141,7 +141,7 @@ export const WORKFLOW_STEPS = [
 export const HOME_FAQS = [
   {
     q: 'Are you an official supplier for Caltor, Zilk, ORing, Bivocom, and NPCOM in Dubai & UAE?',
-    a: 'Yes. ICT International LLC distributes and supplies Caltor.ai enterprise AI engineering, Zilk.ai automation platforms, ORing industrial switches/routers, Bivocom 5G/4G gateways, and NPCOM optical transceivers across Dubai, Abu Dhabi, Sharjah, and the GCC. Click any brand logo in our Distribution section to visit the official manufacturer site, or add SKUs to our RFQ Cart for UAE pricing.',
+    a: 'Yes. ICT International LLC distributes and supplies Caltor.ai enterprise AI engineering, Zilk.ai automation platforms, ORing industrial switches/routers, Bivocom 5G/4G gateways, and NPCOM optical transceivers across Dubai, Abu Dhabi, Sharjah, and the GCC. Click any brand logo in our Distribution section to visit the official manufacturer site, or request UAE pricing directly via our Contact page.',
   },
   {
     q: 'How long has ICT International LLC been operating in Dubai?',
@@ -157,7 +157,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Can procurement engineers request one consolidated quote for multiple SKUs?',
-    a: 'Yes. Use the "+ Add to RFQ" button on any product, solution, or service page to collect multiple items inside the slide-over Multi-SKU Quote Cart and submit a single consolidated UAE tender brief.',
+    a: 'Yes. Send your multi-brand model numbers, BOQ spreadsheet, or software seat count via our Contact page (/contact/), email sales@ict-international.ae, or WhatsApp +971 52 124 6594 for a single consolidated UAE tender quotation.',
   },
   {
     q: 'Why do enterprises choose ICT International among the best IT companies in Dubai?',
@@ -177,6 +177,6 @@ export const HOME_FAQS = [
   },
   {
     q: 'How can procurement teams request a formal UAE quotation or tender BOM?',
-    a: 'Email your BOQ, model numbers, or software seat count directly to sales@ict-international.ae, message us on WhatsApp at +971 52 124 6594, or collect multiple SKUs inside our RFQ Cart and submit via /contact/?tab=rfq for same-business-day quotation routing.',
+    a: 'Email your BOQ, model numbers, or software seat count directly to sales@ict-international.ae, message us on WhatsApp at +971 52 124 6594, or submit your project brief via /contact/ for same-business-day quotation routing.',
   },
 ];

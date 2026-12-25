@@ -52,9 +52,7 @@ const waves = [
             <span>M365</span><span>Azure</span><span>Teams</span><span>Defender</span><span>Intune</span><span>Copilot</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">
-            <button type="button" class="btn primary lg" data-add-rfq data-sku="MS-365-FULL" data-name="Microsoft 365 / Azure / Security Scope" data-brand="Microsoft">
-              + Add Microsoft Scope
-            </button>
+            <a href="/contact/" class="btn primary lg">Request Microsoft Quote &rarr;</a>
             <a href="#waves" class="btn secondary lg">Compare Migration Waves</a>
           </div>
         </div>
@@ -106,16 +104,9 @@ const waves = [
               <a href={`/partners/microsoft/${p.slug}/`} class="btn tertiary">
                 Open {p.code} Guide &rarr;
               </a>
-              <button
-                type="button"
-                class="btn secondary sm"
-                data-add-rfq
-                data-sku={p.code}
-                data-name={p.title}
-                data-brand="Microsoft"
-              >
-                + RFQ
-              </button>
+              <a href="/contact/" class="btn secondary sm">
+                Quote &rarr;
+              </a>
             </div>
           </article>
         ))}
@@ -143,17 +134,13 @@ const waves = [
             <ul>
               {w.items.map((it) => <li>{it}</li>)}
             </ul>
-            <button
-              type="button"
+            <a
+              href="/contact/"
               class={w.featured ? 'btn primary' : 'btn secondary'}
               style="width:100%;margin-top:auto;"
-              data-add-rfq
-              data-sku={w.sku}
-              data-name={`Microsoft ${w.title}`}
-              data-brand="Microsoft"
             >
-              + Add {w.title} to RFQ
-            </button>
+              Request {w.title} Quote &rarr;
+            </a>
           </article>
         ))}
       </div>

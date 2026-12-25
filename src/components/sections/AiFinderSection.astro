@@ -82,9 +82,7 @@
           <div class="fr-title" id="fr-title">Managed Gigabit PoE+ DIN-Rail Switch</div>
           <p id="fr-desc">8× GbE PoE+ ports, 4× 1G/2.5G SFP fiber uplinks, sub-30ms O-Ring redundancy, rated -40°C to +75°C for GCC cabinets.</p>
           <div class="fr-actions">
-            <button type="button" class="btn primary sm" id="fr-add-rfq" data-add-rfq data-sku="IGS-9812GP" data-name="Managed Gigabit PoE+ DIN-Rail Switch" data-brand="ORing">
-              + Add to RFQ Cart
-            </button>
+            <a href="/contact/?tab=rfq" id="fr-quote" class="btn primary sm">Request UAE Quote &rarr;</a>
             <a href="/distribution/oring/" id="fr-link" class="btn secondary sm">View Specs &rarr;</a>
           </div>
         </div>
@@ -372,11 +370,6 @@
     if (skuEl) skuEl.textContent = rec.sku;
     if (titleEl) titleEl.textContent = rec.title;
     if (descEl) descEl.textContent = rec.desc;
-    if (addBtn) {
-      addBtn.dataset.sku = rec.sku;
-      addBtn.dataset.name = rec.title;
-      addBtn.dataset.brand = rec.brand;
-    }
     if (linkEl) linkEl.href = rec.href;
   };
 

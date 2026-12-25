@@ -111,16 +111,7 @@ const groupKeys = ['All', ...PARTNER_GROUPS.map((g) => g.group), 'Distribution B
             <div class="vl-focus">{v.focus}</div>
             <div class="vl-action" style="display:flex;gap:8px;flex-wrap:wrap;">
               <a href={v.href} class="btn secondary sm">View Page &rarr;</a>
-              <button
-                type="button"
-                class="btn primary sm"
-                data-add-rfq
-                data-sku={`PARTNER-${v.name.toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`}
-                data-name={`${v.name} Licensing / Hardware`}
-                data-brand={v.name}
-              >
-                + RFQ
-              </button>
+              <a href="/contact/" class="btn primary sm">Quote &rarr;</a>
             </div>
           </div>
         ))}

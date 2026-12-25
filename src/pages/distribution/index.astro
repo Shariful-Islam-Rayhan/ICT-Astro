@@ -31,9 +31,7 @@ const totalSkus = DISTRIBUTION_BRANDS.reduce((sum, b) => sum + b.skus.length, 0)
           </p>
           <div class="dh-ctas">
             <a href="#comparison" class="btn primary lg">Compare All 5 Lines</a>
-            <button type="button" class="btn secondary lg" data-open-rfq>
-              Open RFQ Cart (<span data-rfq-count>0</span>)
-            </button>
+            <a href="/contact/" class="btn secondary lg">Request UAE Quote &rarr;</a>
           </div>
         </div>
 
@@ -222,16 +220,9 @@ const totalSkus = DISTRIBUTION_BRANDS.reduce((sum, b) => sum + b.skus.length, 0)
                       <span class="mono zig-sku-code">{sku.code}</span>
                       <strong>{sku.name}</strong>
                     </div>
-                    <button
-                      type="button"
-                      class="btn secondary sm"
-                      data-add-rfq
-                      data-sku={sku.code}
-                      data-name={sku.name}
-                      data-brand={brand.shortName}
-                    >
-                      + RFQ
-                    </button>
+                    <a href="/contact/" class="btn secondary sm">
+                      Quote &rarr;
+                    </a>
                   </div>
                 ))}
               </div>

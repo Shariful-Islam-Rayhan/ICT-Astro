@@ -7,69 +7,153 @@ import { COMPANY } from '../../data/company';
   title="Contact ICT International Dubai | Request UAE IT Quote"
   description="Contact ICT International LLC at Sobha Ivory 1, Business Bay, Dubai. Request UAE IT quotations, hardware BOMs, AMC SLAs or WhatsApp +971 52 124 6594."
 >
-  <!-- UNIQUE HERO: Compact Dispatch Masthead going straight into Split Workspace -->
+  <!-- Compact Dispatch Masthead -->
   <section class="dispatch-bar">
     <div class="container db-inner">
       <div>
-        <div class="mono db-kicker">BUSINESS BAY ENGINEERING &amp; RFQ DESK</div>
+        <div class="mono db-kicker">BUSINESS BAY ENGINEERING &amp; QUOTATION DESK</div>
         <h1>Contact ICT International</h1>
       </div>
       <div class="db-quick mono">
         <a href={COMPANY.telHref}>{COMPANY.tel}</a>
-        <span>·</span>
-        <a href={COMPANY.emailHref}>{COMPANY.email}</a>
+        <span>&middot;</span>
+        <a href={COMPANY.salesEmailHref}>{COMPANY.salesEmail}</a>
       </div>
     </div>
   </section>
 
-  <section class="section-band surface" style="padding-top:32px;">
+  <section class="section-band surface" style="padding-top:36px;">
     <div class="container dispatch-grid">
-      <!-- Left 7fr: 4-Department Tabbed Smart Form -->
-      <div class="card contact-form-card">
-        <div class="ctabs" role="tablist">
-          <button type="button" class="cbtn active" data-inq="solutions">IT Solutions</button>
-          <button type="button" class="cbtn" data-inq="rfq">Hardware RFQ</button>
-          <button type="button" class="cbtn" data-inq="testing">Testing Center</button>
-          <button type="button" class="cbtn" data-inq="partners">Partnerships</button>
+      <!-- Left 7fr: 3-Step Interactive 10-Sec Quote Wizard (ICT Branded) -->
+      <div class="qw-card" id="ict-quote-wizard">
+        <div class="qw-top">
+          <span class="mono qw-kicker">ONE QUESTION AT A TIME &middot; 10-SEC QUOTE</span>
+          <span class="mono qw-step-pill" id="qw-step-pill">Step 1 of 3</span>
         </div>
 
-        <form id="contact-form" class="cform">
-          <input type="hidden" id="inq-type" value="IT Solutions" />
+        <div class="qw-progress-track" aria-hidden="true">
+          <div class="qw-progress-fill" id="qw-progress-fill" style="width: 33%;"></div>
+        </div>
+
+        <!-- STEP 1: Select ICT Topic -->
+        <div class="qw-pane is-active" data-qw-step="1">
+          <h2 class="qw-q">What IT solution do you need?</h2>
+          <p class="qw-sub">Tap an option below to start your custom UAE B2B inquiry.</p>
+
+          <div class="qw-grid-2">
+            <button type="button" class="qw-opt" data-qw-topic="Enterprise IT & Networking">
+              <strong>Enterprise IT &amp; Networking</strong>
+              <span>Cisco, Fortinet NGFW, Wi-Fi 7, Cabling &amp; Boardroom AV</span>
+            </button>
+
+            <button type="button" class="qw-opt" data-qw-topic="Industrial & AI Distribution">
+              <strong>Industrial &amp; AI Distribution</strong>
+              <span>Caltor, Zilk, ORing Switches, Bivocom 5G &amp; NPCOM Optics</span>
+            </button>
+
+            <button type="button" class="qw-opt" data-qw-topic="Managed IT AMC & Outsourcing">
+              <strong>Managed IT AMC &amp; Outsourcing</strong>
+              <span>24/7 SLA Support, Resident L1&ndash;L3 Engineers &amp; NOC</span>
+            </button>
+
+            <button type="button" class="qw-opt" data-qw-topic="Microsoft 365, Cloud & Security">
+              <strong>Microsoft 365, Cloud &amp; Security</strong>
+              <span>M365 Licensing, Azure, Defender XDR, VAPT &amp; Copilot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Select Project Scale & Emirate Tier -->
+        <div class="qw-pane" data-qw-step="2" hidden>
+          <h2 class="qw-q">What project scale are you planning?</h2>
+          <p class="qw-sub">From single Dubai office setups to nationwide 7-Emirates enterprise tenders.</p>
+
+          <div class="qw-stack">
+            <button type="button" class="qw-opt" data-qw-scale="SME / Single Office (1–30 Users)">
+              <strong>SME / Single Office (1&ndash;30 Users)</strong>
+              <span>Fast Dubai or UAE Free Zone rollout, cabling, Wi-Fi &amp; IT support</span>
+            </button>
+
+            <button type="button" class="qw-opt" data-qw-scale="Mid-Market / Multi-Site (30–150 Users)">
+              <strong>Mid-Market / Multi-Site (30&ndash;150 Users)</strong>
+              <span>Enterprise firewall, Microsoft 365, meeting rooms &amp; annual IT AMC</span>
+            </button>
+
+            <button type="button" class="qw-opt" data-qw-scale="Enterprise / Industrial Tender (150+ / BOQ)">
+              <strong>Enterprise / Industrial Tender (150+ / BOQ)</strong>
+              <span>Multi-brand hardware BOQ, oil &amp; gas OT rings &amp; nationwide UAE SLA</span>
+            </button>
+          </div>
+
+          <div class="qw-nav-row">
+            <button type="button" class="qw-back" id="qw-back-1">&larr; Change topic</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Contact Details -->
+        <form class="qw-pane" data-qw-step="3" id="qw-form" hidden>
+          <div class="qw-summary-chip mono" id="qw-summary-chip">
+            Enterprise IT &amp; Networking &middot; SME / Single Office
+          </div>
+          <h2 class="qw-q">Almost done! Where should we send your quote?</h2>
+
           <div class="cf-row">
             <div class="field">
-              <label for="c-name">Full Name *</label>
-              <input id="c-name" type="text" class="input" placeholder="e.g. Tariq Al Mansoor" required />
+              <label for="qw-name">Your Name *</label>
+              <input id="qw-name" type="text" class="input" placeholder="Full name" required />
             </div>
             <div class="field">
-              <label for="c-company">Company / Organization</label>
-              <input id="c-company" type="text" class="input" placeholder="Company name" />
+              <label for="qw-phone">WhatsApp Number *</label>
+              <input id="qw-phone" type="tel" class="input mono" placeholder="+971 50 000 0000" required />
             </div>
           </div>
 
           <div class="cf-row">
             <div class="field">
-              <label for="c-email">Business Email *</label>
-              <input id="c-email" type="email" class="input" placeholder="you@company.ae" required />
+              <label for="qw-email">Work Email *</label>
+              <input id="qw-email" type="email" class="input" placeholder="you@company.ae" required />
             </div>
             <div class="field">
-              <label for="c-phone">Phone / WhatsApp *</label>
-              <input id="c-phone" type="tel" class="input mono" placeholder="+971 50 ..." required />
+              <label for="qw-emirate">Emirate / Company</label>
+              <input id="qw-emirate" type="text" class="input" placeholder="e.g. Dubai · Company LLC" />
             </div>
           </div>
 
           <div class="field">
-            <label for="c-message">Project Scope, SKU List, or Inquiry *</label>
-            <textarea id="c-message" class="textarea" rows="6" placeholder="Describe your requirements, quantities, or testing center inquiry..." required></textarea>
+            <label for="qw-notes">Model Numbers or Brief Notes (Optional)</label>
+            <textarea id="qw-notes" class="textarea" rows="3" placeholder="e.g. ORing IGS-9812GP qty 12, M365 80 seats, or 24/7 AMC..."></textarea>
           </div>
 
-          <div id="rfq-attach-note" class="rfq-attach mono" hidden></div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
-            <button type="submit" class="btn primary lg">Prepare Inquiry &amp; Email Brief</button>
-            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener" class="btn secondary lg">WhatsApp Direct &nearr;</a>
+          <div class="qw-nav-row qw-submit-row">
+            <button type="button" class="qw-back" id="qw-back-2">&larr; Back</button>
+            <button type="submit" class="btn primary lg" id="qw-submit-btn">Get My Custom Quote &rarr;</button>
           </div>
-          <div id="c-status" class="c-status mono" hidden></div>
         </form>
+
+        <!-- STEP 4: Completed Confirmation -->
+        <div class="qw-pane qw-done-pane" data-qw-step="4" hidden>
+          <div class="qw-check-ring" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 14.5l5 5L21.5 9.5" />
+            </svg>
+          </div>
+          <h2 class="qw-done-title">Quote Request Ready!</h2>
+          <p class="qw-done-text">
+            Thank you! Your custom brief is formatted for our Dubai Business Bay engineering team (<strong>{COMPANY.salesEmail}</strong>). Want an instant reply?
+          </p>
+
+          <div class="qw-done-actions">
+            <a href={COMPANY.whatsappHref} target="_blank" rel="noopener" class="btn primary lg" id="qw-wa-btn">
+              Send Details on WhatsApp Now &rarr;
+            </a>
+            <a href={COMPANY.salesEmailHref} class="btn secondary lg" id="qw-mail-btn">
+              Open Email Brief
+            </a>
+            <button type="button" class="btn secondary lg" id="qw-restart-btn">
+              Start Another Quote
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Right 5fr: Dark Hotline Console + Vector Business Bay Map Card -->
@@ -88,9 +172,9 @@ import { COMPANY } from '../../data/company';
               <span class="mono">WHATSAPP</span>
               <strong>{COMPANY.whatsapp}</strong>
             </a>
-            <a href={COMPANY.emailHref} class="hc-item">
-              <span class="mono">PUBLIC EMAIL</span>
-              <strong>{COMPANY.email}</strong>
+            <a href={COMPANY.salesEmailHref} class="hc-item">
+              <span class="mono">SALES &amp; QUOTATIONS</span>
+              <strong>{COMPANY.salesEmail}</strong>
             </a>
             <div class="hc-item static">
               <span class="mono">FAX &amp; HOURS</span>
@@ -102,14 +186,12 @@ import { COMPANY } from '../../data/company';
 
         <div class="map-card">
           <div class="mono map-bar">
-            <span>BUSINESS BAY · DUBAI, UAE</span>
-            <span>25.1846°N, 55.2644°E</span>
+            <span>BUSINESS BAY &middot; DUBAI, UAE</span>
+            <span>25.1846&deg;N, 55.2644&deg;E</span>
           </div>
           <svg viewBox="0 0 420 190" class="map-svg" aria-label="Business Bay Dubai Vector Map">
             <rect width="420" height="190" fill="#F2F2E0" />
-            <!-- Dubai Canal stylized curve -->
             <path d="M0 150 Q120 128 210 152 T420 138" fill="none" stroke="#B7D2D6" stroke-width="16" />
-            <!-- Street grid -->
             <g stroke="#D9D9C2" stroke-width="2">
               <line x1="0" y1="60" x2="420" y2="60" />
               <line x1="0" y1="108" x2="420" y2="108" />
@@ -117,15 +199,13 @@ import { COMPANY } from '../../data/company';
               <line x1="210" y1="0" x2="210" y2="190" />
               <line x1="330" y1="0" x2="330" y2="190" />
             </g>
-            <!-- Al Asayel St -->
-            <line x1="0" y1="84" x2="420" y2="84" stroke="#FFFFFF" stroke-width="8" />
+            <line x1="0" y1="84" x2="420" y2="84" stroke="#FFFFF5" stroke-width="8" />
             <text x="16" y="76" fill="#595950" font-family="IBM Plex Mono, monospace" font-size="9">AL ASAYEL ST</text>
-            <!-- Sobha Ivory 1 Pin -->
             <circle cx="230" cy="84" r="18" fill="rgba(158,19,50,0.18)" />
-            <circle cx="230" cy="84" r="7" fill="#9E1332" stroke="#FFFFFF" stroke-width="2" />
+            <circle cx="230" cy="84" r="7" fill="#9E1332" stroke="#FFFFF5" stroke-width="2" />
             <rect x="246" y="34" width="150" height="40" rx="5" fill="#111110" />
             <text x="256" y="51" fill="#FF4D73" font-family="IBM Plex Mono, monospace" font-size="9">SOBHA IVORY 1</text>
-            <text x="256" y="65" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700">Office 206 · ICT Intl.</text>
+            <text x="256" y="65" fill="#FFFFEB" font-family="Archivo, sans-serif" font-size="10.5" font-weight="700">Office 206 &middot; ICT Intl.</text>
           </svg>
           <div class="map-foot">
             <span class="muted-sm">{COMPANY.fullAddress}</span>
@@ -152,7 +232,7 @@ import { COMPANY } from '../../data/company';
         <div class="dept-4">
           <div class="card">
             <span class="mono dept-tag">DEPT 01</span>
-            <h3>Hardware &amp; RFQ Desk</h3>
+            <h3>Hardware &amp; Distribution</h3>
             <p class="muted-sm">Caltor, Zilk, ORing, Bivocom, NPCOM tender pricing, BOM sizing &amp; UAE delivery timelines.</p>
             <span class="mono dept-sla">Target reply: Same business day</span>
           </div>
@@ -182,7 +262,7 @@ import { COMPANY } from '../../data/company';
           <div class="eyebrow">Getting to Sobha Ivory 1</div>
           <h3 style="font-size:20px;font-weight:800;margin-bottom:10px;">Business Bay Arrival &amp; Access Guide</h3>
           <ul style="padding-left:18px;display:grid;gap:8px;font-size:14px;color:var(--color-text-secondary);">
-            <li><strong>Building:</strong> Sobha Ivory 1, Al Asayel Street, Business Bay — Office 206.</li>
+            <li><strong>Building:</strong> Sobha Ivory 1, Al Asayel Street, Business Bay &mdash; Office 206.</li>
             <li><strong>By Metro &amp; Taxi:</strong> Short taxi ride from Business Bay Metro Station (Red Line) via Al Asayel St.</li>
             <li><strong>By Car:</strong> Direct access from Al Khail Road &amp; Sheikh Zayed Road; visitor parking available nearby.</li>
             <li><strong>Social Channels:</strong> <a href={COMPANY.linkedinHref} target="_blank" rel="noopener" style="color:var(--color-brand);font-weight:600;">LinkedIn</a> &amp; <a href={COMPANY.facebookHref} target="_blank" rel="noopener" style="color:var(--color-brand);font-weight:600;">Facebook</a>.</li>
@@ -194,7 +274,7 @@ import { COMPANY } from '../../data/company';
           <div style="display:grid;gap:12px;font-size:14px;">
             <div>
               <strong>Do you serve clients outside Dubai?</strong>
-              <p class="muted-sm">Yes — we deliver hardware, solutions, and on-site engineering across Abu Dhabi, Sharjah, Northern Emirates &amp; GCC.</p>
+              <p class="muted-sm">Yes &mdash; we deliver hardware, solutions, and on-site engineering across Abu Dhabi, Sharjah, Northern Emirates &amp; GCC.</p>
             </div>
             <div>
               <strong>Can I visit without an appointment for IT consulting?</strong>
@@ -202,7 +282,7 @@ import { COMPANY } from '../../data/company';
             </div>
             <div>
               <strong>Do you book exams by phone?</strong>
-              <p class="muted-sm">No — exams must be booked directly on <a href="/testing-center/" style="color:var(--color-brand);font-weight:600;">Pearson VUE, PSI, Meazure, or ICAI portals</a>.</p>
+              <p class="muted-sm">No &mdash; exams must be booked directly on <a href="/testing-center/" style="color:var(--color-brand);font-weight:600;">Pearson VUE, PSI, Meazure, or ICAI portals</a>.</p>
             </div>
           </div>
         </div>
@@ -254,55 +334,186 @@ import { COMPANY } from '../../data/company';
 
   .dispatch-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: 22px;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.88fr);
+    gap: 24px;
+    align-items: start;
   }
 
-  @media (max-width: 940px) {
+  @media (max-width: 960px) {
     .dispatch-grid {
       grid-template-columns: 1fr;
     }
   }
 
-  .contact-form-card {
-    padding: 0;
+  /* ==========================================================================
+     3-STEP 10-SEC INTERACTIVE QUOTE WIZARD (ICT Branded)
+     ========================================================================== */
+  .qw-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 18px;
+    padding: clamp(22px, 3vw, 34px);
+    box-shadow:
+      0 18px 46px rgba(17, 17, 16, 0.065),
+      0 2px 8px rgba(17, 17, 16, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .qw-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .qw-kicker {
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  .qw-step-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-text);
+  }
+
+  .qw-step-pill.is-done {
+    background: #E8F6EA;
+    border-color: rgba(46, 158, 54, 0.4);
+    color: #166B1C;
+  }
+
+  .qw-progress-track {
+    width: 100%;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--color-line);
     overflow: hidden;
   }
 
-  .ctabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-bg);
+  .qw-progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #7B0C25 0%, #9E1332 55%, #2E9E36 100%);
+    transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  @media (max-width: 600px) {
-    .ctabs {
-      grid-template-columns: repeat(2, 1fr);
+  .qw-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 6px;
+    animation: qwFadeIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .qw-pane[hidden] {
+    display: none;
+  }
+
+  @keyframes qwFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .qw-q {
+    font-family: var(--font-sans);
+    font-size: clamp(23px, 2.5vw, 31px);
+    font-weight: 800;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
+    color: var(--dark-bg);
+  }
+
+  .qw-sub {
+    font-size: 14.5px;
+    color: var(--color-text-secondary);
+    margin-top: -8px;
+  }
+
+  .qw-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 620px) {
+    .qw-grid-2 {
+      grid-template-columns: 1fr;
     }
   }
 
-  .cbtn {
-    height: 48px;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    background: transparent;
-    color: var(--color-text-secondary);
-    font-weight: 700;
-    font-size: 13px;
+  .qw-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .qw-opt {
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: 13px;
+    border: 1.5px solid var(--color-line-strong);
+    background: var(--color-bg);
+    color: var(--color-text);
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition:
+      border-color 180ms var(--ease),
+      background-color 180ms var(--ease),
+      transform 180ms var(--ease),
+      box-shadow 180ms var(--ease);
   }
 
-  .cbtn.active {
+  .qw-opt:hover,
+  .qw-opt.is-selected {
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(158, 19, 50, 0.11);
+  }
+
+  .qw-opt strong {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--dark-bg);
+    line-height: 1.25;
+  }
+
+  .qw-opt:hover strong,
+  .qw-opt.is-selected strong {
     color: var(--color-brand);
-    background: var(--color-surface);
-    border-bottom-color: var(--color-brand);
   }
 
-  .cform {
-    padding: 24px;
-    display: grid;
-    gap: 16px;
+  .qw-opt span {
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+  }
+
+  .qw-summary-chip {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--color-brand-soft);
+    border: 1px solid rgba(158, 19, 50, 0.25);
+    color: var(--color-brand);
+    font-size: 11.5px;
+    font-weight: 600;
   }
 
   .cf-row {
@@ -317,20 +528,77 @@ import { COMPANY } from '../../data/company';
     }
   }
 
-  .rfq-attach {
-    padding: 10px 12px;
-    border: 1px solid var(--color-brand);
-    border-radius: var(--radius-sm);
-    background: var(--color-brand-soft);
+  .qw-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .qw-back {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 4px;
+    min-height: 44px;
+    transition: color 160ms var(--ease);
+  }
+
+  .qw-back:hover {
     color: var(--color-brand);
-    font-size: 12px;
   }
 
-  .c-status {
-    font-size: 12.5px;
-    color: var(--color-success);
+  /* Step 4 Completed State */
+  .qw-done-pane {
+    align-items: center;
+    text-align: center;
+    padding-block: 24px 12px;
   }
 
+  .qw-check-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 99px;
+    background: #E8F6EA;
+    border: 2px solid #2E9E36;
+    color: #166B1C;
+    display: grid;
+    place-items: center;
+  }
+
+  .qw-check-ring svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .qw-done-title {
+    font-size: clamp(26px, 2.8vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--dark-bg);
+  }
+
+  .qw-done-text {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    max-width: 48ch;
+    line-height: 1.55;
+  }
+
+  .qw-done-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  /* Right Column: Hotline Console & Map */
   .hotline-console {
     background: var(--dark-bg);
     color: var(--dark-text);
@@ -403,13 +671,13 @@ import { COMPANY } from '../../data/company';
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-md);
     overflow: hidden;
-    background: var(--color-surface);
+    background: var(--color-logo-box);
   }
 
   .map-bar {
     padding: 9px 14px;
     border-bottom: 1px solid var(--color-line);
-    background: var(--color-surface-subtle);
+    background: var(--color-surface);
     display: flex;
     justify-content: space-between;
     font-size: 10px;
@@ -451,29 +719,23 @@ import { COMPANY } from '../../data/company';
     }
   }
 
-  .dept-4 .card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
   .dept-tag {
-    font-size: 10.5px;
-    color: var(--color-brand);
+    font-size: 10px;
     letter-spacing: 0.08em;
+    color: var(--color-brand);
   }
 
   .dept-4 h3 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
+    margin: 6px 0 6px;
   }
 
   .dept-sla {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--color-line);
+    display: block;
+    margin-top: 10px;
     font-size: 11px;
-    color: var(--color-success);
+    color: var(--color-text-muted);
   }
 
   .arrival-grid {
@@ -490,64 +752,107 @@ import { COMPANY } from '../../data/company';
 </style>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-inq]');
-  const typeInput = document.getElementById('inq-type') as HTMLInputElement | null;
-  const msgEl = document.getElementById('c-message') as HTMLTextAreaElement | null;
-  const rfqNote = document.getElementById('rfq-attach-note');
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  const statusEl = document.getElementById('c-status');
+  const wizard = document.getElementById('ict-quote-wizard');
+  if (wizard) {
+    const panes = Array.from(wizard.querySelectorAll<HTMLElement>('[data-qw-step]'));
+    const pill = document.getElementById('qw-step-pill');
+    const fill = document.getElementById('qw-progress-fill');
+    const summaryChip = document.getElementById('qw-summary-chip');
+    const form = document.getElementById('qw-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('qw-submit-btn') as HTMLButtonElement | null;
+    const waBtn = document.getElementById('qw-wa-btn') as HTMLAnchorElement | null;
+    const mailBtn = document.getElementById('qw-mail-btn') as HTMLAnchorElement | null;
 
-  const labelMap: Record<string, string> = {
-    solutions: 'IT Solutions',
-    rfq: 'Hardware RFQ',
-    testing: 'Testing Center',
-    partners: 'Partnerships',
-  };
+    let selectedTopic = 'Enterprise IT & Networking';
+    let selectedScale = 'SME / Single Office (1–30 Users)';
 
-  const setTab = (key: string) => {
-    tabs.forEach((t) => t.classList.toggle('active', t.dataset.inq === key));
-    if (typeInput) typeInput.value = labelMap[key] || 'IT Solutions';
-  };
-
-  tabs.forEach((t) => t.addEventListener('click', () => setTab(t.dataset.inq || 'solutions')));
-
-  const urlTab = new URLSearchParams(window.location.search).get('tab');
-  if (urlTab && labelMap[urlTab]) setTab(urlTab);
-
-  const loadCartNote = () => {
-    try {
-      const items = JSON.parse(localStorage.getItem('ict_rfq_cart') || '[]');
-      if (Array.isArray(items) && items.length > 0 && rfqNote) {
-        rfqNote.textContent = `Attached ${items.length} item(s) from your RFQ Cart.`;
-        rfqNote.hidden = false;
-        if (msgEl && !msgEl.value.trim()) {
-          msgEl.value =
-            'Consolidated RFQ Items:\n' +
-            items.map((i: any) => `- ${i.sku} | ${i.name} (${i.brand}) × ${i.qty}`).join('\n');
-        }
+    const goStep = (n: number) => {
+      panes.forEach((p) => {
+        const active = Number(p.dataset.qwStep) === n;
+        p.hidden = !active;
+        p.classList.toggle('is-active', active);
+      });
+      if (pill) {
+        pill.classList.toggle('is-done', n === 4);
+        pill.textContent =
+          n === 1 ? 'Step 1 of 3' :
+          n === 2 ? 'Step 2 of 3' :
+          n === 3 ? 'Almost done!' : 'Completed';
       }
-    } catch {}
-  };
-  loadCartNote();
-  window.addEventListener('ict-rfq-updated', loadCartNote);
+      if (fill) {
+        fill.style.width = n === 1 ? '33%' : n === 2 ? '66%' : '100%';
+      }
+      if (summaryChip) {
+        summaryChip.textContent = `${selectedTopic} · ${selectedScale}`;
+      }
+    };
 
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = (document.getElementById('c-name') as HTMLInputElement).value;
-    const company = (document.getElementById('c-company') as HTMLInputElement).value;
-    const email = (document.getElementById('c-email') as HTMLInputElement).value;
-    const phone = (document.getElementById('c-phone') as HTMLInputElement).value;
-    const type = typeInput?.value || 'Inquiry';
-    const message = msgEl?.value || '';
+    wizard.querySelectorAll<HTMLButtonElement>('[data-qw-topic]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedTopic = btn.dataset.qwTopic || selectedTopic;
+        wizard.querySelectorAll('[data-qw-topic]').forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        window.setTimeout(() => goStep(2), 140);
+      });
+    });
 
-    const subject = encodeURIComponent(`[ICT ${type}] ${company || name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company}\nEmail: ${email}\nPhone: ${phone}\nCategory: ${type}\n\n${message}`
-    );
-    window.location.href = `mailto:contact@ict-international.ae?subject=${subject}&body=${body}`;
-    if (statusEl) {
-      statusEl.textContent = 'Opening your email client with the structured inquiry brief ready to send.';
-      statusEl.hidden = false;
-    }
-  });
+    wizard.querySelectorAll<HTMLButtonElement>('[data-qw-scale]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedScale = btn.dataset.qwScale || selectedScale;
+        wizard.querySelectorAll('[data-qw-scale]').forEach((b) => b.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        window.setTimeout(() => goStep(3), 140);
+      });
+    });
+
+    document.getElementById('qw-back-1')?.addEventListener('click', () => goStep(1));
+    document.getElementById('qw-back-2')?.addEventListener('click', () => goStep(2));
+
+    document.getElementById('qw-restart-btn')?.addEventListener('click', () => {
+      form?.reset();
+      wizard.querySelectorAll('.qw-opt').forEach((b) => b.classList.remove('is-selected'));
+      goStep(1);
+    });
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (document.getElementById('qw-name') as HTMLInputElement).value.trim();
+      const phone = (document.getElementById('qw-phone') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('qw-email') as HTMLInputElement).value.trim();
+      const emirate = (document.getElementById('qw-emirate') as HTMLInputElement).value.trim();
+      const notes = (document.getElementById('qw-notes') as HTMLTextAreaElement).value.trim();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+
+      const bodyLines = [
+        `ICT International UAE Quote Request`,
+        `Topic: ${selectedTopic}`,
+        `Scale: ${selectedScale}`,
+        `Name: ${name}`,
+        `WhatsApp: ${phone}`,
+        `Email: ${email}`,
+        emirate ? `Emirate / Company: ${emirate}` : '',
+        notes ? `Notes: ${notes}` : '',
+      ].filter(Boolean);
+      const summaryText = bodyLines.join('\n');
+
+      if (waBtn) {
+        waBtn.href = `https://wa.me/971521246594?text=${encodeURIComponent(summaryText)}`;
+      }
+      if (mailBtn) {
+        mailBtn.href = `mailto:sales@ict-international.ae?subject=${encodeURIComponent(`[UAE Quote] ${selectedTopic} — ${name}`)}&body=${encodeURIComponent(summaryText)}`;
+      }
+
+      window.setTimeout(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Get My Custom Quote →';
+        }
+        goStep(4);
+      }, 420);
+    });
+  }
 </script>

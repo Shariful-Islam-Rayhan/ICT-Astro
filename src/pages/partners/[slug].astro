@@ -72,16 +72,9 @@ const seoDescription = baseDesc.length <= 155 ? baseDesc : `${partner.name} supp
         <p class="muted vd-overview">{partner.overview}</p>
 
         <div class="vd-ctas">
-          <button
-            type="button"
-            class="btn primary lg"
-            data-add-rfq
-            data-sku={`PARTNER-${partner.slug.toUpperCase()}`}
-            data-name={`${partner.name} — Hardware / Licensing Quote`}
-            data-brand={partner.name}
-          >
-            + Request {partner.name} Quote
-          </button>
+          <a href="/contact/" class="btn primary lg">
+            Request {partner.name} Quote &rarr;
+          </a>
           <a href={`mailto:${COMPANY.salesEmail}?subject=${encodeURIComponent(`${partner.name} UAE Quotation Request`)}`} class="btn secondary lg">
             Email Sales Desk
           </a>
@@ -129,7 +122,7 @@ const seoDescription = baseDesc.length <= 155 ? baseDesc : `${partner.name} supp
           <h2 class="h2-section">{partner.name} Portfolio We Supply</h2>
         </div>
         <p class="lead">
-          Add any {partner.name} product family or licensing tier straight to your consolidated UAE RFQ cart for tender pricing and availability.
+          Request UAE tender pricing, stock availability, and certified engineering for any {partner.name} product family or licensing tier.
         </p>
       </div>
 
@@ -140,16 +133,9 @@ const seoDescription = baseDesc.length <= 155 ? baseDesc : `${partner.name} supp
             <h3>{item.name}</h3>
             <p class="muted-sm">{item.detail}</p>
             <div style="margin-top:auto;padding-top:10px;">
-              <button
-                type="button"
-                class="btn secondary sm"
-                data-add-rfq
-                data-sku={item.code}
-                data-name={`${partner.name} — ${item.name}`}
-                data-brand={partner.name}
-              >
-                + Add to RFQ
-              </button>
+              <a href="/contact/" class="btn secondary sm">
+                Request Quote &rarr;
+              </a>
             </div>
           </article>
         ))}

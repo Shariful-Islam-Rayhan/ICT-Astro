@@ -63,16 +63,9 @@ const seoDescription = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 152).r
         <p class="lead msp-overview">{pillar.overview}</p>
 
         <div class="msp-ctas">
-          <button
-            type="button"
-            class="btn primary lg"
-            data-add-rfq
-            data-sku={pillar.code}
-            data-name={`Microsoft — ${pillar.title}`}
-            data-brand="Microsoft"
-          >
-            + Add {pillar.code} to RFQ
-          </button>
+          <a href="/contact/" class="btn primary lg">
+            Request {pillar.code} Quote &rarr;
+          </a>
           <a
             href={`mailto:${COMPANY.salesEmail}?subject=${encodeURIComponent(`${pillar.title} (${pillar.code}) — UAE Quotation`)}`}
             class="btn secondary lg"
@@ -114,7 +107,7 @@ const seoDescription = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 152).r
           <div class="eyebrow">Scope &amp; Deliverables</div>
           <h2 class="h2-section">What ICT International Delivers</h2>
         </div>
-        <p class="lead">Add individual engineering modules straight to your RFQ Cart or request a consolidated tenant rollout proposal.</p>
+        <p class="lead">Request individual engineering modules or a consolidated Microsoft tenant rollout proposal from our Dubai team.</p>
       </div>
 
       <div class="msp-deliv-grid">
@@ -124,16 +117,9 @@ const seoDescription = rawDesc.length <= 155 ? rawDesc : rawDesc.slice(0, 152).r
             <h3>{d.title}</h3>
             <p class="muted-sm">{d.detail}</p>
             <div style="margin-top:auto;padding-top:10px;">
-              <button
-                type="button"
-                class="btn secondary sm"
-                data-add-rfq
-                data-sku={d.sku}
-                data-name={`${pillar.title} — ${d.title}`}
-                data-brand="Microsoft"
-              >
-                + Add to RFQ
-              </button>
+              <a href="/contact/" class="btn secondary sm">
+                Request Quote &rarr;
+              </a>
             </div>
           </article>
         ))}

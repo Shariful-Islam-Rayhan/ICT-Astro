@@ -68,16 +68,9 @@ const lanes = [
                   <span class="tag">{srv.sla}</span>
                   <span class="mono lr-scope">{srv.scope}</span>
                 </div>
-                <button
-                  type="button"
-                  class="btn secondary sm"
-                  data-add-rfq
-                  data-sku={`SRV-${srv.index}`}
-                  data-name={srv.title}
-                  data-brand="ICT Services"
-                >
-                  + RFQ
-                </button>
+                <a href="/contact/" class="btn secondary sm">
+                  Quote &rarr;
+                </a>
               </div>
             ))}
           </div>
