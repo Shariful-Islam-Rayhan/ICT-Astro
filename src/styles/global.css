@@ -60,12 +60,25 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-size: 16.5px;
+  line-height: 1.62;
   font-feature-settings: "ss01", "cv05";
   -webkit-font-smoothing: antialiased;
   max-width: 100%;
   overflow-x: clip;
+}
+
+/* Tactile Fine-Art Paper Grain Texture Overlay across all pages (meraia.it feel) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.042;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
 }
 
 #main-content {
@@ -251,15 +264,15 @@ figure {
   color: var(--dark-text-secondary);
 }
 
-/* ---------- Buttons (Exact ict-design 2.0 32/40/48px geometry) ---------- */
+/* ---------- Pill Buttons (Charcoal Slate #1B2026 & Paper Outline style) ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: var(--radius-sm);
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 14.5px;
   line-height: 1;
@@ -270,51 +283,55 @@ figure {
     background-color var(--t-micro) var(--ease),
     border-color var(--t-micro) var(--ease),
     color var(--t-micro) var(--ease),
-    transform var(--t-micro) var(--ease);
+    transform var(--t-micro) var(--ease),
+    box-shadow var(--t-micro) var(--ease);
 }
 
 .btn.sm {
-  height: 32px;
-  padding: 0 12px;
+  height: 34px;
+  padding: 0 15px;
   font-size: 13px;
 }
 
 .btn.lg {
   height: 48px;
-  padding: 0 22px;
-  font-size: 15.5px;
+  padding: 0 26px;
+  font-size: 15px;
 }
 
 .btn.primary {
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
-  box-shadow: 0 2px 10px var(--btn-glow);
+  box-shadow: 0 4px 14px var(--btn-glow);
 }
 
 .btn.primary:hover {
   background: var(--btn-primary-hover);
-  box-shadow: 0 4px 16px var(--btn-glow);
+  box-shadow: 0 8px 22px rgba(200, 30, 53, 0.24);
+  transform: translateY(-1px);
 }
 
 .dark .btn.primary {
-  background: var(--dark-accent);
-  color: var(--dark-bg);
+  background: #F6F1EA;
+  color: #181E24;
   box-shadow: none;
 }
 
 .dark .btn.primary:hover {
-  opacity: 0.92;
+  background: #C81E35;
+  color: #F6F1EA;
 }
 
 .btn.secondary {
-  background: var(--color-surface);
-  color: var(--color-text);
+  background: var(--color-logo-box);
   border-color: var(--color-line-strong);
+  color: var(--color-text);
 }
 
 .btn.secondary:hover {
-  border-color: var(--color-brand);
-  color: var(--color-brand);
+  border-color: var(--color-text);
+  background: var(--color-surface);
+  transform: translateY(-1px);
 }
 
 .dark .btn.secondary {

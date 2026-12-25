@@ -1,0 +1,319 @@
+---
+// Homepage-only: Fast ICT liquid-fill intro ("ICT" -> "Welcome To ICT International")
+// + Left-side glowing bidirectional vertical scroll-progress beam (meraia.it style).
+---
+
+<!-- Fast Cinematic Intro Preloader (~1.35s total, skips on prefers-reduced-motion) -->
+<div class="ict-intro" id="ict-intro" aria-hidden="true">
+  <div class="ii-corners mono">
+    <span class="ii-c tl">ICT INTERNATIONAL</span>
+    <span class="ii-c tr">BUSINESS BAY &middot; DUBAI</span>
+    <span class="ii-c bl">ESTABLISHED 2017</span>
+    <span class="ii-c br">UAE ENTERPRISE IT &middot; DISTRIBUTION</span>
+  </div>
+
+  <!-- Stage 1: Giant "ICT" Liquid-Fill Load -->
+  <div class="ii-stage-load" id="ii-stage-load">
+    <div class="ii-ict-wrap">
+      <div class="ii-ict-outline">ICT</div>
+      <div class="ii-ict-fill" id="ii-ict-fill">ICT</div>
+    </div>
+    <div class="ii-pct mono" id="ii-pct">00%</div>
+  </div>
+
+  <!-- Stage 2: Diagonal Slash + "Welcome To ICT International" -->
+  <div class="ii-stage-welcome" id="ii-stage-welcome">
+    <div class="ii-slash" aria-hidden="true"></div>
+    <div class="ii-welcome-text">
+      <span class="ii-wt-sub mono">WELCOME TO</span>
+      <strong>ICT International</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Homepage-Only Left-Side Glowing Vertical Scroll-Progress Line -->
+<div class="home-scroll-rail" id="home-scroll-rail" aria-hidden="true">
+  <div class="hsr-track">
+    <div class="hsr-beam" id="hsr-beam">
+      <span class="hsr-tip"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ==========================================================================
+     FAST CINEMATIC INTRO PRELOADER (ICT Fill -> Diagonal Slash -> Welcome)
+     ========================================================================== */
+  .ict-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: #181E24;
+    color: #F6F1EA;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), visibility 380ms;
+  }
+
+  .ict-intro.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ii-corners {
+    position: absolute;
+    inset: clamp(18px, 2.5vw, 32px);
+    pointer-events: none;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: rgba(246, 241, 234, 0.62);
+  }
+
+  .ii-c {
+    position: absolute;
+  }
+  .ii-c.tl { top: 0; left: 0; }
+  .ii-c.tr { top: 0; right: 0; }
+  .ii-c.bl { bottom: 0; left: 0; }
+  .ii-c.br { bottom: 0; right: 0; }
+
+  .ii-stage-load {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: opacity 220ms ease, transform 240ms ease;
+  }
+
+  .ict-intro.is-phase-2 .ii-stage-load {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  .ii-ict-wrap {
+    position: relative;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(110px, 22vw, 250px);
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .ii-ict-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(232, 122, 93, 0.72);
+  }
+
+  .ii-ict-fill {
+    position: absolute;
+    inset: 0;
+    color: #F6F1EA;
+    clip-path: inset(100% 0 0 0);
+    will-change: clip-path;
+  }
+
+  .ii-pct {
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 600;
+    color: #F27D26;
+    margin-top: 10px;
+    min-width: 54px;
+  }
+
+  /* Stage 2: Diagonal Orange Slash + "Welcome To ICT International" */
+  .ii-stage-welcome {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .ict-intro.is-phase-2 .ii-stage-welcome {
+    opacity: 1;
+  }
+
+  .ii-slash {
+    position: absolute;
+    width: 14px;
+    height: 150vh;
+    background: linear-gradient(180deg, #F27D26 0%, #FF9B4A 50%, #C81E35 100%);
+    box-shadow: 0 0 40px rgba(242, 125, 38, 0.55);
+    transform: rotate(17deg) scaleY(0);
+    transform-origin: center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+    opacity: 0.25;
+  }
+
+  .ict-intro.is-phase-2 .ii-slash {
+    transform: rotate(17deg) scaleY(1);
+  }
+
+  .ii-welcome-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-inline: 24px;
+    transform: translateY(14px) scale(0.96);
+    opacity: 0;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 40ms, opacity 260ms ease 40ms;
+  }
+
+  .ict-intro.is-phase-2 .ii-welcome-text {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .ii-wt-sub {
+    display: block;
+    font-size: clamp(12px, 1.4vw, 15px);
+    letter-spacing: 0.26em;
+    color: #F2A65A;
+    margin-bottom: 10px;
+  }
+
+  .ii-welcome-text strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: clamp(32px, 5.4vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    color: #F6F1EA;
+  }
+
+  /* ==========================================================================
+     HOMEPAGE-ONLY LEFT GLOWING VERTICAL SCROLL LINE (Bidirectional Down & Up)
+     ========================================================================== */
+  .home-scroll-rail {
+    position: fixed;
+    left: 14px;
+    top: 86px;
+    bottom: 86px;
+    width: 10px;
+    z-index: 44;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hsr-track {
+    position: relative;
+    width: 6px;
+    height: 100%;
+    border-radius: 99px;
+    background: rgba(206, 195, 179, 0.22);
+  }
+
+  .hsr-beam {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0%;
+    border-radius: 99px;
+    background: linear-gradient(
+      90deg,
+      rgba(242, 166, 90, 0.95) 0%,
+      rgba(255, 240, 224, 0.95) 50%,
+      rgba(242, 166, 90, 0.95) 100%
+    );
+    box-shadow:
+      0 0 12px rgba(242, 154, 74, 0.65),
+      0 0 24px rgba(242, 154, 74, 0.35);
+    will-change: height;
+  }
+
+  .hsr-tip {
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    transform: translateX(-50%);
+    background: #FFF6EB;
+    border: 2px solid #F29A4A;
+    box-shadow: 0 0 14px rgba(242, 154, 74, 0.95);
+  }
+
+  @media (max-width: 1080px) {
+    .home-scroll-rail {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ii-c.tr,
+    .ii-c.br {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ict-intro {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const intro = document.getElementById('ict-intro');
+  const fillEl = document.getElementById('ii-ict-fill');
+  const pctEl = document.getElementById('ii-pct');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (intro && !reduced) {
+    const start = performance.now();
+    const fillDur = 680; // Snappy 0.68s ICT fill (never slow!)
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / fillDur);
+      const eased = 1 - Math.pow(1 - t, 2.2);
+      const pct = Math.round(eased * 100);
+
+      if (fillEl) fillEl.style.clipPath = `inset(${(100 - pct).toFixed(1)}% 0 0 0)`;
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+
+      if (t < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        // Phase 2: Diagonal slash + "Welcome To ICT International"
+        intro.classList.add('is-phase-2');
+        window.setTimeout(() => {
+          intro.classList.add('is-done');
+          window.setTimeout(() => intro.remove(), 420);
+        }, 560);
+      }
+    };
+    window.requestAnimationFrame(tick);
+  } else if (intro) {
+    intro.remove();
+  }
+
+  // Homepage-Only Bidirectional Left Glowing Scroll Beam
+  const beam = document.getElementById('hsr-beam');
+  if (beam) {
+    let rafId = 0;
+    const updateBeam = () => {
+      rafId = 0;
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, window.scrollY / docH));
+      // Minimum 4% glow visible at top, grows smoothly to 100% down & retracts up
+      const h = 4 + p * 96;
+      beam.style.height = `${h.toFixed(2)}%`;
+    };
+    const sched = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateBeam);
+    };
+    updateBeam();
+    window.addEventListener('scroll', sched, { passive: true });
+    window.addEventListener('resize', sched, { passive: true });
+  }
+</script>
