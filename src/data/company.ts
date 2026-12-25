@@ -66,7 +66,7 @@ export const OUTSOURCING_SPECIALTIES = [
 export const KEY_METRICS = [
   { value: `${YEARS_ACTIVE}+ Yrs`, label: 'Digital Experience', detail: 'Established in Dubai, 2017' },
   { value: '30+', label: 'Technology Partners', detail: 'Microsoft, Fortinet, Cisco, HPE' },
-  { value: '5', label: 'Distribution Brands', detail: 'Caltor, Zilk, ORing, Bivocom, NPCOM' },
+  { value: '6', label: 'Distribution Brands', detail: 'Caltor, Zilk, ORing, Bivocom, NPCOM, Eoptolink' },
   { value: '4', label: 'Exam Portals', detail: 'Pearson VUE, PSI, Meazure, ICAI' },
 ];
 

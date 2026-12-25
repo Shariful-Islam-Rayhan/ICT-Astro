@@ -190,6 +190,38 @@ export const DISTRIBUTION_BRANDS: DistributionBrand[] = [
     ],
     verticals: ['Telecom & ISPs', 'Enterprise Data Centers', 'Campus Fiber Backbones', 'Industrial Ring Networks'],
   },
+  {
+    slug: 'eoptolink',
+    name: 'Eoptolink Technology',
+    shortName: 'Eoptolink',
+    logo: '/assets/brands/eoptolink.webp',
+    officialUrl: 'https://www.eoptolink.com/',
+    domainLabel: 'eoptolink.com',
+    originTag: '400G / 800G / 1.6T Hyperscale & AI Optical Transceivers',
+    summary: 'Vertically integrated 100G, 400G, 800G, and 1.6T OSFP / QSFP-DD optical transceivers, Silicon Photonics, and low-power LPO modules for AI GPU clusters and data centers.',
+    description: 'Eoptolink Technology (SZSE: 300502) is a premier global manufacturer of high-speed optical transceivers serving hyperscale cloud operators, AI/ML GPU clusters, and 5G telecom networks across 60+ countries. Through ICT International, UAE data centers, ISPs, and enterprises gain direct access to 100G–1.6T optics, LPO/LRO low-power modules, and coherent ZR/ZR+ DCI links.',
+    highlights: [
+      '400G, 800G, and next-gen 1.6T OSFP / OSFP-XD / QSFP-DD transceivers for AI clusters',
+      'Linear Pluggable Optics (LPO / LRO) and Silicon Photonics (SiPh) slashing power & latency',
+      '400G ZR / ZR+ coherent optics and 5G / FTTx telecom transport portfolios',
+      'Direct UAE link-budget sizing, switch compatibility validation & rapid project supply',
+    ],
+    categories: [
+      '1.6T OSFP-XD Optical Modules (AI Clusters)',
+      '800G OSFP & QSFP-DD Transceivers (DR8 / 2xFR4)',
+      '400G OSFP / QSFP-DD / QSFP112 Optics',
+      'Linear Pluggable Optics (LPO / LRO)',
+      '400G ZR / ZR+ Coherent DCI Optics',
+      '10G–100G SFP+ / SFP28 / QSFP28 & 5G Telecom',
+    ],
+    skus: [
+      { code: 'EOL-1600G-OSFP', name: '1.6T OSFP-XD 2xDR4 / DR8 Optical Module', category: '1.6T AI Optics', keySpecs: '8× 200G PAM4 · SiPh / EML · AI GPU SuperPODs', rating: '1.6T OSFP-XD', availability: 'Order Based' },
+      { code: 'EOL-800G-DR8', name: '800GBASE-DR8 OSFP / QSFP-DD Transceiver', category: '800G Optics', keySpecs: '8× 100G PAM4 · 500m SMF · Low-Power LPO Option', rating: '800G OSFP', availability: '3–5 Days' },
+      { code: 'EOL-400G-FR4', name: '400GBASE-FR4 QSFP-DD Optical Module', category: '400G DCI', keySpecs: '2km SMF · Duplex LC · Leaf-Spine Cloud Fabric', rating: '400G QSFP-DD', availability: 'UAE Stock' },
+      { code: 'EOL-100G-LR4', name: '100GBASE-LR4 QSFP28 Industrial/Cloud Module', category: '100G QSFP28', keySpecs: '10km SMF · DDM · Multi-Vendor Switch Compatible', rating: '100G QSFP28', availability: 'UAE Stock' },
+    ],
+    verticals: ['AI & GPU Data Centers', 'Hyperscale Cloud & DCI', 'Telecom & 5G Backhaul', 'Enterprise Core Fabrics'],
+  },
 ];
 
 export function getBrandBySlug(slug: string): DistributionBrand | undefined {

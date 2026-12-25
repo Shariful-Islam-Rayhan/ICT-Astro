@@ -1,1216 +1,982 @@
 ---
 import { COMPANY } from '../../data/company';
+import { DISTRIBUTION_BRANDS } from '../../data/distribution';
+import { ALL_PARTNERS } from '../../data/partners';
+import { EXAM_PARTNERS } from '../../data/testingCenter';
+
+const partnerRow1 = ALL_PARTNERS.slice(0, Math.ceil(ALL_PARTNERS.length / 2));
+const partnerRow2 = ALL_PARTNERS.slice(Math.ceil(ALL_PARTNERS.length / 2));
+
+const CAPABILITIES = [
+  { icon: 'net', title: 'Enterprise Networking', sub: 'Cisco · H3C · SD-WAN', href: '/solutions/enterprise-networking-solutions/' },
+  { icon: 'sec', title: 'Cyber Security & SOC', sub: 'Fortinet · EDR · VAPT', href: '/solutions/cyber-security/' },
+  { icon: 'cloud', title: 'Microsoft 365 & Cloud', sub: 'Azure · Copilot · Intune', href: '/partners/microsoft/' },
+  { icon: 'iot', title: 'Industrial IoT & OT', sub: 'ORing · Bivocom 5G', href: '/solutions/industrial-iot/' },
+  { icon: 'av', title: 'Video Conferencing AV', sub: 'Teams & Zoom Rooms', href: '/solutions/video-conferencing-meeting-rooms/' },
+  { icon: 'wifi', title: 'Cabling & Wi-Fi 7', sub: 'Cat6A · OS2 Fiber', href: '/solutions/structured-cabling/' },
+  { icon: 'amc', title: '24/7 IT AMC & SLAs', sub: '1–4 Hr UAE P1 Response', href: '/services/it-amc-custom-sla-dubai/' },
+  { icon: 'team', title: 'IT Outsourcing', sub: 'Resident L1–L3 Team', href: '/services/it-resource-outsourcing-uae/' },
+];
+
+const TABS = [
+  { num: '01', label: 'Distribution' },
+  { num: '02', label: 'Partners' },
+  { num: '03', label: 'Capabilities & Solutions' },
+  { num: '04', label: 'Testing Center' },
+];
 ---
 
-<section class="ict-hero-track" id="ict-hero-track" aria-label="ICT International LLC Hero">
-  <div class="ict-hero-sticky" id="ict-hero-sticky">
-    <div class="container hero-stage-inner">
-      <!-- Stage 0 Eyebrow (visible at scroll 0%, fades out as scroll begins) -->
-      <div class="hero-stage-eyebrow mono" aria-hidden="true">
-        <span class="eyebrow-dots">
-          <i class="dot-burgundy"></i>
-          <i class="dot-green"></i>
-          <i class="dot-ink"></i>
-        </span>
-        <span>BUSINESS BAY, DUBAI &middot; {COMPANY.registeredLabel.toUpperCase()}</span>
+<section class="hds-outer" id="hero-showcase" aria-label="ICT International LLC Flagship Overview">
+  <div class="hds-track" id="hds-track">
+    <div class="hds-shell" id="hds-shell">
+      <div class="hds-head">
+        <div class="mono hds-eyebrow">
+          <i aria-hidden="true"></i>
+          BUSINESS BAY, DUBAI &middot; {COMPANY.registeredLabel.toUpperCase()} &middot; ALL 7 UAE EMIRATES
+        </div>
+        <h1 class="hds-title">
+          Welcome to <span class="hds-green">ICT International</span>
+        </h1>
       </div>
 
-      <!-- Browser / Application Showcase Frame (borders draw progressively on scroll!) -->
-      <div class="hero-browser" id="hero-browser">
-        <!-- Progressive Scroll-Drawn Architectural Border Lines -->
-        <span class="hb-line hb-line-left" aria-hidden="true"></span>
-        <span class="hb-line hb-line-bottom" aria-hidden="true"></span>
-        <span class="hb-line hb-line-right" aria-hidden="true"></span>
-        <span class="hb-line hb-line-top" aria-hidden="true"></span>
+      <div class="hds-stage" id="hds-stage">
+        <!-- TAB 01: DISTRIBUTION (6 Authorized Brands including NEW Eoptolink) -->
+        <article class="hds-card hds-theme-cream" data-hds-card="0">
+          <div class="hc-dist-grid">
+            <div class="hc-col-intro">
+              <span class="mono hc-kicker">01 / 04 &middot; AUTHORIZED UAE DISTRIBUTION</span>
+              <h2>6 Global Hardware &amp; AI Supply Lines</h2>
+              <p>
+                Direct UAE &amp; GCC distribution for enterprise AI, industrial Ethernet, 5G edge gateways, and 1G&ndash;1.6T optical transceivers engineered for extreme GCC environments.
+              </p>
+              <div class="hc-actions">
+                <a href="/distribution/" class="btn primary sm">Distribution Showroom &rarr;</a>
+                <a href="/contact/" class="btn secondary sm">Request UAE Quote</a>
+              </div>
+            </div>
 
-        <!-- macOS-style Browser Chrome -->
-        <div class="browser-chrome">
-          <div class="chrome-dots" aria-hidden="true">
-            <span class="cd cd-1"></span>
-            <span class="cd cd-2"></span>
-            <span class="cd cd-3"></span>
+            <div class="hc-dist-logos">
+              {DISTRIBUTION_BRANDS.map((b, i) => (
+                <a
+                  href={`/distribution/${b.slug}/`}
+                  class="hc-brand-tile"
+                  style={`--float-d: ${i * 0.35}s;`}
+                  title={`${b.name} — ${b.originTag}`}
+                >
+                  <div class="hc-brand-img">
+                    <img src={b.logo} alt={`${b.name} official logo`} loading="eager" />
+                  </div>
+                  <div class="hc-brand-meta">
+                    <strong>{b.shortName}</strong>
+                    <span class="mono">{b.domainLabel} &nearr;</span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
-          <div class="chrome-url mono">
-            <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <rect x="3" y="7" width="10" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <span>ict-international.ae</span>
-          </div>
-          <div class="chrome-status mono">
-            <i aria-hidden="true"></i>
-            <span>UAE LIVE</span>
-          </div>
-          <span class="hb-sep-line" aria-hidden="true"></span>
-        </div>
+        </article>
 
-        <!-- Mini Navigation Bar Inside Browser Frame -->
-        <div class="browser-nav" aria-hidden="true">
-          <div class="bnav-brand">
-            <img src="/assets/brand/ict-icon.svg" alt="" width="22" height="14" aria-hidden="true" />
-            <span>ICT International</span>
-          </div>
-          <div class="bnav-links mono">
-            <span>Distribution</span>
-            <span>Solutions</span>
-            <span>Services</span>
-            <span>Testing Center</span>
-          </div>
-          <div class="bnav-pill">UAE Quote</div>
-        </div>
+        <!-- TAB 02: PARTNERS (35+ Global Partners Animated Dual-Row Showcase) -->
+        <article class="hds-card hds-theme-blush" data-hds-card="1">
+          <div class="hc-partners-wrap">
+            <div class="hc-part-top">
+              <div>
+                <span class="mono hc-kicker">02 / 04 &middot; 35+ GLOBAL TECHNOLOGY PARTNERS</span>
+                <h2>Enterprise Vendor Ecosystems</h2>
+              </div>
+              <div class="hc-actions">
+                <a href="/partners/microsoft/" class="btn primary sm">Microsoft Hub &rarr;</a>
+                <a href="/partners/" class="btn secondary sm">All 35+ Partners</a>
+              </div>
+            </div>
 
-        <!-- Browser Main Canvas -->
-        <div class="browser-canvas">
-          <div class="canvas-top-grid">
-            <!-- Left Column: 3-Line Directional Morphing Giant Headline + SEO Lead + CTAs -->
-            <div class="canvas-left">
-              <div class="hero-headline-mover" id="hero-headline-mover">
-                <h1 class="hero-giant-title">
-                  <span class="hgt-line hgt-l1 hgt-ink-sweep">Welcome</span>
-                  <span class="hgt-line hgt-l2">
-                    <span class="hgt-ink-sweep">To</span> <span class="hgt-brand-green">ICT</span>
-                  </span>
-                  <span class="hgt-line hgt-l3">
-                    <span class="hgt-brand-green">International</span>
-                    <span class="hgt-orbs" aria-hidden="true">
-                      <span class="orb orb-1"></span>
-                      <span class="orb orb-2"></span>
-                      <span class="orb orb-3"></span>
-                    </span>
-                  </span>
-                </h1>
+            <div class="hc-marquee-box">
+              <div class="hc-marquee-row row-left">
+                <div class="hc-marquee-track">
+                  {[...partnerRow1, ...partnerRow1].map((p) => (
+                    <a href={`/partners/${p.slug}/`} class="hc-p-pill" title={`${p.name} — ${p.focus}`}>
+                      <img src={p.logo} alt={`${p.name} logo`} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
-              <div class="canvas-copy-reveal">
-                <p class="canvas-lead">
-                  Recognized among the best IT companies in Dubai &mdash; authorized UAE hardware distribution, 22 enterprise IT &amp; cybersecurity solutions, 24/7 managed AMC, and certified Pearson VUE, PSI, Meazure &amp; ICAI testing from Business Bay.
-                </p>
-                <div class="canvas-ctas">
-                  <a href="/contact/" class="btn primary">Request UAE Quote &rarr;</a>
-                  <a href="/ai-agent/" class="btn secondary">Launch AI Agent</a>
+              <div class="hc-marquee-row row-right">
+                <div class="hc-marquee-track">
+                  {[...partnerRow2, ...partnerRow2].map((p) => (
+                    <a href={`/partners/${p.slug}/`} class="hc-p-pill" title={`${p.name} — ${p.focus}`}>
+                      <img src={p.logo} alt={`${p.name} logo`} loading="lazy" />
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: Animated Royal Burgundy Diagonal-Striped Showcase Panel -->
-            <div class="canvas-right">
-              <div class="burgundy-showcase">
-                <div class="bs-stripes" aria-hidden="true"></div>
-                <div class="bs-glow" aria-hidden="true"></div>
-
-                <div class="bs-top mono">
-                  <span class="bs-tag"><i></i>ICT &middot; UAE ARCHITECTURE</span>
-                  <span class="bs-est">EST. 2017</span>
-                </div>
-
-                <div class="bs-center">
-                  <div class="bs-eyebrow mono">ENTERPRISE &middot; INDUSTRIAL &middot; AI</div>
-                  <div class="bs-headline">Built for UAE<br />Mission-Critical IT.</div>
-                </div>
-
-                <div class="bs-metrics mono">
-                  <div class="bs-m">
-                    <strong>7</strong>
-                    <span>UAE EMIRATES</span>
-                  </div>
-                  <div class="bs-m">
-                    <strong>24/7</strong>
-                    <span>MANAGED SLA</span>
-                  </div>
-                  <div class="bs-m">
-                    <strong>4.7&#9733;</strong>
-                    <span>GMB RATING</span>
-                  </div>
-                </div>
-              </div>
+            <div class="hc-part-foot mono">
+              <span>MICROSOFT &middot; FORTINET &middot; CISCO &middot; HPE &middot; DELL EMC &middot; VEEAM &middot; SOPHOS &middot; ARUBA &middot; H3C &amp; MORE</span>
             </div>
           </div>
+        </article>
 
-          <!-- Bottom 3 Pillar Cards Inside Browser Frame (top accent bar draws + cards reveal L->R) -->
-          <div class="canvas-pillars">
-            <a href="/distribution/" class="pillar-card pc-1">
-              <span class="pc-bar"></span>
-              <div class="pc-head mono">
-                <span>01 &middot; DISTRIBUTION</span>
-                <span>&nearr;</span>
+        <!-- TAB 03: OUR CAPABILITIES & SOLUTIONS (Animated Moving SVG Icons) -->
+        <article class="hds-card hds-theme-emerald" data-hds-card="2">
+          <div class="hc-cap-wrap">
+            <div class="hc-part-top">
+              <div>
+                <span class="mono hc-kicker hc-k-light">03 / 04 &middot; 22 SOLUTIONS &amp; 20 SERVICES</span>
+                <h2>Our Capabilities &amp; Solutions</h2>
               </div>
-              <strong>Industrial &amp; AI Hardware</strong>
-              <p>Authorized UAE supply for Caltor, Zilk, ORing, Bivocom &amp; NPCOM.</p>
-            </a>
+              <div class="hc-actions">
+                <a href="/solutions/" class="hc-btn-light">All 22 Solutions &rarr;</a>
+                <a href="/services/" class="hc-btn-ghost">All 20 Services</a>
+              </div>
+            </div>
 
-            <a href="/solutions/" class="pillar-card pc-2">
-              <span class="pc-bar"></span>
-              <div class="pc-head mono">
-                <span>02 &middot; SOLUTIONS &amp; AMC</span>
-                <span>&nearr;</span>
-              </div>
-              <strong>22 Solutions &amp; 20 Services</strong>
-              <p>Microsoft 365, Fortinet NGFW, enterprise networking &amp; 24/7 IT AMC.</p>
-            </a>
-
-            <a href="/testing-center/" class="pillar-card pc-3">
-              <span class="pc-bar"></span>
-              <div class="pc-head mono">
-                <span>03 &middot; TESTING CENTER</span>
-                <span>&nearr;</span>
-              </div>
-              <strong>Business Bay Exam Hub</strong>
-              <p>Authorized Pearson VUE, PSI, Meazure Learning &amp; ICAI delivery site.</p>
-            </a>
+            <div class="hc-cap-grid">
+              {CAPABILITIES.map((c, idx) => (
+                <a href={c.href} class="hc-cap-tile" style={`--float-d: ${idx * 0.25}s;`}>
+                  <span class="hc-cap-ico" aria-hidden="true">
+                    {c.icon === 'net' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="5" r="2.2" class="hi-pulse" />
+                        <circle cx="5" cy="18" r="2.2" />
+                        <circle cx="19" cy="18" r="2.2" />
+                        <path d="M12 7.2v4.3m0 0l-5.2 4.7M12 11.5l5.2 4.7" class="hi-flow" />
+                      </svg>
+                    )}
+                    {c.icon === 'sec' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l7.5 3v5.5c0 4.8-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.7-7.5-9.5V6L12 3z" />
+                        <path d="M8.8 12.2l2.2 2.2 4.4-4.6" class="hi-pulse" />
+                      </svg>
+                    )}
+                    {c.icon === 'cloud' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hi-float">
+                        <path d="M6.5 18.5h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 8.8 3.8 3.8 0 0 0 6.5 18.5z" />
+                      </svg>
+                    )}
+                    {c.icon === 'iot' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hi-spin">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.7 1.7M16.3 16.3L18 18M18 6l-1.7 1.7M7.7 16.3L6 18" />
+                      </svg>
+                    )}
+                    {c.icon === 'av' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="6.5" width="13" height="11" rx="2" />
+                        <path d="M16 10l5-2.5v9L16 14" />
+                        <circle cx="7.5" cy="10.5" r="1.3" fill="currentColor" class="hi-pulse" />
+                      </svg>
+                    )}
+                    {c.icon === 'wifi' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.5 9.5a12.5 12.5 0 0 1 17 0" class="hi-w3" />
+                        <path d="M6.8 13a8 8 0 0 1 10.4 0" class="hi-w2" />
+                        <path d="M10 16.3a3.5 3.5 0 0 1 4 0" class="hi-w1" />
+                        <circle cx="12" cy="19.5" r="1.2" fill="currentColor" />
+                      </svg>
+                    )}
+                    {c.icon === 'amc' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12.5h4l2.2-6 4 11 2.3-5H21" class="hi-flow" />
+                      </svg>
+                    )}
+                    {c.icon === 'team' && (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="hi-float">
+                        <circle cx="9.5" cy="8.2" r="3" />
+                        <path d="M3.5 19c0-3 2.7-5 6-5s6 2 6 5" />
+                        <path d="M16 6.2a2.7 2.7 0 0 1 0 5.2M17.5 14.4c1.8.6 3 2 3 4.1" />
+                      </svg>
+                    )}
+                  </span>
+                  <div class="hc-cap-text">
+                    <strong>{c.title}</strong>
+                    <span class="mono">{c.sub}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
+        </article>
+
+        <!-- TAB 04: TESTING CENTER (4 Official Exam Portals + 4.7★ GMB) -->
+        <article class="hds-card hds-theme-burgundy" data-hds-card="3">
+          <div class="hc-tc-grid">
+            <div class="hc-col-intro">
+              <span class="mono hc-kicker hc-k-rose">04 / 04 &middot; BUSINESS BAY EXAM HUB</span>
+              <h2>Authorized Testing Center</h2>
+              <p>
+                Quiet, climate-controlled, proctored certification exam delivery at Sobha Ivory 1, Business Bay, Dubai for Pearson VUE, PSI Exams, Meazure Learning &amp; ICAI.
+              </p>
+              <div class="hc-gmb-pill mono">
+                <span class="gmb-star">&#9733; 4.7</span>
+                <span>Google Rating &middot; 97 Verified Reviews</span>
+              </div>
+              <div class="hc-actions">
+                <a href="/testing-center/" class="hc-btn-light">Candidate Rules &amp; Booking &rarr;</a>
+                <a href={COMPANY.mapsHref} target="_blank" rel="noopener" class="hc-btn-ghost">Directions &nearr;</a>
+              </div>
+            </div>
+
+            <div class="hc-tc-logos">
+              {EXAM_PARTNERS.map((ep, i) => (
+                <a
+                  href={ep.portalUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="hc-tc-tile"
+                  style={`--float-d: ${i * 0.4}s;`}
+                >
+                  <div class="hc-tc-logo-box">
+                    <img
+                      src={ep.logo}
+                      alt={`${ep.name} logo`}
+                      class={ep.slug === 'icai' ? 'icai-img' : ''}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="hc-tc-meta">
+                    <strong>{ep.name}</strong>
+                    <span class="mono">Book For Exam &nearr;</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
       </div>
 
-      <!-- Stage 4 Bottom Anchor Summary Bar (slides up safely above WhatsApp button) -->
-      <div class="hero-anchor-bar">
-        <div class="hab-left">
-          <div class="hab-title">ENGINEERED IN DUBAI. DEPLOYED ACROSS UAE.</div>
-          <div class="hab-sub">Sole HQ in Business Bay, Dubai &middot; Dedicated on-site engineering teams across all 7 Emirates.</div>
-        </div>
-        <div class="hab-actions">
-          <a href="/contact/" class="btn primary">Request UAE Quote &rarr;</a>
-          <a href="/distribution/" class="btn secondary">Explore Distribution</a>
-        </div>
-      </div>
-
-      <!-- Scroll Cue (bottom-right at scroll 0%, clear of scroll arrows) -->
-      <div class="hero-scroll-cue mono" aria-hidden="true">
-        <span>SCROLL</span>
-        <span class="cue-line"><i></i></span>
+      <!-- Bottom 4 Scroll-Synced Interactive Tab Pills -->
+      <div class="hds-tabs" role="tablist" aria-label="ICT Flagship Pillars">
+        {TABS.map((t, idx) => (
+          <button
+            type="button"
+            class={`hds-tab-btn mono ${idx === 0 ? 'is-active' : ''}`}
+            data-hds-jump={idx}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{t.num}</span>
+            <strong>{t.label}</strong>
+          </button>
+        ))}
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* ==========================================================================
-     ICT Scroll-Scrubbed Sticky Hero — Exact 3-Line Split + Drawing Box Borders
-     CSS Progress Vars (updated 60fps on scroll down & reverse on scroll up):
-       --p-eyebrow : 1 -> 0  (0.00 -> 0.14)
-       --p-split   : 0 -> 1 -> 0 bell curve (0.04 -> 0.24 -> 0.44):
-                     L1 & L3 drift LEFT, L2 drifts RIGHT, 3 orbs scatter!
-       --p-morph   : 0 -> 1  (0.16 -> 0.48) giant 3-line headline scales & docks
-       --p-line-l  : 0 -> 1  (0.14 -> 0.28) left vertical border draws
-       --p-line-b  : 0 -> 1  (0.18 -> 0.34) bottom horizontal border draws
-       --p-line-r  : 0 -> 1  (0.24 -> 0.38) right vertical border draws
-       --p-line-t  : 0 -> 1  (0.28 -> 0.42) top horizontal border + sep draws
-       --p-frame   : 0 -> 1  (0.32 -> 0.50) frame surface, shadow & chrome fill
-       --p-copy    : 0 -> 1  (0.46 -> 0.66) SEO copy + CTAs
-       --p-panel   : 0 -> 1  (0.38 -> 0.70) right Burgundy diagonal card
-       --p-c1..c3  : 0 -> 1  (0.54 -> 0.84) 3 pillar cards & top accent lines
-       --p-bar     : 0 -> 1  (0.78 -> 0.95) bottom summary bar
-     ========================================================================== */
-
-  .ict-hero-track {
-    --p-eyebrow: 1;
-    --p-split: 0;
-    --p-morph: 0;
-    --p-line-l: 0;
-    --p-line-b: 0;
-    --p-line-r: 0;
-    --p-line-t: 0;
-    --p-frame: 0;
-    --p-copy: 0;
-    --p-panel: 0;
-    --p-c1: 0;
-    --p-c2: 0;
-    --p-c3: 0;
-    --p-bar: 0;
-
-    position: relative;
-    height: 300vh;
+  .hds-outer {
     background: var(--color-bg);
+    padding: 10px clamp(12px, 1.8vw, 24px) 18px;
     border-bottom: 1px solid var(--color-line);
   }
 
-  .ict-hero-sticky {
+  .hds-track {
+    position: relative;
+    height: 320vh;
+  }
+
+  .hds-shell {
     position: sticky;
-    top: 76px;
-    height: calc(100vh - 76px);
-    min-height: 640px;
-    max-height: 980px;
-    padding-block: 12px 76px;
-    display: flex;
-    align-items: stretch;
+    top: 82px;
+    height: calc(100vh - 94px);
+    min-height: 610px;
+    max-height: 890px;
+    border-radius: 26px;
+    background: #141412;
+    border: 1px solid #2A2A24;
     overflow: hidden;
-    background: var(--color-bg);
-  }
-
-  .hero-stage-inner {
-    position: relative;
-    width: 100%;
-    max-width: min(1400px, 94vw);
-    padding-inline: clamp(16px, 2vw, 26px);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 12px;
+    padding: clamp(20px, 2.4vw, 34px) clamp(18px, 2.8vw, 36px) 20px;
+    box-shadow: 0 24px 60px rgba(17, 17, 16, 0.16);
   }
 
-  /* Stage 0 Eyebrow */
-  .hero-stage-eyebrow {
-    position: absolute;
-    top: 8px;
-    left: clamp(20px, 2.5vw, 34px);
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11.5px;
-    letter-spacing: 0.1em;
-    color: var(--color-text-secondary);
-    opacity: var(--p-eyebrow);
-    transform: translate3d(0, calc((1 - var(--p-eyebrow)) * -18px), 0);
-    pointer-events: none;
-    z-index: 4;
-    will-change: transform, opacity;
-  }
-
-  .eyebrow-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .eyebrow-dots i {
-    width: 7px;
-    height: 7px;
-    border-radius: 99px;
-    display: block;
-  }
-
-  .dot-burgundy { background: var(--color-brand); }
-  .dot-green { background: #2E9E36; }
-  .dot-ink { background: var(--dark-bg); }
-
-  /* Browser Window Shell with Progressive Border-Line Drawing */
-  .hero-browser {
+  .hds-head {
+    text-align: center;
     position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--color-logo-box) calc(var(--p-frame) * 100%), transparent);
-    box-shadow:
-      0 22px 54px rgba(17, 17, 16, calc(var(--p-frame) * 0.085)),
-      0 2px 10px rgba(17, 17, 16, calc(var(--p-frame) * 0.04));
-    will-change: background, box-shadow;
-  }
-
-  /* Architectural Scroll-Drawn Hairline Borders around the Browser Frame */
-  .hb-line {
-    position: absolute;
-    background: #8F8F7D;
-    pointer-events: none;
-    z-index: 6;
-    will-change: transform, opacity;
-  }
-
-  .hb-line-left {
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    transform-origin: bottom center;
-    transform: scaleY(var(--p-line-l));
-    opacity: min(1, calc(var(--p-line-l) * 3));
-  }
-
-  .hb-line-bottom {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1.5px;
-    transform-origin: right center;
-    transform: scaleX(var(--p-line-b));
-    opacity: min(1, calc(var(--p-line-b) * 3));
-  }
-
-  .hb-line-right {
-    right: 0;
-    top: 0;
-    bottom: 0;
-    width: 1.5px;
-    transform-origin: bottom center;
-    transform: scaleY(var(--p-line-r));
-    opacity: min(1, calc(var(--p-line-r) * 3));
-  }
-
-  .hb-line-top {
-    left: 0;
-    right: 0;
-    top: 0;
-    height: 1.5px;
-    transform-origin: left center;
-    transform: scaleX(var(--p-line-t));
-    opacity: min(1, calc(var(--p-line-t) * 3));
-  }
-
-  /* Browser Chrome Bar */
-  .browser-chrome {
-    position: relative;
+    z-index: 5;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 10px 18px;
-    background: color-mix(in srgb, var(--color-surface) calc(var(--p-frame) * 100%), transparent);
-    border-radius: 13px 13px 0 0;
-    opacity: var(--p-frame);
-    transform: translate3d(0, calc((1 - var(--p-frame)) * -10px), 0);
-    will-change: transform, opacity;
-  }
-
-  .hb-sep-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--color-line-strong);
-    transform-origin: left center;
-    transform: scaleX(var(--p-line-t));
-    will-change: transform;
-  }
-
-  .chrome-dots {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .cd {
-    width: 10px;
-    height: 10px;
-    border-radius: 99px;
-    display: block;
-  }
-  .cd-1 { background: #9E1332; }
-  .cd-2 { background: #C9C9B2; }
-  .cd-3 { background: #2E9E36; }
-
-  .chrome-url {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 4px 16px;
-    border-radius: 99px;
-    background: var(--color-logo-box);
-    border: 1px solid var(--color-line);
-    font-size: 11px;
-    color: var(--color-text-secondary);
-    letter-spacing: 0.03em;
-  }
-
-  .chrome-status {
-    justify-self: end;
-    display: inline-flex;
-    align-items: center;
     gap: 6px;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: #217A28;
   }
 
-  .chrome-status i {
-    width: 7px;
-    height: 7px;
-    border-radius: 99px;
-    background: #2E9E36;
-    animation: heroLivePulse 1.8s ease-in-out infinite;
-  }
-
-  @keyframes heroLivePulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.85); }
-  }
-
-  /* Mini Nav Bar Inside Frame */
-  .browser-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 24px;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-line) calc(var(--p-frame) * 100%), transparent);
-    opacity: var(--p-frame);
-    transform: translate3d(0, calc((1 - var(--p-frame)) * -8px), 0);
-    will-change: transform, opacity;
-  }
-
-  .bnav-brand {
+  .hds-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--color-text);
-    letter-spacing: -0.01em;
-  }
-
-  .bnav-links {
-    display: inline-flex;
-    align-items: center;
-    gap: 18px;
-    font-size: 10.5px;
-    letter-spacing: 0.04em;
-    color: var(--color-text-muted);
-  }
-
-  .bnav-pill {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 5px 12px;
-    border-radius: 99px;
-    background: var(--color-brand);
-    color: #FFFFEB;
-  }
-
-  /* Browser Main Canvas */
-  .browser-canvas {
-    flex: 1;
-    padding: clamp(16px, 2vw, 24px) clamp(22px, 2.8vw, 36px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .canvas-top-grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(24px, 3.2vw, 48px);
-    align-items: stretch;
-  }
-
-  .canvas-left {
-    position: relative;
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    gap: 16px;
-    z-index: 3;
-  }
-
-  /* ==========================================================================
-     3-LINE DIRECTIONAL MORPHING GIANT HEADLINE ("Welcome / To ICT / International")
-     At --p-morph: 0 -> huge ~2.65x scale (~122px) filling screen
-     During --p-split: L1 & L3 drift LEFT, L2 drifts RIGHT, 3 orbs scatter!
-     At --p-morph: 1 -> all 3 lines & orbs smoothly converge & dock at scale(1)
-     ========================================================================== */
-  .hero-headline-mover {
-    transform-origin: 0 0;
-    --m-inv: calc(1 - var(--p-morph));
-    transform:
-      translate3d(
-        calc(var(--m-inv) * -18px),
-        calc(var(--m-inv) * -82px),
-        0
-      )
-      scale(calc(1 + var(--m-inv) * 1.62));
-    will-change: transform;
-  }
-
-  .hero-giant-title {
-    font-family: var(--font-sans);
-    font-weight: 900;
-    font-size: clamp(32px, 3.2vw, 45px);
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    color: var(--dark-bg);
-    text-transform: uppercase;
-    margin: 0;
-    animation: heroShadowSweep 4.2s ease-in-out infinite alternate;
-    will-change: filter;
-  }
-
-  .hgt-line {
-    display: block;
-    white-space: nowrap;
-    will-change: transform;
-  }
-
-  /* Line 1 ("WELCOME"): drifts LEFT during scroll split, then snaps cleanly to 0 */
-  .hgt-l1 {
-    transform: translate3d(calc(var(--p-split) * -28px), 0, 0);
-  }
-
-  /* Line 2 ("TO ICT"): staggered right at 0%, drifts FURTHER RIGHT during split, then docks flush left */
-  .hgt-l2 {
-    transform: translate3d(calc((1 - var(--p-morph)) * 58px + var(--p-split) * 52px), 0, 0);
-  }
-
-  /* Line 3 ("INTERNATIONAL • • •"): drifts LEFT during split, then snaps cleanly to 0 */
-  .hgt-l3 {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    transform: translate3d(calc(var(--p-split) * -32px), 0, 0);
-  }
-
-  /* Sweeping sheen across WELCOME & TO */
-  .hgt-ink-sweep {
-    background: linear-gradient(
-      105deg,
-      #111110 0%,
-      #111110 38%,
-      #3D4F3B 47%,
-      #6E8A6A 50%,
-      #3D4F3B 53%,
-      #111110 62%,
-      #111110 100%
-    );
-    background-size: 240% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: heroSweepRL 4.2s ease-in-out infinite alternate;
-  }
-
-  /* ICT & INTERNATIONAL in ICT Logo Emerald/Forest Green with sweeping luminous highlight */
-  .hgt-brand-green {
-    background: linear-gradient(
-      105deg,
-      #0E5215 0%,
-      #177A1D 34%,
-      #2FB827 46%,
-      #7CE630 50%,
-      #2FB827 54%,
-      #177A1D 66%,
-      #0E5215 100%
-    );
-    background-size: 240% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: heroSweepRL 4.2s ease-in-out infinite alternate;
-  }
-
-  @keyframes heroSweepRL {
-    0% { background-position: 100% 0; }
-    100% { background-position: 0% 0; }
-  }
-
-  @keyframes heroShadowSweep {
-    0% {
-      filter:
-        drop-shadow(10px 8px 6px rgba(17, 17, 16, 0.24))
-        drop-shadow(3px 2px 0px rgba(23, 122, 29, 0.22));
-    }
-    50% {
-      filter:
-        drop-shadow(0px 10px 7px rgba(17, 17, 16, 0.16))
-        drop-shadow(0px 3px 0px rgba(23, 122, 29, 0.14));
-    }
-    100% {
-      filter:
-        drop-shadow(-10px 8px 6px rgba(17, 17, 16, 0.24))
-        drop-shadow(-3px 2px 0px rgba(23, 122, 29, 0.22));
-    }
-  }
-
-  /* 3 Playful Animated ICT Orbs beside Line 3 — scatter on split, reconverge on dock! */
-  .hgt-orbs {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transform-origin: left center;
-  }
-
-  .orb {
-    display: inline-block;
-    border-radius: 99px;
-    will-change: transform;
-  }
-
-  .orb-1 {
-    width: 18px;
-    height: 10px;
-    background: var(--color-brand);
-    transform: translate3d(calc(var(--p-split) * -14px), calc(var(--p-split) * -22px), 0);
-  }
-
-  .orb-2 {
-    width: 10px;
-    height: 10px;
-    background: #2E9E36;
-    transform: translate3d(calc(var(--p-split) * 4px), calc(var(--p-split) * -6px), 0);
-  }
-
-  .orb-3 {
-    width: 10px;
-    height: 10px;
-    background: var(--dark-bg);
-    transform: translate3d(calc(var(--p-split) * 20px), calc(var(--p-split) * 16px), 0);
-  }
-
-  /* Left Column SEO Copy & CTA Reveal */
-  .canvas-copy-reveal {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    opacity: var(--p-copy);
-    transform: translate3d(0, calc((1 - var(--p-copy)) * 22px), 0);
-    will-change: transform, opacity;
-  }
-
-  .canvas-lead {
-    font-size: 15.5px;
-    line-height: 1.56;
-    color: var(--color-text-secondary);
-    max-width: 52ch;
-  }
-
-  .canvas-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  /* Right Column: Animated Royal Burgundy Diagonal-Striped Showcase Panel */
-  .canvas-right {
-    display: flex;
-    opacity: var(--p-panel);
-    transform:
-      translate3d(calc((1 - var(--p-panel)) * 28px), 0, 0)
-      scale(calc(0.92 + var(--p-panel) * 0.08));
-    will-change: transform, opacity;
-  }
-
-  .burgundy-showcase {
-    position: relative;
-    width: 100%;
-    min-height: 230px;
-    border-radius: 14px;
-    overflow: hidden;
-    padding: 20px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-    color: #FFFFEB;
-    background: linear-gradient(135deg, #111110 0%, #3E0B1A 44%, #9E1332 100%);
-    border: 1px solid rgba(158, 19, 50, 0.45);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 235, 0.14);
-  }
-
-  .bs-stripes {
-    position: absolute;
-    inset: -40%;
-    background-image: repeating-linear-gradient(
-      -42deg,
-      rgba(255, 255, 235, 0.09) 0px,
-      rgba(255, 255, 235, 0.09) 10px,
-      transparent 10px,
-      transparent 28px
-    );
-    animation: bsStripeDrift 18s linear infinite;
-    pointer-events: none;
-  }
-
-  @keyframes bsStripeDrift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(54px, 54px, 0); }
-  }
-
-  .bs-glow {
-    position: absolute;
-    right: -40px;
-    bottom: -40px;
-    width: 210px;
-    height: 210px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 77, 115, 0.45) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .bs-top,
-  .bs-center,
-  .bs-metrics {
-    position: relative;
-    z-index: 2;
-  }
-
-  .bs-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 8px;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 235, 0.85);
+    font-size: 10.5px;
+    letter-spacing: 0.13em;
+    color: rgba(255, 255, 235, 0.72);
   }
 
-  .bs-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 99px;
-    background: rgba(17, 17, 16, 0.48);
-    border: 1px solid rgba(255, 255, 235, 0.18);
-  }
-
-  .bs-tag i {
-    width: 6px;
-    height: 6px;
+  .hds-eyebrow i {
+    width: 7px;
+    height: 7px;
     border-radius: 99px;
     background: #68D112;
+    animation: hiPulse 1.9s ease-in-out infinite;
   }
 
-  .bs-est {
-    color: rgba(255, 255, 235, 0.72);
-  }
-
-  .bs-eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: #FFB3C3;
-    margin-bottom: 6px;
-  }
-
-  .bs-headline {
-    font-size: clamp(23px, 2.3vw, 31px);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.025em;
+  .hds-title {
+    font-family: var(--font-sans);
+    font-size: clamp(28px, 3.2vw, 44px);
+    font-weight: 800;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
     color: #FFFFEB;
   }
 
-  .bs-metrics {
+  .hds-green {
+    background: linear-gradient(100deg, #4FD12B 0%, #86F44C 50%, #4FD12B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Diagonal / Curved Scroll Stage */
+  .hds-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 390px;
+  }
+
+  .hds-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(860px, 90vw);
+    border-radius: 24px;
+    padding: clamp(22px, 2.5vw, 30px);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.44);
+    will-change: transform, opacity;
+    transform: translate(-50%, -50%);
+  }
+
+  .hds-theme-cream {
+    background: #FFFFF5;
+    color: #1A1A1A;
+    border: 1.5px solid #E4E4D0;
+  }
+
+  .hds-theme-blush {
+    background: #F7E3E8;
+    color: #1A1A1A;
+    border: 1.5px solid #E5B8C4;
+  }
+
+  .hds-theme-emerald {
+    background: linear-gradient(135deg, #0E4A24 0%, #1B7438 100%);
+    color: #FFFFEB;
+    border: 1.5px solid rgba(104, 209, 18, 0.35);
+  }
+
+  .hds-theme-burgundy {
+    background: linear-gradient(135deg, #6E0A20 0%, #9E1332 100%);
+    color: #FFFFEB;
+    border: 1.5px solid rgba(255, 179, 195, 0.32);
+  }
+
+  .hc-kicker {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.09em;
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  .hc-k-light { color: #9FF26B; }
+  .hc-k-rose { color: #FFB3C3; }
+
+  .hds-card h2 {
+    font-size: clamp(22px, 2.2vw, 29px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin-top: 4px;
+  }
+
+  .hc-col-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .hc-col-intro p {
+    font-size: 14px;
+    line-height: 1.52;
+    opacity: 0.85;
+  }
+
+  .hc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .hc-btn-light {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: #FFFFEB;
+    color: #141412;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 180ms var(--ease);
+  }
+
+  .hc-btn-light:hover {
+    transform: translateY(-2px);
+  }
+
+  .hc-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 15px;
+    border-radius: 8px;
+    background: rgba(255, 255, 235, 0.12);
+    border: 1px solid rgba(255, 255, 235, 0.28);
+    color: #FFFFEB;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 180ms var(--ease);
+  }
+
+  .hc-btn-ghost:hover {
+    background: rgba(255, 255, 235, 0.22);
+  }
+
+  /* TAB 01: DISTRIBUTION (6 Brand Logos 3x2 Animated Tiles) */
+  .hc-dist-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hc-dist-logos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .bs-m {
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(17, 17, 16, 0.44);
-    border: 1px solid rgba(255, 255, 235, 0.14);
+  .hc-brand-tile {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-  }
-
-  .bs-m strong {
-    font-family: var(--font-sans);
-    font-size: 18px;
-    font-weight: 700;
-    color: #FFFFEB;
-    line-height: 1.1;
-  }
-
-  .bs-m span {
-    font-size: 8.5px;
-    letter-spacing: 0.06em;
-    color: rgba(255, 255, 235, 0.72);
-  }
-
-  /* Bottom 3 Pillar Cards Inside Browser Frame */
-  .canvas-pillars {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding-top: 2px;
-  }
-
-  .pillar-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 13px 18px 15px;
-    border-radius: 10px;
+    gap: 8px;
+    padding: 12px 11px;
+    border-radius: 13px;
     background: var(--color-bg);
-    border: 1px solid var(--color-line);
-    overflow: hidden;
-    transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
-    will-change: transform, opacity;
+    border: 1px solid var(--color-line-strong);
+    box-shadow: 0 4px 12px rgba(17, 17, 16, 0.045);
+    animation: tileFloat 4.2s ease-in-out var(--float-d, 0s) infinite;
+    transition: border-color 200ms var(--ease), transform 200ms var(--ease), box-shadow 200ms var(--ease);
   }
 
-  .pillar-card:hover {
+  .hc-brand-tile:hover {
     border-color: var(--color-brand);
-    box-shadow: 0 8px 20px rgba(158, 19, 50, 0.09);
+    box-shadow: 0 10px 22px rgba(158, 19, 50, 0.14);
+    animation-play-state: paused;
+    transform: translateY(-4px);
   }
 
-  .pc-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    transform-origin: left center;
-    will-change: transform;
+  .hc-brand-img {
+    height: 44px;
+    border-radius: 8px;
+    background: #FFFFF5;
+    border: 1px solid var(--color-line);
+    display: grid;
+    place-items: center;
+    padding: 6px 8px;
   }
 
-  .pc-1 .pc-bar {
-    background: var(--color-brand);
-    transform: scaleX(var(--p-c1));
-  }
-  .pc-2 .pc-bar {
-    background: var(--dark-bg);
-    transform: scaleX(var(--p-c2));
-  }
-  .pc-3 .pc-bar {
-    background: #2E9E36;
-    transform: scaleX(var(--p-c3));
+  .hc-brand-img img {
+    max-width: 100%;
+    max-height: 28px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
   }
 
-  .pc-1 {
-    opacity: var(--p-c1);
-    transform: translate3d(0, calc((1 - var(--p-c1)) * 22px), 0);
+  .hc-brand-meta strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1A1A1A;
   }
 
-  .pc-2 {
-    opacity: var(--p-c2);
-    transform: translate3d(0, calc((1 - var(--p-c2)) * 22px), 0);
-  }
-
-  .pc-3 {
-    opacity: var(--p-c3);
-    transform: translate3d(0, calc((1 - var(--p-c3)) * 22px), 0);
-  }
-
-  .pc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .hc-brand-meta span {
+    display: block;
     font-size: 9.5px;
-    letter-spacing: 0.08em;
     color: var(--color-brand);
   }
 
-  .pc-2 .pc-head { color: var(--color-text-secondary); }
-  .pc-3 .pc-head { color: #217A28; }
-
-  .pillar-card strong {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--color-text);
-    line-height: 1.25;
-  }
-
-  .pillar-card p {
-    font-size: 12.5px;
-    line-height: 1.46;
-    color: var(--color-text-secondary);
-  }
-
-  /* Stage 4 Bottom Anchor Summary Bar */
-  .hero-anchor-bar {
+  /* TAB 02: PARTNERS (Dual-Row Animated Marquee) */
+  .hc-partners-wrap,
+  .hc-cap-wrap {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hc-part-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 18px;
-    padding: 12px 24px;
-    border-radius: 12px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-line-strong);
-    opacity: var(--p-bar);
-    transform: translate3d(0, calc((1 - var(--p-bar)) * 26px), 0);
-    will-change: transform, opacity;
+    gap: 12px;
   }
 
-  .hab-title {
-    font-weight: 800;
-    font-size: clamp(15px, 1.4vw, 18px);
-    letter-spacing: -0.02em;
-    color: var(--dark-bg);
-  }
-
-  .hab-sub {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    margin-top: 2px;
-  }
-
-  .hab-actions {
-    display: flex;
-    align-items: center;
+  .hc-marquee-box {
+    display: grid;
     gap: 10px;
-    flex-shrink: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    padding-block: 4px;
   }
 
-  /* Bottom-right Scroll Cue at 0% (clear of fixed scroll arrows) */
-  .hero-scroll-cue {
-    position: absolute;
-    right: 84px;
-    bottom: 8px;
+  .hc-marquee-row {
+    overflow: hidden;
+  }
+
+  .hc-marquee-track {
+    display: flex;
+    gap: 10px;
+    width: max-content;
+  }
+
+  .row-left .hc-marquee-track {
+    animation: marqueeL 34s linear infinite;
+  }
+
+  .row-right .hc-marquee-track {
+    animation: marqueeR 38s linear infinite;
+  }
+
+  .hc-marquee-box:hover .hc-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marqueeL {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes marqueeR {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .hc-p-pill {
+    width: 128px;
+    height: 58px;
+    flex: none;
+    border-radius: 12px;
+    background: #FFFFF5;
+    border: 1px solid rgba(158, 19, 50, 0.16);
+    display: grid;
+    place-items: center;
+    padding: 8px 12px;
+    box-shadow: 0 4px 10px rgba(17, 17, 16, 0.05);
+    transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+
+  .hc-p-pill:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-2px);
+  }
+
+  .hc-p-pill img {
+    max-width: 96px;
+    max-height: 34px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hc-part-foot {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    text-align: center;
+    opacity: 0.85;
+  }
+
+  /* TAB 03: CAPABILITIES & SOLUTIONS (8 Animated Icon Tiles) */
+  .hc-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hc-cap-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 13px 13px 14px;
+    border-radius: 13px;
+    background: rgba(17, 17, 16, 0.36);
+    border: 1px solid rgba(255, 255, 235, 0.16);
+    color: #FFFFEB;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  .hc-cap-tile:hover {
+    background: rgba(17, 17, 16, 0.58);
+    border-color: #9FF26B;
+    transform: translateY(-3px);
+  }
+
+  .hc-cap-ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(159, 242, 107, 0.14);
+    border: 1px solid rgba(159, 242, 107, 0.32);
+    color: #9FF26B;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 10.5px;
-    letter-spacing: 0.14em;
-    color: var(--color-text-secondary);
-    opacity: var(--p-eyebrow);
-    transform: translate3d(0, calc((1 - var(--p-eyebrow)) * 14px), 0);
-    pointer-events: none;
-    z-index: 4;
+    justify-content: center;
   }
 
-  .cue-line {
-    width: 34px;
-    height: 2px;
-    background: var(--color-line-strong);
+  .hc-cap-ico svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .hc-cap-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.24;
+  }
+
+  .hc-cap-text span {
+    display: block;
+    font-size: 9.5px;
+    color: rgba(255, 255, 235, 0.72);
+    margin-top: 3px;
+  }
+
+  /* TAB 04: TESTING CENTER (4 Official Exam Portals) */
+  .hc-tc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .hc-gmb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 6px 12px;
     border-radius: 99px;
-    overflow: hidden;
+    background: rgba(17, 17, 16, 0.42);
+    border: 1px solid rgba(255, 255, 235, 0.2);
+    font-size: 10.5px;
+    color: #FFFFEB;
+  }
+
+  .gmb-star {
+    color: #FFD15C;
+    font-weight: 700;
+  }
+
+  .hc-tc-logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .hc-tc-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 13px;
+    border-radius: 14px;
+    background: #FFFFF5;
+    color: #1A1A1A;
+    border: 1px solid rgba(255, 255, 235, 0.4);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    animation: tileFloat 4.4s ease-in-out var(--float-d, 0s) infinite;
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+  }
+
+  .hc-tc-tile:hover {
+    animation-play-state: paused;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.34);
+  }
+
+  .hc-tc-logo-box {
+    height: 60px;
+    border-radius: 8px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+  }
+
+  .hc-tc-logo-box img {
+    max-width: 130px;
+    max-height: 44px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .hc-tc-logo-box img.icai-img {
+    height: 54px;
+    max-height: 54px;
+    max-width: 150px;
+  }
+
+  .hc-tc-meta strong {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1A1A1A;
+  }
+
+  .hc-tc-meta span {
+    display: block;
+    font-size: 10px;
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  /* Bottom 4 Scroll-Synced Tab Pills */
+  .hds-tabs {
     position: relative;
+    z-index: 25;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .cue-line i {
-    position: absolute;
-    inset: 0;
-    width: 50%;
+  .hds-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 235, 0.16);
+    background: rgba(255, 255, 235, 0.05);
+    color: rgba(255, 255, 235, 0.7);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+  }
+
+  .hds-tab-btn strong {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .hds-tab-btn:hover,
+  .hds-tab-btn.is-active {
     background: var(--color-brand);
-    animation: cueSlide 1.6s ease-in-out infinite;
+    border-color: #FF4D73;
+    color: #FFFFEB;
   }
 
-  @keyframes cueSlide {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(220%); }
+  /* Ambient Micro-Animations */
+  @keyframes tileFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3.5px); }
+  }
+
+  .hi-pulse { animation: hiPulse 2s ease-in-out infinite; transform-origin: center; }
+  .hi-float { animation: hiFloat 3s ease-in-out infinite; }
+  .hi-spin { animation: hiSpin 9s linear infinite; transform-origin: center; }
+  .hi-flow { stroke-dasharray: 28; animation: hiFlow 2.6s ease-in-out infinite; }
+  .hi-w1 { animation: hiWave 1.8s ease-in-out 0s infinite; }
+  .hi-w2 { animation: hiWave 1.8s ease-in-out 0.25s infinite; }
+  .hi-w3 { animation: hiWave 1.8s ease-in-out 0.5s infinite; }
+
+  @keyframes hiPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.9); }
+  }
+
+  @keyframes hiFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.4px); }
+  }
+
+  @keyframes hiSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes hiFlow {
+    0% { stroke-dashoffset: 28; }
+    50% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -28; }
+  }
+
+  @keyframes hiWave {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
   }
 
   /* ==========================================================================
-     RESPONSIVE: Compact / Tablet / Mobile (<= 960px)
+     MOBILE & REDUCED MOTION (<= 960px)
      ========================================================================== */
   @media (max-width: 960px) {
-    .ict-hero-track {
+    .hds-track {
       height: auto;
-      padding-block: 26px 40px;
-      --p-eyebrow: 1;
-      --p-split: 0;
-      --p-morph: 1;
-      --p-line-l: 1;
-      --p-line-b: 1;
-      --p-line-r: 1;
-      --p-line-t: 1;
-      --p-frame: 1;
-      --p-copy: 1;
-      --p-panel: 1;
-      --p-c1: 1;
-      --p-c2: 1;
-      --p-c3: 1;
-      --p-bar: 1;
     }
 
-    .ict-hero-sticky {
+    .hds-shell {
       position: relative;
       top: 0;
       height: auto;
       min-height: 0;
       max-height: none;
-      padding-block: 0;
-      overflow: visible;
+      border-radius: 20px;
+      padding: 24px 14px 22px;
+      gap: 20px;
     }
 
-    .hero-stage-inner {
-      max-width: 100%;
-      padding-inline: 16px;
+    .hds-stage {
+      min-height: 0;
+      display: grid;
+      gap: 16px;
     }
 
-    .hero-stage-eyebrow {
-      position: static;
-      transform: none;
-      margin-bottom: 2px;
-    }
-
-    .hero-scroll-cue,
-    .bnav-links {
-      display: none;
-    }
-
-    .hero-headline-mover,
-    .hgt-l1,
-    .hgt-l2,
-    .hgt-l3 {
-      transform: none !important;
-    }
-
-    .hero-giant-title {
-      font-size: clamp(30px, 8.2vw, 44px);
-    }
-
-    .hgt-line {
-      white-space: normal;
-    }
-
-    .canvas-top-grid,
-    .canvas-pillars {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-anchor-bar {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .hab-actions {
+    .hds-card {
+      position: relative;
+      left: auto;
+      top: auto;
       width: 100%;
-      flex-wrap: wrap;
+      transform: none !important;
+      opacity: 1 !important;
+      padding: 18px;
     }
 
-    .chrome-status {
+    .hc-dist-grid,
+    .hc-tc-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .hc-dist-logos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hc-cap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hds-tabs {
       display: none;
-    }
-
-    .browser-chrome {
-      grid-template-columns: auto 1fr;
-      gap: 12px;
-    }
-
-    .chrome-url {
-      justify-self: end;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ict-hero-track {
-      height: auto;
-      padding-block: 36px 48px;
-      --p-eyebrow: 0;
-      --p-split: 0;
-      --p-morph: 1;
-      --p-line-l: 1;
-      --p-line-b: 1;
-      --p-line-r: 1;
-      --p-line-t: 1;
-      --p-frame: 1;
-      --p-copy: 1;
-      --p-panel: 1;
-      --p-c1: 1;
-      --p-c2: 1;
-      --p-c3: 1;
-      --p-bar: 1;
-    }
-
-    .ict-hero-sticky {
-      position: relative;
-      top: 0;
-      height: auto;
-      min-height: 0;
-      max-height: none;
-      padding-block: 0;
-    }
-
-    .hero-scroll-cue {
-      display: none;
-    }
-
-    .bs-stripes,
-    .chrome-status i,
-    .hero-giant-title,
-    .hgt-ink-sweep,
-    .hgt-brand-green {
+    .hds-track { height: auto; }
+    .hds-shell { position: relative; top: 0; height: auto; min-height: 0; max-height: none; gap: 22px; }
+    .hds-stage { display: grid; gap: 18px; }
+    .hds-card { position: relative; left: auto; top: auto; margin-inline: auto; transform: none !important; opacity: 1 !important; }
+    .hc-brand-tile, .hc-tc-tile, .hc-marquee-track, .hi-pulse, .hi-float, .hi-spin, .hi-flow, .hi-w1, .hi-w2, .hi-w3 {
       animation: none !important;
     }
   }
 </style>
 
 <script>
-  const track = document.getElementById('ict-hero-track');
-  const sticky = document.getElementById('ict-hero-sticky');
+  const hdsTrack = document.getElementById('hds-track');
+  const hdsShell = document.getElementById('hds-shell');
 
-  if (track && sticky) {
+  if (hdsTrack && hdsShell) {
+    const cards = Array.from(hdsTrack.querySelectorAll<HTMLElement>('[data-hds-card]'));
+    const jumps = Array.from(hdsTrack.querySelectorAll<HTMLButtonElement>('[data-hds-jump]'));
     const mqDesktop = window.matchMedia('(min-width: 961px)');
     const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-    const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-    const seg = (p: number, start: number, end: number) => {
-      const t = clamp01((p - start) / (end - start));
-      return t * t * (3 - 2 * t);
-    };
-
-    const props = [
-      '--p-eyebrow',
-      '--p-split',
-      '--p-morph',
-      '--p-line-l',
-      '--p-line-b',
-      '--p-line-r',
-      '--p-line-t',
-      '--p-frame',
-      '--p-copy',
-      '--p-panel',
-      '--p-c1',
-      '--p-c2',
-      '--p-c3',
-      '--p-bar',
-    ];
+    const totalCards = cards.length; // 4
 
     let rafId = 0;
 
-    const applyProgress = () => {
+    const updateCards = () => {
       rafId = 0;
       if (!mqDesktop.matches || mqReduced.matches) {
-        props.forEach((k) => track.style.removeProperty(k));
+        cards.forEach((c) => {
+          c.style.removeProperty('transform');
+          c.style.removeProperty('opacity');
+          c.style.removeProperty('z-index');
+          c.style.removeProperty('pointer-events');
+        });
         return;
       }
 
-      const rect = track.getBoundingClientRect();
-      const stickyOffset = 76;
-      const scrollable = Math.max(1, track.offsetHeight - sticky.offsetHeight);
-      const p = clamp01((stickyOffset - rect.top) / scrollable);
+      const rect = hdsTrack.getBoundingClientRect();
+      const stickyTop = 82;
+      const scrollable = Math.max(1, hdsTrack.offsetHeight - hdsShell.offsetHeight);
+      const raw = (stickyTop - rect.top) / scrollable;
+      const p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
 
-      // Eyebrow fades out right as scroll starts
-      const eyebrow = 1 - seg(p, 0.0, 0.14);
+      const pos = p * (totalCards - 1);
+      const activeIdx = Math.round(pos);
+      const vw = window.innerWidth;
+      const stepX = Math.min(720, Math.max(520, vw * 0.48));
+      const stepY = 185;
 
-      // Bell-curve split: lines diverge in opposite directions (0.04->0.22) then converge cleanly into box (0.22->0.44)
-      const splitUp = seg(p, 0.04, 0.22);
-      const splitDown = seg(p, 0.22, 0.44);
-      const split = clamp01(splitUp * (1 - splitDown));
+      cards.forEach((card, i) => {
+        const delta = i - pos;
+        const absD = Math.abs(delta);
+        const tx = -delta * stepX;
+        const ty = delta * stepY;
+        const rot = -delta * 4.2;
+        const scale = Math.max(0.86, 1 - absD * 0.055);
+        const opacity = absD > 1.75 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.85) * 1.15);
+        const z = 20 - Math.round(absD * 5);
 
-      // Giant 3-line headline scales down & docks inside the drawn box
-      const morph = seg(p, 0.14, 0.48);
+        card.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(z);
+        card.style.pointerEvents = absD < 0.65 ? 'auto' : 'none';
+      });
 
-      // Architectural box borders draw progressively around the frame!
-      const lineL = seg(p, 0.12, 0.26);
-      const lineB = seg(p, 0.16, 0.32);
-      const lineR = seg(p, 0.22, 0.36);
-      const lineT = seg(p, 0.26, 0.42);
-
-      // Frame surface, chrome bar & mini nav fill in right as borders finish drawing
-      const frame = seg(p, 0.32, 0.50);
-
-      // Inside-frame content & right Burgundy showcase panel
-      const panel = seg(p, 0.38, 0.68);
-      const copy = seg(p, 0.46, 0.66);
-
-      // 3 bottom pillar cards + top accent lines draw left-to-right
-      const c1 = seg(p, 0.54, 0.68);
-      const c2 = seg(p, 0.62, 0.76);
-      const c3 = seg(p, 0.70, 0.84);
-
-      // Bottom anchor summary bar
-      const bar = seg(p, 0.78, 0.95);
-
-      track.style.setProperty('--p-eyebrow', eyebrow.toFixed(4));
-      track.style.setProperty('--p-split', split.toFixed(4));
-      track.style.setProperty('--p-morph', morph.toFixed(4));
-      track.style.setProperty('--p-line-l', lineL.toFixed(4));
-      track.style.setProperty('--p-line-b', lineB.toFixed(4));
-      track.style.setProperty('--p-line-r', lineR.toFixed(4));
-      track.style.setProperty('--p-line-t', lineT.toFixed(4));
-      track.style.setProperty('--p-frame', frame.toFixed(4));
-      track.style.setProperty('--p-copy', copy.toFixed(4));
-      track.style.setProperty('--p-panel', panel.toFixed(4));
-      track.style.setProperty('--p-c1', c1.toFixed(4));
-      track.style.setProperty('--p-c2', c2.toFixed(4));
-      track.style.setProperty('--p-c3', c3.toFixed(4));
-      track.style.setProperty('--p-bar', bar.toFixed(4));
+      jumps.forEach((btn, idx) => {
+        const on = idx === activeIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
     };
 
-    const scheduleUpdate = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(applyProgress);
-      }
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateCards);
     };
 
-    applyProgress();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate, { passive: true });
-    mqDesktop.addEventListener('change', scheduleUpdate);
-    mqReduced.addEventListener('change', scheduleUpdate);
+    jumps.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const trackTop = window.scrollY + hdsTrack.getBoundingClientRect().top - 82;
+        const scrollable = Math.max(1, hdsTrack.offsetHeight - hdsShell.offsetHeight);
+        const targetY = trackTop + (idx / (totalCards - 1)) * scrollable;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+    });
+
+    updateCards();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    mqDesktop.addEventListener('change', schedule);
+    mqReduced.addEventListener('change', schedule);
   }
 </script>
