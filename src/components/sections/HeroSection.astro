@@ -347,10 +347,14 @@ const TABS = [
     position: absolute;
     left: 50%;
     top: 50%;
-    width: min(860px, 90vw);
-    border-radius: 24px;
-    padding: clamp(22px, 2.5vw, 30px);
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.44);
+    width: min(1160px, 92vw);
+    min-height: clamp(410px, 52vh, 510px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 26px;
+    padding: clamp(28px, 3.2vw, 44px);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.46);
     will-change: transform, opacity;
     transform: translate(-50%, -50%);
   }
@@ -391,24 +395,24 @@ const TABS = [
   .hc-k-rose { color: #FFB3C3; }
 
   .hds-card h2 {
-    font-size: clamp(22px, 2.2vw, 29px);
+    font-size: clamp(26px, 2.7vw, 36px);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -0.025em;
-    margin-top: 4px;
+    margin-top: 6px;
   }
 
   .hc-col-intro {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
     justify-content: center;
   }
 
   .hc-col-intro p {
-    font-size: 14px;
-    line-height: 1.52;
-    opacity: 0.85;
+    font-size: 15.5px;
+    line-height: 1.56;
+    opacity: 0.86;
   }
 
   .hc-actions {
@@ -455,22 +459,22 @@ const TABS = [
   .hc-dist-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-    gap: 24px;
+    gap: 32px;
     align-items: center;
   }
 
   .hc-dist-logos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
   }
 
   .hc-brand-tile {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 12px 11px;
-    border-radius: 13px;
+    gap: 10px;
+    padding: 15px 14px;
+    border-radius: 14px;
     background: var(--color-bg);
     border: 1px solid var(--color-line-strong);
     box-shadow: 0 4px 12px rgba(17, 17, 16, 0.045);
@@ -486,18 +490,18 @@ const TABS = [
   }
 
   .hc-brand-img {
-    height: 44px;
-    border-radius: 8px;
+    height: 60px;
+    border-radius: 9px;
     background: #FFFFF5;
     border: 1px solid var(--color-line);
     display: grid;
     place-items: center;
-    padding: 6px 8px;
+    padding: 8px 10px;
   }
 
   .hc-brand-img img {
     max-width: 100%;
-    max-height: 28px;
+    max-height: 36px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -506,14 +510,14 @@ const TABS = [
 
   .hc-brand-meta strong {
     display: block;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 800;
     color: #1A1A1A;
   }
 
   .hc-brand-meta span {
     display: block;
-    font-size: 9.5px;
+    font-size: 10.5px;
     color: var(--color-brand);
   }
 
@@ -575,15 +579,15 @@ const TABS = [
   }
 
   .hc-p-pill {
-    width: 128px;
-    height: 58px;
+    width: 152px;
+    height: 70px;
     flex: none;
-    border-radius: 12px;
+    border-radius: 13px;
     background: #FFFFF5;
     border: 1px solid rgba(158, 19, 50, 0.16);
     display: grid;
     place-items: center;
-    padding: 8px 12px;
+    padding: 10px 14px;
     box-shadow: 0 4px 10px rgba(17, 17, 16, 0.05);
     transition: border-color 180ms var(--ease), transform 180ms var(--ease);
   }
@@ -594,8 +598,8 @@ const TABS = [
   }
 
   .hc-p-pill img {
-    max-width: 96px;
-    max-height: 34px;
+    max-width: 112px;
+    max-height: 40px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -614,15 +618,15 @@ const TABS = [
   .hc-cap-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
   }
 
   .hc-cap-tile {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    padding: 13px 13px 14px;
-    border-radius: 13px;
+    gap: 12px;
+    padding: 18px 16px 19px;
+    border-radius: 14px;
     background: rgba(17, 17, 16, 0.36);
     border: 1px solid rgba(255, 255, 235, 0.16);
     color: #FFFFEB;
@@ -636,9 +640,9 @@ const TABS = [
   }
 
   .hc-cap-ico {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
     background: rgba(159, 242, 107, 0.14);
     border: 1px solid rgba(159, 242, 107, 0.32);
     color: #9FF26B;
@@ -648,22 +652,22 @@ const TABS = [
   }
 
   .hc-cap-ico svg {
-    width: 19px;
-    height: 19px;
+    width: 22px;
+    height: 22px;
   }
 
   .hc-cap-text strong {
     display: block;
-    font-size: 13px;
+    font-size: 14.5px;
     font-weight: 700;
     line-height: 1.24;
   }
 
   .hc-cap-text span {
     display: block;
-    font-size: 9.5px;
-    color: rgba(255, 255, 235, 0.72);
-    margin-top: 3px;
+    font-size: 10.5px;
+    color: rgba(255, 255, 235, 0.74);
+    margin-top: 4px;
   }
 
   /* TAB 04: TESTING CENTER (4 Official Exam Portals) */
@@ -719,19 +723,19 @@ const TABS = [
   }
 
   .hc-tc-logo-box {
-    height: 60px;
-    border-radius: 8px;
+    height: 76px;
+    border-radius: 9px;
     background: var(--color-bg);
     border: 1px solid var(--color-line);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6px 10px;
+    padding: 8px 12px;
   }
 
   .hc-tc-logo-box img {
-    max-width: 130px;
-    max-height: 44px;
+    max-width: 155px;
+    max-height: 54px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -739,9 +743,9 @@ const TABS = [
   }
 
   .hc-tc-logo-box img.icai-img {
-    height: 54px;
-    max-height: 54px;
-    max-width: 150px;
+    height: 68px;
+    max-height: 68px;
+    max-width: 170px;
   }
 
   .hc-tc-meta strong {
@@ -934,23 +938,24 @@ const TABS = [
       const pos = p * (totalCards - 1);
       const activeIdx = Math.round(pos);
       const vw = window.innerWidth;
-      const stepX = Math.min(720, Math.max(520, vw * 0.48));
-      const stepY = 185;
+      // Wide box-to-box separation so only ONE card is visible at rest — next enters cleanly on scroll
+      const stepX = Math.max(1340, vw * 1.12);
+      const stepY = 260;
 
       cards.forEach((card, i) => {
         const delta = i - pos;
         const absD = Math.abs(delta);
         const tx = -delta * stepX;
         const ty = delta * stepY;
-        const rot = -delta * 4.2;
-        const scale = Math.max(0.86, 1 - absD * 0.055);
-        const opacity = absD > 1.75 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.85) * 1.15);
+        const rot = -delta * 4.5;
+        const scale = Math.max(0.9, 1 - absD * 0.06);
+        const opacity = absD > 0.92 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.55) * 2.6);
         const z = 20 - Math.round(absD * 5);
 
         card.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         card.style.opacity = opacity.toFixed(3);
         card.style.zIndex = String(z);
-        card.style.pointerEvents = absD < 0.65 ? 'auto' : 'none';
+        card.style.pointerEvents = absD < 0.45 ? 'auto' : 'none';
       });
 
       jumps.forEach((btn, idx) => {
