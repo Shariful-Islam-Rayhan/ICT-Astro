@@ -1,0 +1,606 @@
+---
+import { DISTRIBUTION_BRANDS } from '../../data/distribution';
+
+const CARD_META: Record<
+  string,
+  {
+    theme: string;
+    m1Val: string;
+    m1Lbl: string;
+    m2Val: string;
+    m2Lbl: string;
+    badge: string;
+  }
+> = {
+  'caltor-ai': {
+    theme: 'theme-cream',
+    m1Val: '4 Wks',
+    m1Lbl: 'AI readiness sprint',
+    m2Val: '24/7',
+    m2Lbl: 'managed AI ops',
+    badge: 'ENTERPRISE AI PARTNER',
+  },
+  'zilk-ai': {
+    theme: 'theme-blush',
+    m1Val: '450+',
+    m1Lbl: 'AI & network modules',
+    m2Val: 'Auto',
+    m2Lbl: 'NMS & ZSAT audits',
+    badge: 'AUTONOMOUS NETOPS',
+  },
+  oring: {
+    theme: 'theme-emerald',
+    m1Val: '<30ms',
+    m1Lbl: 'O-Ring failover',
+    m2Val: '75°C',
+    m2Lbl: 'GCC heat rated',
+    badge: 'UAE LOCAL STOCK',
+  },
+  bivocom: {
+    theme: 'theme-champagne',
+    m1Val: '5G NR',
+    m1Lbl: 'dual-SIM edge',
+    m2Val: 'IP30+',
+    m2Lbl: 'rugged telemetry',
+    badge: 'INDUSTRIAL 5G / IOT',
+  },
+  npcom: {
+    theme: 'theme-burgundy',
+    m1Val: '400G',
+    m1Lbl: 'optical speed range',
+    m2Val: '85°C',
+    m2Lbl: 'extended-temp SFP+',
+    badge: '100% OEM CODED',
+  },
+};
+---
+
+<section class="dss-outer" id="distribution-showcase" aria-label="Authorized UAE Distribution Showcase">
+  <div class="dss-track" id="dss-track">
+    <div class="dss-shell" id="dss-shell">
+      <div class="dss-head">
+        <div class="mono dss-eyebrow">AUTHORIZED UAE DISTRIBUTION &middot; 5 GLOBAL LINES</div>
+        <h2 class="dss-title">Official distribution.<br />Built for UAE scale.</h2>
+      </div>
+
+      <div class="dss-stage" id="dss-stage">
+        {DISTRIBUTION_BRANDS.map((brand, idx) => {
+          const meta = CARD_META[brand.slug] ?? {
+            theme: 'theme-cream',
+            m1Val: 'UAE',
+            m1Lbl: 'direct supply',
+            m2Val: '100%',
+            m2Lbl: 'OEM genuine',
+            badge: 'AUTHORIZED',
+          };
+          return (
+            <article
+              class={`dss-card ${meta.theme}`}
+              data-dss-card={idx}
+            >
+              <div class="dss-card-left">
+                <div class="dss-brand-row">
+                  <div class="dss-logo-pill">
+                    <img src={brand.logo} alt={`${brand.name} official logo`} loading="lazy" />
+                  </div>
+                  <span class="mono dss-card-idx">0{idx + 1} / 05</span>
+                </div>
+
+                <div class="dss-origin mono">{brand.originTag}</div>
+                <p class="dss-summary">&ldquo;{brand.summary}&rdquo;</p>
+
+                <div class="dss-links">
+                  <a href={`/distribution/${brand.slug}/`} class="dss-link-main">
+                    Explore {brand.shortName} specs &rarr;
+                  </a>
+                  <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="dss-link-ext mono">
+                    {brand.domainLabel} &nearr;
+                  </a>
+                </div>
+              </div>
+
+              <div class="dss-card-right">
+                <span class="mono dss-r-badge">{meta.badge}</span>
+                <div class="dss-r-cats">
+                  {brand.categories.slice(0, 3).map((cat) => (
+                    <div class="dss-cat-chip">{cat}</div>
+                  ))}
+                </div>
+                <div class="dss-metrics">
+                  <div>
+                    <strong>{meta.m1Val}</strong>
+                    <span>{meta.m1Lbl}</span>
+                  </div>
+                  <div>
+                    <strong>{meta.m2Val}</strong>
+                    <span>{meta.m2Lbl}</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Bottom Quick-Jump Brand Progress Strip -->
+      <div class="dss-nav-strip" role="tablist" aria-label="Distribution brands">
+        {DISTRIBUTION_BRANDS.map((brand, idx) => (
+          <button
+            type="button"
+            class={`dss-nav-btn mono ${idx === 0 ? 'is-active' : ''}`}
+            data-dss-jump={idx}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            <span>0{idx + 1}</span>
+            <strong>{brand.shortName}</strong>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dss-outer {
+    background: var(--color-bg);
+    padding: 18px clamp(12px, 1.8vw, 24px);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .dss-track {
+    position: relative;
+    height: 360vh;
+  }
+
+  .dss-shell {
+    position: sticky;
+    top: 84px;
+    height: calc(100vh - 96px);
+    min-height: 610px;
+    max-height: 880px;
+    border-radius: 28px;
+    background: #141412;
+    border: 1px solid #2A2A24;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(26px, 3.2vw, 44px) clamp(20px, 3vw, 40px) 22px;
+    box-shadow: 0 24px 60px rgba(17, 17, 16, 0.16);
+  }
+
+  .dss-head {
+    text-align: center;
+    position: relative;
+    z-index: 4;
+    display: grid;
+    gap: 8px;
+  }
+
+  .dss-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: #FFB3C3;
+  }
+
+  .dss-title {
+    font-family: var(--font-sans);
+    font-size: clamp(30px, 3.4vw, 48px);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #FFFFEB;
+  }
+
+  /* Diagonal / Curved Scroll Stage */
+  .dss-stage {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 360px;
+  }
+
+  .dss-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(740px, 86vw);
+    border-radius: 24px;
+    padding: clamp(22px, 2.4vw, 30px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 22px;
+    align-items: stretch;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+    will-change: transform, opacity;
+    transform: translate(-50%, -50%);
+  }
+
+  /* 5 ICT-Harmonized Card Themes */
+  .theme-cream {
+    background: #FFFFF5;
+    color: #1A1A1A;
+    border: 1.5px solid #E4E4D0;
+  }
+
+  .theme-blush {
+    background: #F7E3E8;
+    color: #1A1A1A;
+    border: 1.5px solid #E5B8C4;
+  }
+
+  .theme-emerald {
+    background: linear-gradient(135deg, #104E26 0%, #1C7A3B 100%);
+    color: #FFFFEB;
+    border: 1.5px solid rgba(104, 209, 18, 0.35);
+  }
+
+  .theme-champagne {
+    background: #F2F2E0;
+    color: #1A1A1A;
+    border: 1.5px solid #C9C9B2;
+  }
+
+  .theme-burgundy {
+    background: linear-gradient(135deg, #6E0A20 0%, #9E1332 100%);
+    color: #FFFFEB;
+    border: 1.5px solid rgba(255, 179, 195, 0.32);
+  }
+
+  .dss-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dss-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dss-logo-pill {
+    height: 46px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #FFFFF5;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dss-logo-pill img {
+    max-height: 28px;
+    max-width: 132px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .dss-card-idx {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    opacity: 0.68;
+  }
+
+  .dss-origin {
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-brand);
+    font-weight: 600;
+  }
+
+  .theme-emerald .dss-origin,
+  .theme-burgundy .dss-origin {
+    color: #FFB3C3;
+  }
+
+  .theme-emerald .dss-origin {
+    color: #9FF26B;
+  }
+
+  .dss-summary {
+    font-size: clamp(16px, 1.5vw, 19.5px);
+    font-weight: 600;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+    margin: 2px 0;
+  }
+
+  .dss-links {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dss-link-main {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--color-brand);
+    transition: transform 180ms var(--ease);
+  }
+
+  .dss-link-main:hover {
+    transform: translateX(3px);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .theme-emerald .dss-link-main,
+  .theme-burgundy .dss-link-main {
+    color: #FFFFEB;
+  }
+
+  .dss-link-ext {
+    font-size: 11px;
+    opacity: 0.72;
+  }
+
+  .dss-link-ext:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  /* Right Visual Spec & Metric Tile (inspired by video's right portrait+metrics split) */
+  .dss-card-right {
+    border-radius: 16px;
+    padding: 18px 20px;
+    background: #141412;
+    color: #FFFFEB;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    border: 1px solid rgba(255, 255, 235, 0.12);
+  }
+
+  .theme-emerald .dss-card-right,
+  .theme-burgundy .dss-card-right {
+    background: rgba(17, 17, 16, 0.45);
+    border-color: rgba(255, 255, 235, 0.18);
+  }
+
+  .dss-r-badge {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: #FF4D73;
+  }
+
+  .theme-emerald .dss-r-badge {
+    color: #9FF26B;
+  }
+
+  .dss-r-cats {
+    display: grid;
+    gap: 7px;
+  }
+
+  .dss-cat-chip {
+    font-size: 12px;
+    line-height: 1.35;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 235, 0.08);
+    border: 1px solid rgba(255, 255, 235, 0.1);
+    color: rgba(255, 255, 235, 0.9);
+  }
+
+  .dss-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 235, 0.14);
+  }
+
+  .dss-metrics strong {
+    display: block;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 800;
+    line-height: 1.05;
+    color: #FFFFEB;
+    letter-spacing: -0.02em;
+  }
+
+  .dss-metrics span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 235, 0.72);
+    margin-top: 3px;
+  }
+
+  /* Bottom Brand Quick-Jump Strip */
+  .dss-nav-strip {
+    position: relative;
+    z-index: 25;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dss-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 235, 0.14);
+    background: rgba(255, 255, 235, 0.05);
+    color: rgba(255, 255, 235, 0.68);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), color 200ms var(--ease);
+  }
+
+  .dss-nav-btn strong {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .dss-nav-btn:hover,
+  .dss-nav-btn.is-active {
+    background: var(--color-brand);
+    border-color: #FF4D73;
+    color: #FFFFEB;
+  }
+
+  /* ==========================================================================
+     MOBILE & REDUCED MOTION (<= 960px)
+     ========================================================================== */
+  @media (max-width: 960px) {
+    .dss-track {
+      height: auto;
+    }
+
+    .dss-shell {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      border-radius: 20px;
+      padding: 28px 16px 24px;
+      gap: 22px;
+    }
+
+    .dss-stage {
+      min-height: 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .dss-card {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: 100%;
+      transform: none !important;
+      opacity: 1 !important;
+      grid-template-columns: 1fr;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .dss-nav-strip {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dss-track {
+      height: auto;
+    }
+    .dss-shell {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      gap: 24px;
+    }
+    .dss-stage {
+      display: grid;
+      gap: 18px;
+    }
+    .dss-card {
+      position: relative;
+      left: auto;
+      top: auto;
+      margin-inline: auto;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  const dssTrack = document.getElementById('dss-track');
+  const dssShell = document.getElementById('dss-shell');
+
+  if (dssTrack && dssShell) {
+    const cards = Array.from(dssTrack.querySelectorAll<HTMLElement>('[data-dss-card]'));
+    const jumps = Array.from(dssTrack.querySelectorAll<HTMLButtonElement>('[data-dss-jump]'));
+    const mqDesktop = window.matchMedia('(min-width: 961px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const totalCards = cards.length; // 5
+
+    let rafId = 0;
+
+    const updateCards = () => {
+      rafId = 0;
+      if (!mqDesktop.matches || mqReduced.matches) {
+        cards.forEach((c) => {
+          c.style.removeProperty('transform');
+          c.style.removeProperty('opacity');
+          c.style.removeProperty('z-index');
+        });
+        return;
+      }
+
+      const rect = dssTrack.getBoundingClientRect();
+      const stickyTop = 84;
+      const scrollable = Math.max(1, dssTrack.offsetHeight - dssShell.offsetHeight);
+      const raw = (stickyTop - rect.top) / scrollable;
+      const p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
+
+      // Continuous card cursor 0..4 (0 = Caltor, 4 = NPCOM)
+      const pos = p * (totalCards - 1);
+      const activeIdx = Math.round(pos);
+      const vw = window.innerWidth;
+      const stepX = Math.min(640, Math.max(460, vw * 0.44));
+      const stepY = 175;
+
+      cards.forEach((card, i) => {
+        // delta > 0 = upcoming card (bottom-left); delta < 0 = passed card (top-right)
+        const delta = i - pos;
+        const absD = Math.abs(delta);
+        const tx = -delta * stepX;
+        const ty = delta * stepY;
+        const rot = -delta * 4.4;
+        const scale = Math.max(0.86, 1 - absD * 0.055);
+        const opacity = absD > 1.75 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.85) * 1.15);
+        const z = 20 - Math.round(absD * 5);
+
+        card.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.style.zIndex = String(z);
+        card.style.pointerEvents = absD < 0.65 ? 'auto' : 'none';
+      });
+
+      jumps.forEach((btn, idx) => {
+        const on = idx === activeIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateCards);
+    };
+
+    jumps.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const trackTop = window.scrollY + dssTrack.getBoundingClientRect().top - 84;
+        const scrollable = Math.max(1, dssTrack.offsetHeight - dssShell.offsetHeight);
+        const targetY = trackTop + (idx / (totalCards - 1)) * scrollable;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+    });
+
+    updateCards();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    mqDesktop.addEventListener('change', schedule);
+    mqReduced.addEventListener('change', schedule);
+  }
+</script>
