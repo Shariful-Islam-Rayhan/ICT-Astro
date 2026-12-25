@@ -580,3 +580,25 @@ figure {
   color: var(--dark-text);
   border-bottom-color: var(--dark-line);
 }
+
+/* ---------- Mobile-First 44px Touch Targets (WCAG / Google Mobile Usability) ---------- */
+@media (max-width: 768px) {
+  .btn,
+  .input,
+  .select,
+  .menu-toggle,
+  .btn-ai-header,
+  .md-links a,
+  summary,
+  .faq-q,
+  .tab-btn,
+  .wf-tab,
+  button[type="submit"] {
+    min-height: 44px;
+  }
+
+  .menu-toggle,
+  .btn-ai-header {
+    min-width: 44px;
+  }
+}
