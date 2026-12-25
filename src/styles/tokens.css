@@ -35,61 +35,61 @@
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-info: var(--info);
-  --color-logo-box: #FCF9F4;
-  --shadow: 0 10px 30px rgba(14, 18, 20, 0.08);
+  --color-logo-box: #FAF7F0;
+  --shadow: 0 10px 30px rgba(30, 36, 41, 0.07);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-large: cubic-bezier(0.85, 0, 0, 1);
-  --t-micro: 140ms;
-  --t-ui: 220ms;
+  --t-micro: 180ms;
+  --t-ui: 280ms;
   --t-reveal: 420ms;
 }
 
-/* PALETTE 01 (DEFAULT): FINE PAPER (#F6F1EA) + CHARCOAL SLATE (#1B2026) + EDITORIAL CRIMSON (#C81E35) */
+/* PALETTE 01 (DEFAULT): WARM LINEN PAPER (#F4EFE6) + CHARCOAL SLATE (#1E2429) + TERRACOTTA HOVER (#A3523D) */
 :root,
 :root[data-palette="burgundy"] {
-  --color-bg: #F6F1EA;
-  --color-surface: #EFE8DE;
-  --color-surface-subtle: #EFE8DE;
-  --color-surface-hover: #E6DDD0;
-  --color-text: #182026;
-  --color-text-secondary: #5E5A54;
-  --color-text-muted: #7C776F;
-  --color-line: #E3DACD;
-  --color-line-strong: #CEC3B3;
-  --color-brand: #D61F33;
-  --color-brand-dark: #A61527;
-  --color-brand-soft: #FBE9EC;
-  --btn-primary-bg: #182026;
-  --btn-primary-hover: #D61F33;
-  --btn-primary-fg: #F6F1EA;
-  --btn-glow: rgba(27, 32, 38, 0.16);
-  --ict-ink: #1B2026;
-  --ict-slate: #5E5952;
-  --ict-stone: #F6F1EA;
-  --ict-white: #FCF9F4;
-  --ui-50: #FCF9F4;
-  --ui-100: #EFE8DE;
-  --ui-200: #E3DACD;
-  --ui-300: #CEC3B3;
-  --ui-700: #5E5952;
+  --color-bg: #F4EFE6;
+  --color-surface: #ECE5D8;
+  --color-surface-subtle: #EAE2D4;
+  --color-surface-hover: #E2D9C8;
+  --color-text: #1E2429;
+  --color-text-secondary: #5A554E;
+  --color-text-muted: #787168;
+  --color-line: #DFD6C5;
+  --color-line-strong: #CBBFA9;
+  --color-brand: #A3523D;
+  --color-brand-dark: #873F2D;
+  --color-brand-soft: #F7EAE5;
+  --btn-primary-bg: #1E2429;
+  --btn-primary-hover: #A3523D;
+  --btn-primary-fg: #F4EFE6;
+  --btn-glow: rgba(30, 36, 41, 0.16);
+  --ict-ink: #1E2429;
+  --ict-slate: #5A554E;
+  --ict-stone: #F4EFE6;
+  --ict-white: #FAF7F0;
+  --ui-50: #FAF7F0;
+  --ui-100: #ECE5D8;
+  --ui-200: #DFD6C5;
+  --ui-300: #CBBFA9;
+  --ui-700: #5A554E;
   --ui-800: #2C3137;
-  --ui-900: #1B2026;
+  --ui-900: #1E2429;
   --ui-950: #14181D;
-  --dark-bg: #181E24;
-  --dark-surface: #20272F;
-  --dark-raised: #29313B;
-  --dark-line: #363F4A;
-  --dark-text: #F6F1EA;
-  --dark-text-secondary: #CEC8BF;
-  --dark-accent: #F26B5B;
-  --dark-brand-soft: #36161C;
-  --seq-1: #FBE9EC;
-  --seq-2: #F5B5BF;
-  --seq-3: #E04B62;
-  --seq-4: #C81E35;
-  --seq-5: #8E1124;
-  --gradient-field: linear-gradient(135deg, #181E24 0%, #34131B 58%, #9E1332 100%);
-  --gradient-light-field: linear-gradient(135deg, #F6F1EA 0%, #EDE4D8 100%);
+  --dark-bg: #1B2025;
+  --dark-surface: #232A31;
+  --dark-raised: #2C343D;
+  --dark-line: #3A434E;
+  --dark-text: #F4EFE6;
+  --dark-text-secondary: #CCC5BA;
+  --dark-accent: #E28868;
+  --dark-brand-soft: #3B231E;
+  --seq-1: #F7EAE5;
+  --seq-2: #E6BFB3;
+  --seq-3: #C9765E;
+  --seq-4: #A3523D;
+  --seq-5: #773626;
+  --gradient-field: linear-gradient(135deg, #1B2025 0%, #34211D 58%, #873F2D 100%);
+  --gradient-light-field: linear-gradient(135deg, #F4EFE6 0%, #EAE1D2 100%);
 }
 
 /* PALETTE 02: WISPR FATHOM FOREST & ICT GREEN (#034F46 + #FFFFEB) */

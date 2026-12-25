@@ -14,57 +14,85 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
       </p>
     </div>
 
+    <!-- Compact Microsoft Flagship Ribbon -->
     <div class="ms-flagship">
-      <div class="ms-left">
-        <span class="tag brand"><i></i>FLAGSHIP MICROSOFT HUB</span>
-        <h3>Full-stack Microsoft 365, Azure, Defender &amp; Copilot delivery</h3>
-        <p class="muted">
-          From zero-downtime Exchange Online migrations and Teams Voice to Intune MDM hardening and AI Copilot readiness assessments across UAE organizations.
-        </p>
+      <div class="ms-top-bar">
+        <div>
+          <span class="tag brand"><i></i>FLAGSHIP MICROSOFT HUB</span>
+          <h3>Full-stack Microsoft 365, Azure, Defender &amp; Copilot delivery</h3>
+        </div>
         <div class="ms-ctas">
-          <a href="/partners/microsoft/" class="btn primary">Explore Microsoft Hub</a>
-          <a href="/contact/?tab=solutions" class="btn secondary">Request Microsoft Quote</a>
+          <a href="/partners/microsoft/" class="btn primary sm">Explore Microsoft Hub</a>
+          <a href="/contact/?tab=solutions" class="btn secondary sm">Request Quote</a>
         </div>
       </div>
 
-      <div class="ms-grid">
+      <div class="ms-grid-4">
         {MICROSOFT_PILLARS.map((p) => (
           <a href={`/partners/microsoft/${p.slug}/`} class="ms-cell">
             <span class="mono ms-code">{p.code}</span>
             <strong>{p.title}</strong>
             <p>{p.desc}</p>
-            <em class="vc-more mono">View details &rarr;</em>
           </a>
         ))}
       </div>
     </div>
 
-    <div class="pg-wrap">
-      {PARTNER_GROUPS.map((grp) => (
-        <div class="pg-group">
-          <div class="pg-title mono">{grp.group}</div>
-          <div class="vendor-grid">
-            {grp.vendors.map((v) => (
-              <a href={v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`} class="vendor-card">
-                <div class="vc-logo-stage" style="height:52px;padding:2px 4px 12px;border-bottom:1px solid var(--color-line);display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
-                  {v.logo ? (
-                    <img src={v.logo} alt={`${v.name} logo`} style="max-width:136px;max-height:36px;width:auto;height:auto;object-fit:contain;display:block;" loading="lazy" decoding="async" />
-                  ) : (
-                    <strong class="mono">{v.name}</strong>
-                  )}
-                </div>
+    <!-- Unique Compact Interactive Tabbed Partner Dock -->
+    <div class="partner-dock" id="partner-dock">
+      <div class="pd-header">
+        <div class="pd-tabs" role="tablist" aria-label="Partner Categories">
+          {PARTNER_GROUPS.map((grp, idx) => (
+            <button
+              type="button"
+              class={`pd-tab mono ${idx === 0 ? 'is-active' : ''}`}
+              data-pd-filter={String(idx)}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {grp.group}
+              <span class="pd-cnt">{grp.vendors.length}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            class="pd-tab mono"
+            data-pd-filter="all"
+            aria-selected="false"
+          >
+            All Partners
+            <span class="pd-cnt">{TOTAL_PARTNER_COUNT}+</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pd-grid" id="pd-grid">
+        {PARTNER_GROUPS.flatMap((grp, gIdx) =>
+          grp.vendors.map((v) => (
+            <a
+              href={v.slug === 'microsoft' ? '/partners/microsoft/' : `/partners/${v.slug}/`}
+              class={`pd-card ${gIdx !== 0 ? 'is-hidden' : ''}`}
+              data-pd-group={String(gIdx)}
+              title={`${v.name} — ${v.focus}`}
+            >
+              <div class="pd-logo-stage">
+                {v.logo ? (
+                  <img src={v.logo} alt={`${v.name} logo`} loading="lazy" decoding="async" />
+                ) : (
+                  <strong class="mono">{v.name}</strong>
+                )}
+              </div>
+              <div class="pd-meta">
                 <strong>{v.name}</strong>
                 <span>{v.focus}</span>
-                <em class="vc-more mono">View details &rarr;</em>
-              </a>
-            ))}
-          </div>
-        </div>
-      ))}
+              </div>
+            </a>
+          ))
+        )}
+      </div>
     </div>
 
-    <div style="margin-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">
-      <span class="muted-sm">Includes 5 global distribution brands: Caltor, Zilk, ORing, Bivocom &amp; NPCOM.</span>
+    <div class="pd-footer">
+      <span class="muted-sm">Includes 6 global distribution brands: Caltor, Zilk, ORing, Bivocom, NPCOM &amp; Eoptolink.</span>
       <a href="/partners/" class="btn tertiary">View complete Partner Directory &rarr;</a>
     </div>
   </div>
@@ -72,63 +100,65 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
 
 <style>
   .ms-flagship {
-    background: var(--color-surface);
+    background: var(--color-logo-box);
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-lg);
-    padding: clamp(24px, 3.2vw, 36px);
+    padding: clamp(18px, 2.4vw, 26px);
     display: grid;
-    grid-template-columns: minmax(0, 4.4fr) minmax(0, 7.6fr);
-    gap: 28px;
-    margin-bottom: 32px;
+    gap: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(30, 36, 41, 0.045);
   }
 
-  @media (max-width: 1020px) {
-    .ms-flagship {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .ms-left {
-    display: grid;
-    align-content: start;
+  .ms-top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
     gap: 14px;
   }
 
-  .ms-left h3 {
-    font-size: clamp(22px, 2.4vw, 28px);
+  .ms-top-bar h3 {
+    font-size: clamp(19px, 2vw, 24px);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: 1.18;
     letter-spacing: -0.02em;
+    margin-top: 8px;
   }
 
   .ms-ctas {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 8px;
   }
 
-  .ms-grid {
+  .ms-grid-4 {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  @media (max-width: 620px) {
-    .ms-grid {
+  @media (max-width: 1020px) {
+    .ms-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .ms-grid-4 {
       grid-template-columns: 1fr;
     }
   }
 
   .ms-cell {
     border: 1px solid var(--color-line);
-    border-radius: var(--radius-sm);
+    border-radius: 10px;
     background: var(--color-bg);
-    padding: 14px 16px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    transition: border-color var(--t-micro) var(--ease), transform 220ms var(--ease);
+    gap: 4px;
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease);
   }
 
   .ms-cell:hover {
@@ -137,128 +167,225 @@ import { MICROSOFT_PILLARS, PARTNER_GROUPS, TOTAL_PARTNER_COUNT } from '../../da
   }
 
   .ms-code {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--color-brand);
+    font-weight: 600;
   }
 
   .ms-cell strong {
-    font-size: 14.5px;
+    font-size: 13.5px;
+    color: var(--color-text);
   }
 
   .ms-cell p {
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--color-text-secondary);
-    line-height: 1.45;
-  }
-
-  .pg-wrap {
-    display: grid;
-    gap: 26px;
-  }
-
-  .pg-title {
-    font-size: 11.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-brand);
-    margin-bottom: 10px;
-  }
-
-  .vendor-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 14px;
-  }
-
-  .vendor-card {
-    position: relative;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  /* Unique Compact Tabbed Partner Dock */
+  .partner-dock {
     background: var(--color-logo-box);
     border: 1px solid var(--color-line-strong);
-    border-radius: 12px;
-    padding: 16px 16px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    box-shadow:
-      0 4px 14px rgba(17, 17, 16, 0.055),
-      0 1px 3px rgba(17, 17, 16, 0.04),
-      inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    transition:
-      border-color var(--t-micro) var(--ease),
-      transform 220ms var(--ease),
-      box-shadow 220ms var(--ease);
+    border-radius: var(--radius-lg);
+    padding: clamp(16px, 2.2vw, 24px);
+    display: grid;
+    gap: 16px;
+    box-shadow: 0 6px 20px rgba(30, 36, 41, 0.045);
   }
 
-  .vendor-card::before {
+  .pd-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pd-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 260ms var(--ease),
+      border-color 260ms var(--ease),
+      color 260ms var(--ease),
+      transform 200ms var(--ease);
+  }
+
+  .pd-tab:hover {
+    background: #A3523D;
+    border-color: #A3523D;
+    color: #FAF7F0;
+    transform: translateY(-1px);
+  }
+
+  .pd-tab.is-active {
+    background: #1E2429;
+    border-color: #1E2429;
+    color: #F4EFE6;
+  }
+
+  .pd-cnt {
+    font-size: 10px;
+    opacity: 0.72;
+  }
+
+  .pd-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (max-width: 1140px) {
+    .pd-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 780px) {
+    .pd-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .pd-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pd-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line);
+    border-radius: 11px;
+    padding: 11px 11px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    transition:
+      border-color 220ms var(--ease),
+      transform 220ms var(--ease),
+      box-shadow 220ms var(--ease),
+      background-color 220ms var(--ease);
+  }
+
+  .pd-card.is-hidden {
+    display: none;
+  }
+
+  .pd-card::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
     height: 2.5px;
     background: var(--color-brand);
     opacity: 0;
-    transition: opacity var(--t-micro) var(--ease);
+    transition: opacity 220ms var(--ease);
   }
 
-  .vendor-card:hover {
+  .pd-card:hover {
     border-color: var(--color-brand);
-    transform: translateY(-4px);
-    box-shadow:
-      0 14px 28px rgba(158, 19, 50, 0.11),
-      0 4px 10px rgba(17, 17, 16, 0.05),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
+    background: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(163, 82, 61, 0.11);
   }
 
-  .vendor-card:hover::before {
+  .pd-card:hover::before {
     opacity: 1;
   }
 
-  .vc-more {
-    display: inline-block;
-    margin-top: auto;
-    padding-top: 6px;
-    font-style: normal;
-    font-size: 10.5px;
-    color: var(--color-brand);
-    letter-spacing: 0.04em;
-    transition: transform var(--t-micro) var(--ease);
-  }
-
-  .vendor-card:hover .vc-more {
-    transform: translateX(3px);
-  }
-
-  .vc-logo-stage {
-    height: 52px;
-    padding: 2px 4px 12px;
-    border-bottom: 1px solid var(--color-line);
+  .pd-logo-stage {
+    height: 44px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-line);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 8px;
+    padding: 6px 8px;
   }
 
-  .vc-logo-stage img {
-    max-width: 136px;
-    max-height: 36px;
+  .pd-logo-stage img {
+    max-width: 108px;
+    max-height: 28px;
     width: auto;
     height: auto;
     object-fit: contain;
     display: block;
-    transition: transform var(--t-micro) var(--ease);
+    transition: transform 200ms var(--ease);
   }
 
-  .vendor-card:hover .vc-logo-stage img {
-    transform: scale(1.04);
+  .pd-card:hover .pd-logo-stage img {
+    transform: scale(1.06);
   }
 
-  .vendor-card strong {
-    font-size: 14px;
+  .pd-meta {
+    display: grid;
+    gap: 2px;
   }
 
-  .vendor-card span {
-    font-size: 11.5px;
+  .pd-meta strong {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pd-meta span {
+    font-size: 10.5px;
     color: var(--color-text-secondary);
-    line-height: 1.38;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pd-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
   }
 </style>
+
+<script>
+  const dock = document.getElementById('partner-dock');
+  if (dock) {
+    const tabs = Array.from(dock.querySelectorAll<HTMLButtonElement>('[data-pd-filter]'));
+    const cards = Array.from(dock.querySelectorAll<HTMLElement>('[data-pd-group]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.pdFilter;
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        cards.forEach((c) => {
+          const show = target === 'all' || c.dataset.pdGroup === target;
+          c.classList.toggle('is-hidden', !show);
+        });
+      });
+    });
+  }
+</script>

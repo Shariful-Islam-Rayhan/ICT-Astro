@@ -36,13 +36,9 @@
   </div>
 </div>
 
-<!-- Homepage-Only Left-Side Glowing Vertical Scroll-Progress Line -->
+<!-- Homepage-Only Left-Side Thick Glowing Vertical Scroll Beam (Trackless & Orbless) -->
 <div class="home-scroll-rail" id="home-scroll-rail" aria-hidden="true">
-  <div class="hsr-track">
-    <div class="hsr-beam" id="hsr-beam">
-      <span class="hsr-tip"></span>
-    </div>
-  </div>
+  <div class="hsr-beam" id="hsr-beam"></div>
 </div>
 
 <style>
@@ -235,12 +231,12 @@
   }
 
   /* ==========================================================================
-     HOMEPAGE-ONLY LEFT GLOWING VERTICAL SCROLL LINE (More Visible & Inward)
+     HOMEPAGE-ONLY LEFT GLOWING VERTICAL SCROLL BEAM (Thicker, Trackless, Orbless)
      ========================================================================== */
   .home-scroll-rail {
     position: fixed;
-    left: 24px;
-    top: 86px;
+    left: 22px;
+    top: 88px;
     bottom: 84px;
     width: 14px;
     z-index: 44;
@@ -249,45 +245,21 @@
     justify-content: center;
   }
 
-  .hsr-track {
-    position: relative;
-    width: 8px;
-    height: 100%;
-    border-radius: 99px;
-    background: rgba(206, 195, 179, 0.34);
-    border: 1px solid rgba(242, 145, 61, 0.16);
-  }
-
   .hsr-beam {
-    position: absolute;
-    top: 0;
-    left: -1px;
-    right: -1px;
-    height: 5%;
-    border-radius: 99px;
+    position: relative;
+    width: 11px;
+    height: 6%;
+    border-radius: 999px;
     background: linear-gradient(
-      90deg,
-      #F28D38 0%,
-      #FFF4E6 50%,
-      #F28D38 100%
+      180deg,
+      #E48A4F 0%,
+      #F6BA7E 48%,
+      #A3523D 100%
     );
     box-shadow:
-      0 0 14px rgba(242, 141, 56, 0.8),
-      0 0 28px rgba(242, 141, 56, 0.45);
+      0 0 16px rgba(228, 138, 79, 0.58),
+      0 0 32px rgba(163, 82, 61, 0.28);
     will-change: height;
-  }
-
-  .hsr-tip {
-    position: absolute;
-    left: 50%;
-    bottom: -6px;
-    width: 13px;
-    height: 13px;
-    border-radius: 99px;
-    transform: translateX(-50%);
-    background: #FFF9F2;
-    border: 2.5px solid #F28D38;
-    box-shadow: 0 0 16px rgba(242, 141, 56, 1);
   }
 
   @media (max-width: 1320px) {
@@ -355,21 +327,54 @@
     intro.remove();
   }
 
-  // Homepage-Only Bidirectional Left Glowing Scroll Beam
+  // Force homepage reload / logo click to always start cleanly at top (Tab 01 Distribution)
+  if (!window.location.hash) {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    window.addEventListener('pageshow', () => {
+      if (!window.location.hash) window.scrollTo(0, 0);
+    });
+  }
+
+  // Homepage-Only Silky-Smooth Lerped Left Glowing Scroll Beam
   const beam = document.getElementById('hsr-beam');
   if (beam) {
-    let rafId = 0;
-    const updateBeam = () => {
-      rafId = 0;
+    let targetH = 6;
+    let currentH = 6;
+    let animating = false;
+
+    const computeTarget = () => {
       const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, window.scrollY / docH));
-      const h = 5 + p * 95;
-      beam.style.height = `${h.toFixed(2)}%`;
+      targetH = 6 + p * 94;
     };
+
+    const tickBeam = () => {
+      const diff = targetH - currentH;
+      if (Math.abs(diff) < 0.06) {
+        currentH = targetH;
+        beam.style.height = `${currentH.toFixed(2)}%`;
+        animating = false;
+        return;
+      }
+      currentH += diff * 0.14;
+      beam.style.height = `${currentH.toFixed(2)}%`;
+      window.requestAnimationFrame(tickBeam);
+    };
+
     const sched = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateBeam);
+      computeTarget();
+      if (!animating) {
+        animating = true;
+        window.requestAnimationFrame(tickBeam);
+      }
     };
-    updateBeam();
+
+    computeTarget();
+    currentH = targetH;
+    beam.style.height = `${currentH.toFixed(2)}%`;
     window.addEventListener('scroll', sched, { passive: true });
     window.addEventListener('resize', sched, { passive: true });
   }

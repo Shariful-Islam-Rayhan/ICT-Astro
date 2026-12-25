@@ -1,8 +1,5 @@
 ---
 import { SOLUTIONS } from '../../data/solutions';
-
-const featured = SOLUTIONS.slice(0, 12);
-const specialized = SOLUTIONS.slice(12);
 ---
 
 <section class="section-band" id="solutions">
@@ -12,188 +9,145 @@ const specialized = SOLUTIONS.slice(12);
         <div class="eyebrow">§ 03 · {SOLUTIONS.length} Enterprise Solution Pillars</div>
         <h2 class="h2-section">Enterprise IT Solutions Hub</h2>
       </div>
-      <div style="display:grid;gap:14px;justify-items:start;">
+      <div style="display:grid;gap:12px;justify-items:start;">
         <p class="lead">
-          Deeply engineered infrastructure across Zero Trust cyber security, enterprise networking, video conferencing meeting rooms, IT AMC, data centers, industrial IoT, and proactive managed operations.
+          All {SOLUTIONS.length} engineered UAE enterprise IT, cyber security, networking, cloud, industrial IoT, AV, and managed infrastructure solutions in one compact index.
         </p>
         <a href="/solutions/" class="btn tertiary">Explore all {SOLUTIONS.length} dedicated solution pages &rarr;</a>
       </div>
     </div>
 
-    <div class="sol-grid">
-      {featured.map((sol) => (
-        <a href={`/solutions/${sol.slug}/`} class="card sol-card">
+    <div class="sol-grid-4">
+      {SOLUTIONS.map((sol) => (
+        <a href={`/solutions/${sol.slug}/`} class="sol-mini-card">
           <div class="sol-top">
             <span class="mono sol-idx">{sol.index}</span>
-            <span class="tag">{sol.category}</span>
+            <span class="sol-cat mono">{sol.category}</span>
           </div>
-          <h3 class="h3-card">{sol.title}</h3>
-          <p class="muted-sm">{sol.summary}</p>
-          <div class="sol-topics">
-            {sol.subTopics.slice(0, 3).map((t) => <span>{t}</span>)}
-          </div>
+          <h3 class="sol-title">{sol.shortTitle || sol.title}</h3>
+          <p class="sol-desc">{sol.summary}</p>
           <div class="sol-foot mono">
-            <span>{sol.partners.slice(0, 3).join(' · ')}</span>
-            <strong>Open &rarr;</strong>
+            <span class="sol-vendors">{sol.partners.slice(0, 2).join(' · ')}</span>
+            <strong class="sol-open">Open &rarr;</strong>
           </div>
         </a>
       ))}
     </div>
-
-    {specialized.length > 0 && (
-      <div class="sol-more-strip">
-        <div class="mono sms-kicker">SPECIALIZED UAE SOLUTIONS · DIRECT DEEP LINKS</div>
-        <div class="sms-grid">
-          {specialized.map((sol) => (
-            <a href={`/solutions/${sol.slug}/`} class="sms-link">
-              <span class="mono sms-idx">{sol.index}</span>
-              <strong>{sol.shortTitle}</strong>
-              <span class="sms-arr">&rarr;</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    )}
   </div>
 </section>
 
 <style>
-  .sol-grid {
+  .sol-grid-4 {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  @media (max-width: 1024px) {
-    .sol-grid {
+  @media (max-width: 1120px) {
+    .sol-grid-4 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
-  @media (max-width: 640px) {
-    .sol-grid {
+  @media (max-width: 580px) {
+    .sol-grid-4 {
       grid-template-columns: 1fr;
     }
   }
 
-  .sol-card {
+  .sol-mini-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    background: var(--color-surface);
+    gap: 8px;
+    padding: 14px 15px 13px;
+    border-radius: 13px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    box-shadow: 0 3px 10px rgba(30, 36, 41, 0.035);
+    transition:
+      border-color 220ms var(--ease),
+      transform 220ms var(--ease),
+      box-shadow 220ms var(--ease),
+      background-color 220ms var(--ease);
   }
 
-  .sol-card:hover {
+  .sol-mini-card:hover {
     border-color: var(--color-brand);
+    background: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(163, 82, 61, 0.11);
   }
 
   .sol-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
   }
 
   .sol-idx {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 600;
     color: var(--color-brand);
   }
 
-  .sol-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
+  .sol-cat {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
   }
 
-  .sol-topics span {
-    font-size: 11.5px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--color-surface-subtle);
+  .sol-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+  }
+
+  .sol-desc {
+    font-size: 12.5px;
+    line-height: 1.44;
     color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .sol-foot {
     margin-top: auto;
-    padding-top: 10px;
+    padding-top: 8px;
     border-top: 1px solid var(--color-line);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
+    gap: 6px;
+    font-size: 10.5px;
     color: var(--color-text-muted);
   }
 
-  .sol-foot strong {
-    color: var(--color-brand);
-  }
-
-  .sol-more-strip {
-    margin-top: 26px;
-    padding: 20px 22px;
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-line-strong);
-    display: grid;
-    gap: 14px;
-  }
-
-  .sms-kicker {
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--color-brand);
-  }
-
-  .sms-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  @media (max-width: 1100px) {
-    .sms-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 520px) {
-    .sms-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .sms-link {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--color-logo-box);
-    border: 1px solid var(--color-line-strong);
-    font-size: 13px;
-    transition: border-color var(--t-micro), transform var(--t-micro);
-  }
-
-  .sms-link:hover {
-    border-color: var(--color-brand);
-    transform: translateY(-2px);
-  }
-
-  .sms-idx {
-    font-size: 10.5px;
-    color: var(--color-brand);
-  }
-
-  .sms-link strong {
-    flex: 1;
+  .sol-vendors {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .sms-arr {
+  .sol-open {
     color: var(--color-brand);
-    font-weight: 700;
+    white-space: nowrap;
+    flex: none;
+    transition: transform 180ms var(--ease);
+  }
+
+  .sol-mini-card:hover .sol-open {
+    transform: translateX(3px);
   }
 </style>

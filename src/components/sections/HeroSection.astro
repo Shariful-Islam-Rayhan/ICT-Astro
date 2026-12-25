@@ -4,8 +4,10 @@ import { DISTRIBUTION_BRANDS } from '../../data/distribution';
 import { ALL_PARTNERS } from '../../data/partners';
 import { EXAM_PARTNERS } from '../../data/testingCenter';
 
-const partnerRow1 = ALL_PARTNERS.slice(0, Math.ceil(ALL_PARTNERS.length / 2));
-const partnerRow2 = ALL_PARTNERS.slice(Math.ceil(ALL_PARTNERS.length / 2));
+const third = Math.ceil(ALL_PARTNERS.length / 3);
+const partnerRow1 = ALL_PARTNERS.slice(0, third);
+const partnerRow2 = ALL_PARTNERS.slice(third, third * 2);
+const partnerRow3 = ALL_PARTNERS.slice(third * 2);
 
 const CAPABILITIES = [
   { icon: 'net', title: 'Enterprise Networking', sub: 'Cisco · H3C · SD-WAN', href: '/solutions/enterprise-networking-solutions/' },
@@ -76,7 +78,7 @@ const TABS = [
           </div>
         </article>
 
-        <!-- TAB 02: PARTNERS (35+ Global Partners Animated Dual-Row Showcase) -->
+        <!-- TAB 02: PARTNERS (35+ Global Partners Animated 3-Row Showcase) -->
         <article class="hds-card hds-theme-blush" data-hds-card="1">
           <div class="hc-partners-wrap">
             <div class="hc-part-top">
@@ -104,6 +106,16 @@ const TABS = [
               <div class="hc-marquee-row row-right">
                 <div class="hc-marquee-track">
                   {[...partnerRow2, ...partnerRow2].map((p) => (
+                    <a href={`/partners/${p.slug}/`} class="hc-p-pill" title={`${p.name} — ${p.focus}`}>
+                      <img src={p.logo} alt={`${p.name} logo`} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div class="hc-marquee-row row-left-slow">
+                <div class="hc-marquee-track">
+                  {[...partnerRow3, ...partnerRow3].map((p) => (
                     <a href={`/partners/${p.slug}/`} class="hc-p-pill" title={`${p.name} — ${p.focus}`}>
                       <img src={p.logo} alt={`${p.name} logo`} loading="lazy" />
                     </a>
@@ -283,14 +295,14 @@ const TABS = [
     min-height: 610px;
     max-height: 890px;
     border-radius: 26px;
-    background: linear-gradient(150deg, #EFE7DC 0%, #E6DBCB 55%, #DFD1BD 100%);
-    border: 1px solid #CEC3B3;
+    background: linear-gradient(155deg, #ECE5D8 0%, #E3D9C7 55%, #D9CDB8 100%);
+    border: 1px solid #CBBFA9;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: clamp(20px, 2.4vw, 34px) clamp(18px, 2.8vw, 36px) 20px;
-    box-shadow: 0 18px 48px rgba(24, 32, 38, 0.08);
+    box-shadow: 0 18px 48px rgba(30, 36, 41, 0.08);
   }
 
   .hds-head {
@@ -329,7 +341,7 @@ const TABS = [
   }
 
   .hds-green {
-    color: #D61F33;
+    color: #A3523D;
   }
 
   /* Diagonal / Curved Scroll Stage */
@@ -357,27 +369,31 @@ const TABS = [
   }
 
   .hds-theme-cream {
-    background: #FFFFF5;
-    color: #1A1A1A;
-    border: 1.5px solid #E4E4D0;
+    background: linear-gradient(145deg, #FAF7F0 0%, #F4EFE6 100%);
+    color: #1E2429;
+    border: 1.5px solid #DFD6C5;
+    box-shadow: 0 24px 56px rgba(30, 36, 41, 0.12);
   }
 
   .hds-theme-blush {
-    background: #F7E3E8;
-    color: #1A1A1A;
-    border: 1.5px solid #E5B8C4;
+    background: linear-gradient(145deg, #F6EAE4 0%, #EEDBD2 100%);
+    color: #1E2429;
+    border: 1.5px solid #DFC4B8;
+    box-shadow: 0 24px 56px rgba(163, 82, 61, 0.14);
   }
 
   .hds-theme-emerald {
-    background: linear-gradient(135deg, #0E4A24 0%, #1B7438 100%);
-    color: #FFFFEB;
-    border: 1.5px solid rgba(104, 209, 18, 0.35);
+    background: linear-gradient(138deg, #1E2429 0%, #2A2422 54%, #3D2821 100%);
+    color: #F4EFE6;
+    border: 1.5px solid rgba(226, 136, 104, 0.34);
+    box-shadow: 0 28px 64px rgba(20, 22, 24, 0.34);
   }
 
   .hds-theme-burgundy {
-    background: linear-gradient(135deg, #6E0A20 0%, #9E1332 100%);
-    color: #FFFFEB;
-    border: 1.5px solid rgba(255, 179, 195, 0.32);
+    background: linear-gradient(138deg, #431820 0%, #63222E 58%, #7C2B37 100%);
+    color: #F4EFE6;
+    border: 1.5px solid rgba(244, 200, 166, 0.28);
+    box-shadow: 0 28px 64px rgba(67, 24, 32, 0.34);
   }
 
   .hc-kicker {
@@ -388,8 +404,8 @@ const TABS = [
     font-weight: 600;
   }
 
-  .hc-k-light { color: #9FF26B; }
-  .hc-k-rose { color: #FFB3C3; }
+  .hc-k-light { color: #F2B08A; }
+  .hc-k-rose { color: #F4C8A6; }
 
   .hds-card h2 {
     font-size: clamp(26px, 2.7vw, 36px);
@@ -422,34 +438,38 @@ const TABS = [
   .hc-btn-light {
     display: inline-flex;
     align-items: center;
-    padding: 9px 16px;
-    border-radius: 8px;
-    background: #FFFFEB;
-    color: #141412;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #F4EFE6;
+    color: #1E2429;
     font-size: 13px;
     font-weight: 700;
-    transition: transform 180ms var(--ease);
+    transition: background-color 300ms var(--ease), color 300ms var(--ease), transform 220ms var(--ease);
   }
 
   .hc-btn-light:hover {
+    background: #A3523D;
+    color: #FAF7F0;
     transform: translateY(-2px);
   }
 
   .hc-btn-ghost {
     display: inline-flex;
     align-items: center;
-    padding: 9px 15px;
-    border-radius: 8px;
-    background: rgba(255, 255, 235, 0.12);
-    border: 1px solid rgba(255, 255, 235, 0.28);
-    color: #FFFFEB;
+    padding: 10px 17px;
+    border-radius: 999px;
+    background: rgba(244, 239, 230, 0.1);
+    border: 1px solid rgba(244, 239, 230, 0.28);
+    color: #F4EFE6;
     font-size: 13px;
     font-weight: 700;
-    transition: background-color 180ms var(--ease);
+    transition: background-color 300ms var(--ease), border-color 300ms var(--ease), transform 220ms var(--ease);
   }
 
   .hc-btn-ghost:hover {
-    background: rgba(255, 255, 235, 0.22);
+    background: #A3523D;
+    border-color: #A3523D;
+    transform: translateY(-1px);
   }
 
   /* TAB 01: DISTRIBUTION (6 Brand Logos 3x2 Animated Tiles) */
@@ -536,11 +556,11 @@ const TABS = [
 
   .hc-marquee-box {
     display: grid;
-    gap: 10px;
+    gap: 9px;
     overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    padding-block: 4px;
+    padding-block: 2px;
   }
 
   .hc-marquee-row {
@@ -554,11 +574,15 @@ const TABS = [
   }
 
   .row-left .hc-marquee-track {
-    animation: marqueeL 34s linear infinite;
+    animation: marqueeL 30s linear infinite;
   }
 
   .row-right .hc-marquee-track {
-    animation: marqueeR 38s linear infinite;
+    animation: marqueeR 34s linear infinite;
+  }
+
+  .row-left-slow .hc-marquee-track {
+    animation: marqueeL 38s linear infinite;
   }
 
   .hc-marquee-box:hover .hc-marquee-track {
@@ -576,27 +600,27 @@ const TABS = [
   }
 
   .hc-p-pill {
-    width: 152px;
-    height: 70px;
+    width: 144px;
+    height: 58px;
     flex: none;
-    border-radius: 13px;
-    background: #FFFFF5;
-    border: 1px solid rgba(158, 19, 50, 0.16);
+    border-radius: 12px;
+    background: #FAF7F0;
+    border: 1px solid rgba(163, 82, 61, 0.2);
     display: grid;
     place-items: center;
-    padding: 10px 14px;
-    box-shadow: 0 4px 10px rgba(17, 17, 16, 0.05);
-    transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+    padding: 8px 12px;
+    box-shadow: 0 4px 10px rgba(30, 36, 41, 0.05);
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease);
   }
 
   .hc-p-pill:hover {
-    border-color: var(--color-brand);
+    border-color: #A3523D;
     transform: translateY(-2px);
   }
 
   .hc-p-pill img {
-    max-width: 112px;
-    max-height: 40px;
+    max-width: 104px;
+    max-height: 34px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -611,7 +635,7 @@ const TABS = [
     opacity: 0.85;
   }
 
-  /* TAB 03: CAPABILITIES & SOLUTIONS (8 Animated Icon Tiles) */
+  /* TAB 03: CAPABILITIES & SOLUTIONS (8 Luxury Frosted Animated Icon Tiles) */
   .hc-cap-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -623,29 +647,33 @@ const TABS = [
     flex-direction: column;
     gap: 12px;
     padding: 18px 16px 19px;
-    border-radius: 14px;
-    background: rgba(17, 17, 16, 0.36);
-    border: 1px solid rgba(255, 255, 235, 0.16);
-    color: #FFFFEB;
-    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease);
+    border-radius: 15px;
+    background: rgba(244, 239, 230, 0.065);
+    border: 1px solid rgba(242, 176, 138, 0.22);
+    color: #F4EFE6;
+    animation: tileFloat 4.8s ease-in-out var(--float-d, 0s) infinite;
+    transition: background-color 260ms var(--ease), border-color 260ms var(--ease), transform 260ms var(--ease), box-shadow 260ms var(--ease);
   }
 
   .hc-cap-tile:hover {
-    background: rgba(17, 17, 16, 0.58);
-    border-color: #9FF26B;
-    transform: translateY(-3px);
+    animation-play-state: paused;
+    background: rgba(163, 82, 61, 0.24);
+    border-color: #F2B08A;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(163, 82, 61, 0.25);
   }
 
   .hc-cap-ico {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    background: rgba(159, 242, 107, 0.14);
-    border: 1px solid rgba(159, 242, 107, 0.32);
-    color: #9FF26B;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(242, 176, 138, 0.18), rgba(163, 82, 61, 0.26));
+    border: 1px solid rgba(242, 176, 138, 0.36);
+    color: #F4C49F;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .hc-cap-ico svg {
@@ -658,12 +686,13 @@ const TABS = [
     font-size: 14.5px;
     font-weight: 700;
     line-height: 1.24;
+    color: #FAF7F0;
   }
 
   .hc-cap-text span {
     display: block;
     font-size: 10.5px;
-    color: rgba(255, 255, 235, 0.74);
+    color: rgba(244, 239, 230, 0.74);
     margin-top: 4px;
   }
 
@@ -790,11 +819,16 @@ const TABS = [
     font-weight: 700;
   }
 
-  .hds-tab-btn:hover,
+  .hds-tab-btn:hover {
+    background: #A3523D;
+    border-color: #A3523D;
+    color: #FAF7F0;
+  }
+
   .hds-tab-btn.is-active {
-    background: #182026;
-    border-color: #182026;
-    color: #F6F1EA;
+    background: #1E2429;
+    border-color: #1E2429;
+    color: #F4EFE6;
   }
 
   /* Ambient Micro-Animations */
@@ -919,56 +953,41 @@ const TABS = [
 
     let rafId = 0;
     let settleTimer: number | undefined;
+    let targetPos = 0;
+    let currentPos = 0;
 
-    // Stepped Dwell Curve: each tab locks dead-center for ~68% of its scroll slot,
-    // then glides swiftly across the short boundary so cards never stall halfway!
+    // Soft Stepped Dwell Curve: each tab rests cleanly dead-center,
+    // then eases softly into the next card with zero harsh jerks.
     const dwellPos = (p: number, count: number) => {
       const segs = count - 1;
       const scaled = p * segs;
       const base = Math.floor(scaled);
       const frac = scaled - base;
       if (base >= segs) return segs;
-      const dwellStart = 0.34;
-      const dwellEnd = 0.66;
+      const dwellStart = 0.28;
+      const dwellEnd = 0.72;
       if (frac <= dwellStart) return base;
       if (frac >= dwellEnd) return base + 1;
       const t = (frac - dwellStart) / (dwellEnd - dwellStart);
-      const smooth = t * t * (3 - 2 * t);
+      // Smootherstep (quintic) for ultra-soft start and landing
+      const smooth = t * t * t * (t * (t * 6 - 15) + 10);
       return base + smooth;
     };
 
-    const updateCards = () => {
-      rafId = 0;
-      if (!mqDesktop.matches || mqReduced.matches) {
-        cards.forEach((c) => {
-          c.style.removeProperty('transform');
-          c.style.removeProperty('opacity');
-          c.style.removeProperty('z-index');
-          c.style.removeProperty('pointer-events');
-        });
-        return;
-      }
-
-      const rect = hdsTrack.getBoundingClientRect();
-      const stickyTop = 82;
-      const scrollable = Math.max(1, hdsTrack.offsetHeight - hdsShell.offsetHeight);
-      const raw = (stickyTop - rect.top) / scrollable;
-      const p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
-
-      const pos = dwellPos(p, totalCards);
+    const renderCards = (pos: number) => {
       const activeIdx = Math.round(pos);
       const vw = window.innerWidth;
-      const stepX = Math.max(1340, vw * 1.12);
-      const stepY = 260;
+      const stepX = Math.max(1220, vw * 1.04);
+      const stepY = 175;
 
       cards.forEach((card, i) => {
         const delta = i - pos;
         const absD = Math.abs(delta);
         const tx = -delta * stepX;
         const ty = delta * stepY;
-        const rot = -delta * 4.5;
-        const scale = Math.max(0.9, 1 - absD * 0.06);
-        const opacity = absD > 0.92 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.55) * 2.6);
+        const rot = -delta * 2.8;
+        const scale = Math.max(0.92, 1 - absD * 0.055);
+        const opacity = absD > 0.94 ? 0 : Math.max(0, 1 - Math.max(0, absD - 0.45) * 2.1);
         const z = 20 - Math.round(absD * 5);
 
         card.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${ty.toFixed(1)}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
@@ -982,23 +1001,66 @@ const TABS = [
         btn.classList.toggle('is-active', on);
         btn.setAttribute('aria-selected', on ? 'true' : 'false');
       });
+    };
+
+    const tickLerp = () => {
+      rafId = 0;
+      if (!mqDesktop.matches || mqReduced.matches) {
+        cards.forEach((c) => {
+          c.style.removeProperty('transform');
+          c.style.removeProperty('opacity');
+          c.style.removeProperty('z-index');
+          c.style.removeProperty('pointer-events');
+        });
+        return;
+      }
+
+      const diff = targetPos - currentPos;
+      if (Math.abs(diff) < 0.0015) {
+        currentPos = targetPos;
+        renderCards(currentPos);
+        return;
+      }
+
+      currentPos += diff * 0.12;
+      renderCards(currentPos);
+      rafId = window.requestAnimationFrame(tickLerp);
+    };
+
+    const syncScroll = (instant = false) => {
+      if (!mqDesktop.matches || mqReduced.matches) {
+        tickLerp();
+        return;
+      }
+
+      const rect = hdsTrack.getBoundingClientRect();
+      const stickyTop = 82;
+      const scrollable = Math.max(1, hdsTrack.offsetHeight - hdsShell.offsetHeight);
+      const raw = (stickyTop - rect.top) / scrollable;
+      const p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
+
+      targetPos = dwellPos(p, totalCards);
+      const activeIdx = Math.round(targetPos);
+
+      if (instant) {
+        currentPos = targetPos;
+        renderCards(currentPos);
+      } else if (!rafId) {
+        rafId = window.requestAnimationFrame(tickLerp);
+      }
 
       // Gentle auto-settle if user stops scrolling right on a transition seam
-      if (raw > 0.01 && raw < 0.99 && Math.abs(pos - activeIdx) > 0.04) {
+      if (raw > 0.01 && raw < 0.99 && Math.abs(targetPos - activeIdx) > 0.05) {
         if (settleTimer) window.clearTimeout(settleTimer);
         settleTimer = window.setTimeout(() => {
           const trackTop = window.scrollY + hdsTrack.getBoundingClientRect().top - 82;
           const targetY = trackTop + (activeIdx / (totalCards - 1)) * scrollable;
           window.scrollTo({ top: targetY, behavior: 'smooth' });
-        }, 220);
+        }, 260);
       } else if (settleTimer) {
         window.clearTimeout(settleTimer);
         settleTimer = undefined;
       }
-    };
-
-    const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(updateCards);
     };
 
     jumps.forEach((btn, idx) => {
@@ -1010,10 +1072,10 @@ const TABS = [
       });
     });
 
-    updateCards();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    mqDesktop.addEventListener('change', schedule);
-    mqReduced.addEventListener('change', schedule);
+    syncScroll(true);
+    window.addEventListener('scroll', () => syncScroll(false), { passive: true });
+    window.addEventListener('resize', () => syncScroll(true), { passive: true });
+    mqDesktop.addEventListener('change', () => syncScroll(true));
+    mqReduced.addEventListener('change', () => syncScroll(true));
   }
 </script>
