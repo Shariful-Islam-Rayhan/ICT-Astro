@@ -44,33 +44,33 @@
   --t-reveal: 420ms;
 }
 
-/* PALETTE 01 (DEFAULT): WARM LINEN PAPER (#F4EFE6) + CHARCOAL SLATE (#1E2429) + TERRACOTTA HOVER (#A3523D) */
+/* PALETTE 01 (DEFAULT): EXACT MERAIA PAPER (#F3EFE6) + CHARCOAL SLATE (#1E2429) + TERRACOTTA HOVER (#A3523D) */
 :root,
 :root[data-palette="burgundy"] {
-  --color-bg: #F4EFE6;
-  --color-surface: #ECE5D8;
-  --color-surface-subtle: #EAE2D4;
-  --color-surface-hover: #E2D9C8;
+  --color-bg: #F3EFE6;
+  --color-surface: #EFEAE0;
+  --color-surface-subtle: #F3EFE6;
+  --color-surface-hover: #E8E2D6;
   --color-text: #1E2429;
   --color-text-secondary: #5A554E;
   --color-text-muted: #787168;
-  --color-line: #DFD6C5;
-  --color-line-strong: #CBBFA9;
+  --color-line: #E0D9CA;
+  --color-line-strong: #CEC5B4;
   --color-brand: #A3523D;
   --color-brand-dark: #873F2D;
   --color-brand-soft: #F7EAE5;
   --btn-primary-bg: #1E2429;
   --btn-primary-hover: #A3523D;
-  --btn-primary-fg: #F4EFE6;
+  --btn-primary-fg: #F3EFE6;
   --btn-glow: rgba(30, 36, 41, 0.16);
   --ict-ink: #1E2429;
   --ict-slate: #5A554E;
-  --ict-stone: #F4EFE6;
-  --ict-white: #FAF7F0;
-  --ui-50: #FAF7F0;
-  --ui-100: #ECE5D8;
-  --ui-200: #DFD6C5;
-  --ui-300: #CBBFA9;
+  --ict-stone: #F3EFE6;
+  --ict-white: #FAF8F3;
+  --ui-50: #FAF8F3;
+  --ui-100: #EFEAE0;
+  --ui-200: #E0D9CA;
+  --ui-300: #CEC5B4;
   --ui-700: #5A554E;
   --ui-800: #2C3137;
   --ui-900: #1E2429;
@@ -79,7 +79,7 @@
   --dark-surface: #232A31;
   --dark-raised: #2C343D;
   --dark-line: #3A434E;
-  --dark-text: #F4EFE6;
+  --dark-text: #F3EFE6;
   --dark-text-secondary: #CCC5BA;
   --dark-accent: #E28868;
   --dark-brand-soft: #3B231E;
@@ -89,7 +89,7 @@
   --seq-4: #A3523D;
   --seq-5: #773626;
   --gradient-field: linear-gradient(135deg, #1B2025 0%, #34211D 58%, #873F2D 100%);
-  --gradient-light-field: linear-gradient(135deg, #F4EFE6 0%, #EAE1D2 100%);
+  --gradient-light-field: linear-gradient(135deg, #F3EFE6 0%, #F3EFE6 100%);
 }
 
 /* PALETTE 02: WISPR FATHOM FOREST & ICT GREEN (#034F46 + #FFFFEB) */

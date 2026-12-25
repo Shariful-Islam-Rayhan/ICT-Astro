@@ -68,15 +68,14 @@ body {
   overflow-x: clip;
 }
 
-/* Tactile Fine-Art Paper Grain Texture Overlay across all pages (meraia.it feel) */
+/* Ultra-subtle Fine-Art Paper Grain Texture Overlay (preserves exact #F3EFE6 luminance) */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9998;
   pointer-events: none;
-  opacity: 0.042;
-  mix-blend-mode: multiply;
+  opacity: 0.015;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   background-size: 220px 220px;
 }
@@ -134,11 +133,11 @@ figure {
 }
 
 .section-band.subtle {
-  background: var(--color-surface-subtle);
+  background: var(--color-bg);
 }
 
 .section-band.surface {
-  background: var(--color-surface);
+  background: var(--color-bg);
 }
 
 .section-band.dark {
