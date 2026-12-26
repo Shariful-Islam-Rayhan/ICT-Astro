@@ -43,7 +43,7 @@ const TABS = [
 
       <div class="hds-stage" id="hds-stage">
         <!-- TAB 01: DISTRIBUTION (6 Authorized Brands including NEW Eoptolink) -->
-        <article class="hds-card hds-theme-cream" data-hds-card="0">
+        <article class="hds-card hds-theme-cream is-settled" data-hds-card="0">
           <div class="hc-dist-grid">
             <div class="hc-col-intro">
               <span class="mono hc-kicker">01 / 04 &middot; AUTHORIZED UAE DISTRIBUTION</span>
@@ -135,12 +135,12 @@ const TABS = [
           <div class="hc-cap-wrap">
             <div class="hc-part-top">
               <div>
-                <span class="mono hc-kicker hc-k-light">03 / 04 &middot; 22 SOLUTIONS &amp; 20 SERVICES</span>
+                <span class="mono hc-kicker">03 / 04 &middot; 22 SOLUTIONS &amp; 20 SERVICES</span>
                 <h2>Our Capabilities &amp; Solutions</h2>
               </div>
               <div class="hc-actions">
-                <a href="/solutions/" class="hc-btn-light">All 22 Solutions &rarr;</a>
-                <a href="/services/" class="hc-btn-ghost">All 20 Services</a>
+                <a href="/solutions/" class="btn primary sm">All 22 Solutions &rarr;</a>
+                <a href="/services/" class="btn secondary sm">All 20 Services</a>
               </div>
             </div>
 
@@ -215,7 +215,7 @@ const TABS = [
         <article class="hds-card hds-theme-burgundy" data-hds-card="3">
           <div class="hc-tc-grid">
             <div class="hc-col-intro">
-              <span class="mono hc-kicker hc-k-rose">04 / 04 &middot; BUSINESS BAY EXAM HUB</span>
+              <span class="mono hc-kicker">04 / 04 &middot; BUSINESS BAY EXAM HUB</span>
               <h2>Authorized Testing Center</h2>
               <p>
                 Quiet, climate-controlled, proctored certification exam delivery at Sobha Ivory 1, Business Bay, Dubai for Pearson VUE, PSI Exams, Meazure Learning &amp; ICAI.
@@ -225,8 +225,8 @@ const TABS = [
                 <span>Google Rating &middot; 97 Verified Reviews</span>
               </div>
               <div class="hc-actions">
-                <a href="/testing-center/" class="hc-btn-light">Candidate Rules &amp; Booking &rarr;</a>
-                <a href={COMPANY.mapsHref} target="_blank" rel="noopener" class="hc-btn-ghost">Directions &nearr;</a>
+                <a href="/testing-center/" class="btn primary sm">Candidate Rules &amp; Booking &rarr;</a>
+                <a href={COMPANY.mapsHref} target="_blank" rel="noopener" class="btn secondary sm">Directions &nearr;</a>
               </div>
             </div>
 
@@ -279,8 +279,8 @@ const TABS = [
 <style>
   .hds-outer {
     background: var(--color-bg);
-    padding: 10px clamp(16px, 2.2vw, 34px) 18px clamp(44px, 3.8vw, 56px);
-    border-bottom: 1px solid var(--color-line);
+    padding: 4px clamp(16px, 2.2vw, 34px) 18px;
+    border-bottom: 0;
   }
 
   .hds-track {
@@ -290,19 +290,19 @@ const TABS = [
 
   .hds-shell {
     position: sticky;
-    top: 82px;
-    height: calc(100vh - 94px);
+    top: 78px;
+    height: calc(100vh - 86px);
     min-height: 610px;
     max-height: 890px;
-    border-radius: 26px;
-    background: #F3EFE6;
-    border: 1px solid #DFD8C8;
+    border-radius: 0;
+    background: var(--color-bg);
+    border: 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: clamp(20px, 2.4vw, 34px) clamp(18px, 2.8vw, 36px) 20px;
-    box-shadow: 0 14px 40px rgba(30, 36, 41, 0.05);
+    padding: clamp(16px, 2.2vw, 30px) clamp(16px, 2.6vw, 34px) 20px;
+    box-shadow: none;
   }
 
   .hds-head {
@@ -363,37 +363,30 @@ const TABS = [
     justify-content: center;
     border-radius: 26px;
     padding: clamp(28px, 3.2vw, 44px);
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.46);
+    background: #FAF8F3;
+    color: #253036;
+    border: 1.5px solid #D3C8B5;
+    box-shadow: 0 24px 56px rgba(30, 36, 41, 0.11);
     will-change: transform, opacity;
     transform: translate(-50%, -50%);
+    transition:
+      background-color 360ms var(--ease),
+      border-color 360ms var(--ease),
+      box-shadow 360ms var(--ease);
   }
 
-  .hds-theme-cream {
-    background: linear-gradient(145deg, #FAF7F0 0%, #F4EFE6 100%);
-    color: #1E2429;
-    border: 1.5px solid #DFD6C5;
-    box-shadow: 0 24px 56px rgba(30, 36, 41, 0.12);
+  /* When centered in the middle, every card dissolves seamlessly into #F3EFE6 with ZERO border or shadow */
+  .hds-card.is-settled {
+    background: var(--color-bg);
+    border-color: transparent;
+    box-shadow: none;
   }
 
-  .hds-theme-blush {
-    background: linear-gradient(145deg, #F6EAE4 0%, #EEDBD2 100%);
-    color: #1E2429;
-    border: 1.5px solid #DFC4B8;
-    box-shadow: 0 24px 56px rgba(163, 82, 61, 0.14);
-  }
-
-  .hds-theme-emerald {
-    background: linear-gradient(138deg, #1E2429 0%, #2A2422 54%, #3D2821 100%);
-    color: #F4EFE6;
-    border: 1.5px solid rgba(226, 136, 104, 0.34);
-    box-shadow: 0 28px 64px rgba(20, 22, 24, 0.34);
-  }
-
+  .hds-theme-cream,
+  .hds-theme-blush,
+  .hds-theme-emerald,
   .hds-theme-burgundy {
-    background: linear-gradient(138deg, #431820 0%, #63222E 58%, #7C2B37 100%);
-    color: #F4EFE6;
-    border: 1.5px solid rgba(244, 200, 166, 0.28);
-    box-shadow: 0 28px 64px rgba(67, 24, 32, 0.34);
+    color: #253036;
   }
 
   .hc-kicker {
@@ -635,7 +628,7 @@ const TABS = [
     opacity: 0.85;
   }
 
-  /* TAB 03: CAPABILITIES & SOLUTIONS (8 Luxury Frosted Animated Icon Tiles) */
+  /* TAB 03: CAPABILITIES & SOLUTIONS (8 Editorial Animated Icon Tiles harmonized to #F3EFE6) */
   .hc-cap-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -648,32 +641,32 @@ const TABS = [
     gap: 12px;
     padding: 18px 16px 19px;
     border-radius: 15px;
-    background: rgba(244, 239, 230, 0.065);
-    border: 1px solid rgba(242, 176, 138, 0.22);
-    color: #F4EFE6;
+    background: #FAF8F3;
+    border: 1px solid #DFD8C8;
+    color: #253036;
+    box-shadow: 0 4px 14px rgba(30, 36, 41, 0.045);
     animation: tileFloat 4.8s ease-in-out var(--float-d, 0s) infinite;
     transition: background-color 260ms var(--ease), border-color 260ms var(--ease), transform 260ms var(--ease), box-shadow 260ms var(--ease);
   }
 
   .hc-cap-tile:hover {
     animation-play-state: paused;
-    background: rgba(163, 82, 61, 0.24);
-    border-color: #F2B08A;
+    background: #FFFFFF;
+    border-color: #A3523D;
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(163, 82, 61, 0.25);
+    box-shadow: 0 12px 26px rgba(163, 82, 61, 0.14);
   }
 
   .hc-cap-ico {
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(242, 176, 138, 0.18), rgba(163, 82, 61, 0.26));
-    border: 1px solid rgba(242, 176, 138, 0.36);
-    color: #F4C49F;
+    background: #F7EAE5;
+    border: 1px solid rgba(163, 82, 61, 0.24);
+    color: #A3523D;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   }
 
   .hc-cap-ico svg {
@@ -686,13 +679,13 @@ const TABS = [
     font-size: 14.5px;
     font-weight: 700;
     line-height: 1.24;
-    color: #FAF7F0;
+    color: #253036;
   }
 
   .hc-cap-text span {
     display: block;
     font-size: 10.5px;
-    color: rgba(244, 239, 230, 0.74);
+    color: #5A554E;
     margin-top: 4px;
   }
 
@@ -711,14 +704,14 @@ const TABS = [
     align-self: flex-start;
     padding: 6px 12px;
     border-radius: 99px;
-    background: rgba(17, 17, 16, 0.42);
-    border: 1px solid rgba(255, 255, 235, 0.2);
+    background: #FAF8F3;
+    border: 1px solid #DFD8C8;
     font-size: 10.5px;
-    color: #FFFFEB;
+    color: #253036;
   }
 
   .gmb-star {
-    color: #FFD15C;
+    color: #C77A1C;
     font-weight: 700;
   }
 
@@ -734,18 +727,19 @@ const TABS = [
     gap: 8px;
     padding: 13px;
     border-radius: 14px;
-    background: #FFFFF5;
-    color: #1A1A1A;
-    border: 1px solid rgba(255, 255, 235, 0.4);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    background: #FAF8F3;
+    color: #253036;
+    border: 1px solid #DFD8C8;
+    box-shadow: 0 6px 18px rgba(30, 36, 41, 0.06);
     animation: tileFloat 4.4s ease-in-out var(--float-d, 0s) infinite;
-    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
   }
 
   .hc-tc-tile:hover {
     animation-play-state: paused;
+    border-color: #A3523D;
     transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.34);
+    box-shadow: 0 14px 28px rgba(163, 82, 61, 0.14);
   }
 
   .hc-tc-logo-box {
@@ -908,6 +902,9 @@ const TABS = [
       transform: none !important;
       opacity: 1 !important;
       padding: 18px;
+      background: var(--color-bg);
+      border-color: transparent;
+      box-shadow: none;
     }
 
     .hc-dist-grid,
@@ -994,6 +991,8 @@ const TABS = [
         card.style.opacity = opacity.toFixed(3);
         card.style.zIndex = String(z);
         card.style.pointerEvents = absD < 0.45 ? 'auto' : 'none';
+        // Settled dead-center -> borderless & blended into #F3EFE6; moving/scrolling -> visible card border
+        card.classList.toggle('is-settled', absD < 0.06);
       });
 
       jumps.forEach((btn, idx) => {

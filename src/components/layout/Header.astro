@@ -526,14 +526,13 @@ const OUR_THINKING = [
     top: 0;
     z-index: 50;
     height: 78px;
-    background: color-mix(in srgb, var(--color-bg) 96%, transparent);
-    backdrop-filter: blur(12px);
+    background: var(--color-bg);
     border-bottom: 0;
-    transition: box-shadow 220ms var(--ease);
+    box-shadow: none;
   }
 
   .site-header.is-scrolled {
-    box-shadow: 0 8px 26px rgba(17, 17, 16, 0.06);
+    box-shadow: none;
   }
 
   .header-inner {
