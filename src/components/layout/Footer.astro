@@ -108,10 +108,47 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
   <!-- Subtle Animated Deep-Space Starfield Canvas -->
   <canvas class="cf-stars" id="cf-stars" aria-hidden="true"></canvas>
 
-  <!-- Scroll-Driven Rising Glowing Planetary Horizon Arc -->
+  <!-- Scroll-Triggered Left-to-Right Drawing Glowing Planetary Horizon Arc -->
   <div class="cf-horizon-wrap" id="cf-horizon-wrap" aria-hidden="true">
     <div class="cf-horizon-aura"></div>
     <div class="cf-horizon-dome"></div>
+    <svg class="cf-horizon-svg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="cfArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#D96846" stop-opacity="0.15" />
+          <stop offset="22%" stop-color="#FF9E44" stop-opacity="0.9" />
+          <stop offset="50%" stop-color="#FFE4B8" stop-opacity="1" />
+          <stop offset="78%" stop-color="#FF9E44" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#D96846" stop-opacity="0.15" />
+        </linearGradient>
+        <filter id="cfArcGlow" x="-10%" y="-40%" width="120%" height="180%">
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Outer soft bloom arc drawn left -> right -->
+      <path
+        class="cf-arc-path cf-arc-glow-line"
+        d="M 110 280 A 560 560 0 0 1 1090 280"
+        fill="none"
+        stroke="url(#cfArcGrad)"
+        stroke-width="6"
+        filter="url(#cfArcGlow)"
+        pathLength="1000"
+      />
+      <!-- Crisp luminous horizon rim drawn left -> right -->
+      <path
+        class="cf-arc-path cf-arc-core-line"
+        d="M 110 280 A 560 560 0 0 1 1090 280"
+        fill="none"
+        stroke="url(#cfArcGrad)"
+        stroke-width="2"
+        pathLength="1000"
+      />
+    </svg>
   </div>
 
   <div class="container cf-inner">
@@ -543,58 +580,94 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
     opacity: 0.92;
   }
 
-  /* Scroll-Driven Rising Glowing Planetary Horizon Arc at Bottom */
+  /* Scroll-Triggered Left-to-Right Drawing Glowing Planetary Horizon Arc */
   .cf-horizon-wrap {
     position: absolute;
     left: 50%;
     bottom: 0;
     width: 100%;
-    height: 360px;
+    height: 320px;
     transform: translateX(-50%);
     z-index: 1;
     pointer-events: none;
-    --arc-p: 0.25;
   }
 
   .cf-horizon-aura {
     position: absolute;
     left: 50%;
-    bottom: -140px;
-    width: min(1180px, 118vw);
+    bottom: -155px;
+    width: min(1080px, 114vw);
     height: 340px;
     border-radius: 50%;
-    transform: translateX(-50%) translateY(calc((1 - var(--arc-p)) * 95px)) scale(calc(0.92 + var(--arc-p) * 0.1));
+    transform: translateX(-50%) scale(0.88);
+    opacity: 0;
     background: radial-gradient(
-      ellipse 56% 52% at 50% 50%,
-      rgba(255, 166, 77, calc(0.32 + var(--arc-p) * 0.42)) 0%,
-      rgba(218, 108, 52, calc(0.16 + var(--arc-p) * 0.24)) 40%,
-      rgba(163, 82, 61, 0.04) 68%,
+      ellipse 54% 52% at 50% 48%,
+      rgba(255, 166, 77, 0.56) 0%,
+      rgba(217, 104, 52, 0.28) 42%,
+      rgba(163, 82, 61, 0.05) 68%,
       transparent 82%
     );
-    filter: blur(22px);
-    will-change: transform;
+    filter: blur(26px);
+    transition: opacity 1250ms cubic-bezier(0.22, 1, 0.36, 1) 180ms, transform 1450ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .cf-horizon-dome {
     position: absolute;
     left: 50%;
-    bottom: -660px;
-    width: max(1240px, 108vw);
-    height: 820px;
+    bottom: -955px;
+    width: 1120px;
+    height: 1120px;
     border-radius: 50%;
-    transform: translateX(-50%) translateY(calc((1 - var(--arc-p)) * 105px));
+    transform: translateX(-50%) translateY(34px);
+    opacity: 0;
     background: radial-gradient(
       circle at 50% 0%,
-      rgba(36, 22, 14, 0.92) 0%,
-      #090A10 26%,
+      rgba(36, 22, 13, 0.94) 0%,
+      #090A10 18%,
       #05060A 100%
     );
-    border-top: 2px solid rgba(255, 198, 132, calc(0.45 + var(--arc-p) * 0.55));
-    box-shadow:
-      0 -4px 26px rgba(255, 164, 78, calc(0.35 + var(--arc-p) * 0.52)),
-      0 -18px 70px rgba(217, 104, 52, calc(0.18 + var(--arc-p) * 0.34)),
-      inset 0 8px 28px rgba(255, 182, 108, calc(0.12 + var(--arc-p) * 0.18));
-    will-change: transform;
+    box-shadow: inset 0 12px 38px rgba(255, 178, 102, 0.16);
+    transition: opacity 1100ms ease 120ms, transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cf-horizon-svg {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(1200px, 100vw);
+    height: 280px;
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+
+  .cf-arc-path {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 1450ms cubic-bezier(0.32, 0, 0.18, 1),
+      opacity 420ms ease;
+  }
+
+  .cf-arc-glow-line {
+    transition-duration: 1550ms, 520ms;
+  }
+
+  /* Lit state when user scrolls to the bottom of the footer */
+  .site-footer.is-lit .cf-horizon-aura {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .site-footer.is-lit .cf-horizon-dome {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .site-footer.is-lit .cf-arc-path {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 
   .cf-inner {
@@ -738,6 +811,43 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
     gap: 9px;
   }
 
+  /* Animated Left-to-Right Underline Sweep on All Footer Links */
+  .site-footer .footer-grid li a,
+  .site-footer .nap-links a,
+  .site-footer .footer-social a {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    padding-bottom: 2px;
+    text-decoration: none;
+  }
+
+  .site-footer .footer-grid li a::after,
+  .site-footer .nap-links a::after,
+  .site-footer .footer-social a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, #F3EFE6 0%, #F2B06B 100%);
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-footer .footer-grid li a:hover::after,
+  .site-footer .nap-links a:hover::after,
+  .site-footer .footer-social a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .site-footer .footer-social a:hover {
+    text-decoration: none;
+  }
+
   .site-footer li a {
     font-size: 14px;
     color: rgba(243, 239, 230, 0.86);
@@ -745,7 +855,7 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
   }
 
   .site-footer li a:hover {
-    color: #F2B06B;
+    color: #FFFFFF;
   }
 
   .footer-nap p {
@@ -770,15 +880,31 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
     color: #F2B06B;
   }
 
+  /* Bottom Legal Credit fades in cleanly INSIDE the glowing circle AFTER the arc finishes drawing */
   .footer-bottom {
-    margin-top: clamp(32px, 4vw, 56px);
-    padding-top: 26px;
+    margin-top: clamp(44px, 5vw, 72px);
+    padding-top: 34px;
     text-align: center;
     display: grid;
     gap: 6px;
     justify-items: center;
     font-size: 12.5px;
-    color: rgba(243, 239, 230, 0.72);
+    color: rgba(243, 239, 230, 0.78);
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 880ms,
+      transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 880ms;
+  }
+
+  .site-footer.is-lit .footer-bottom {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cf-arc-path { stroke-dashoffset: 0; opacity: 1; }
+    .cf-horizon-aura, .cf-horizon-dome, .footer-bottom { opacity: 1; transform: none; }
   }
 
   .fb-meta {
@@ -791,16 +917,39 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
 <script>
   const footer = document.getElementById('site-footer');
   const canvas = document.getElementById('cf-stars') as HTMLCanvasElement | null;
-  const horizon = document.getElementById('cf-horizon-wrap');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1) Animated Cosmic Starfield Canvas
+  // 1) Planetary Rotating Starfield + Occasional Shooting Stars (Meteors)
   if (footer && canvas) {
     const ctx = canvas.getContext('2d');
     if (ctx) {
       let w = 0;
       let h = 0;
-      const stars: { x: number; y: number; r: number; a: number; sp: number; ph: number; warm: boolean }[] = [];
+
+      interface Star {
+        x: number;
+        y: number;
+        r: number;
+        a: number;
+        depth: number;
+        sp: number;
+        ph: number;
+        warm: boolean;
+      }
+
+      interface Meteor {
+        x: number;
+        y: number;
+        vx: number;
+        vy: number;
+        len: number;
+        life: number;
+        maxLife: number;
+      }
+
+      const stars: Star[] = [];
+      let meteor: Meteor | null = null;
+      let nextMeteorAt = performance.now() + 2600;
 
       const resize = () => {
         const rect = footer.getBoundingClientRect();
@@ -811,31 +960,109 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (stars.length === 0) {
-          const count = Math.min(180, Math.max(90, Math.floor((w * h) / 6500)));
+          const count = Math.min(240, Math.max(120, Math.floor((w * h) / 5200)));
           for (let i = 0; i < count; i++) {
+            const depth = 0.35 + Math.random() * 0.75;
             stars.push({
               x: Math.random() * w,
               y: Math.random() * h,
-              r: Math.random() * 1.15 + 0.35,
-              a: Math.random() * 0.55 + 0.2,
-              sp: Math.random() * 0.015 + 0.005,
+              r: (Math.random() * 1.15 + 0.32) * depth,
+              a: Math.random() * 0.55 + 0.22,
+              depth,
+              sp: Math.random() * 0.004 + 0.0015,
               ph: Math.random() * Math.PI * 2,
-              warm: Math.random() > 0.72,
+              warm: Math.random() > 0.7,
             });
           }
         }
       };
 
-      const draw = (t: number) => {
+      const spawnMeteor = () => {
+        const startX = w * (0.35 + Math.random() * 0.55);
+        const startY = h * (0.04 + Math.random() * 0.32);
+        const speed = 7.5 + Math.random() * 4.5;
+        const angle = Math.PI * (0.76 + Math.random() * 0.09); // graceful diagonal down-left streak
+        meteor = {
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          len: 85 + Math.random() * 65,
+          life: 0,
+          maxLife: 42 + Math.random() * 24,
+        };
+      };
+
+      const draw = (now: number, dt: number) => {
         ctx.clearRect(0, 0, w, h);
+
+        // Planetary leftward orbital drift (subtle curved arc like a rotating planet sky)
+        const cx = w * 0.5;
         for (const s of stars) {
-          const twinkle = reduced ? s.a : s.a * (0.55 + 0.45 * Math.sin(t * s.sp + s.ph));
+          if (!reduced) {
+            const driftX = 0.24 * s.depth * dt;
+            s.x -= driftX;
+            // Subtle planetary curvature slope (slightly rises on right, gently dips on left)
+            const normX = (s.x - cx) / Math.max(1, w);
+            s.y += normX * 0.075 * s.depth * dt;
+
+            if (s.x < -8) {
+              s.x = w + 8;
+              s.y = Math.random() * h;
+            }
+            if (s.y < -8) s.y = h + 6;
+            if (s.y > h + 8) s.y = -6;
+          }
+
+          const twinkle = reduced ? s.a : s.a * (0.62 + 0.38 * Math.sin(now * s.sp + s.ph));
           ctx.fillStyle = s.warm
-            ? `rgba(255, 212, 168, ${twinkle.toFixed(3)})`
+            ? `rgba(255, 214, 170, ${twinkle.toFixed(3)})`
             : `rgba(232, 240, 255, ${twinkle.toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
+        }
+
+        // Occasional Shooting Star (Meteor)
+        if (!reduced) {
+          if (!meteor && now >= nextMeteorAt) {
+            spawnMeteor();
+            nextMeteorAt = now + 3200 + Math.random() * 3400;
+          }
+          if (meteor) {
+            meteor.x += meteor.vx * dt;
+            meteor.y += meteor.vy * dt;
+            meteor.life += dt;
+            const prog = meteor.life / meteor.maxLife;
+            const alpha = prog < 0.2 ? prog / 0.2 : Math.max(0, 1 - (prog - 0.2) / 0.8);
+
+            const mag = Math.hypot(meteor.vx, meteor.vy) || 1;
+            const tx = meteor.x - (meteor.vx / mag) * meteor.len;
+            const ty = meteor.y - (meteor.vy / mag) * meteor.len;
+
+            const grad = ctx.createLinearGradient(meteor.x, meteor.y, tx, ty);
+            grad.addColorStop(0, `rgba(255, 248, 232, ${(alpha * 0.95).toFixed(3)})`);
+            grad.addColorStop(0.35, `rgba(255, 196, 132, ${(alpha * 0.55).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(255, 160, 80, 0)');
+
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(meteor.x, meteor.y);
+            ctx.lineTo(tx, ty);
+            ctx.stroke();
+
+            // Bright meteor head
+            ctx.fillStyle = `rgba(255, 252, 244, ${(alpha * 0.95).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(meteor.x, meteor.y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (meteor.life >= meteor.maxLife) {
+              meteor = null;
+            }
+          }
         }
       };
 
@@ -843,22 +1070,28 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
       window.addEventListener('resize', resize, { passive: true });
 
       if (reduced) {
-        draw(0);
+        draw(0, 0);
       } else {
         let inView = false;
         let raf = 0;
+        let last = performance.now();
         const loop = (now: number) => {
           if (!inView) {
             raf = 0;
             return;
           }
-          draw(now * 0.06);
+          const dt = Math.min(2.5, (now - last) / 16.666);
+          last = now;
+          draw(now, dt);
           raf = window.requestAnimationFrame(loop);
         };
         const io = new IntersectionObserver(
           (entries) => {
             inView = entries.some((e) => e.isIntersecting);
-            if (inView && !raf) raf = window.requestAnimationFrame(loop);
+            if (inView && !raf) {
+              last = performance.now();
+              raf = window.requestAnimationFrame(loop);
+            }
           },
           { threshold: 0.02 }
         );
@@ -867,25 +1100,32 @@ import IctBrandLogo from '../brand/IctBrandLogo.astro';
     }
   }
 
-  // 2) Scroll-Driven Glowing Planetary Horizon Arc Rise
-  if (footer && horizon) {
-    let rafId = 0;
-    const syncArc = () => {
-      rafId = 0;
-      const rect = footer.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 when footer top enters bottom of viewport -> 1 when footer bottom reaches bottom of viewport
-      const total = Math.max(1, rect.height);
-      const entered = vh - rect.top;
-      const p = Math.min(1, Math.max(0, (entered - total * 0.25) / (total * 0.75)));
-      horizon.style.setProperty('--arc-p', reduced ? '1' : p.toFixed(4));
-    };
-    const sched = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(syncArc);
-    };
-    syncArc();
-    window.addEventListener('scroll', sched, { passive: true });
-    window.addEventListener('resize', sched, { passive: true });
+  // 2) Scroll-Triggered Left-to-Right Horizon Arc Draw + Delayed Text Reveal Inside Circle
+  if (footer) {
+    if (reduced) {
+      footer.classList.add('is-lit');
+    } else {
+      let rafId = 0;
+      const checkBottom = () => {
+        rafId = 0;
+        const rect = footer.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // Trigger smooth left-to-right arc draw when bottom of footer approaches viewport
+        const nearBottom = rect.bottom <= vh + 110;
+        const leftFooter = rect.bottom > vh + 280;
+        if (nearBottom) {
+          footer.classList.add('is-lit');
+        } else if (leftFooter) {
+          footer.classList.remove('is-lit');
+        }
+      };
+      const sched = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(checkBottom);
+      };
+      checkBottom();
+      window.addEventListener('scroll', sched, { passive: true });
+      window.addEventListener('resize', sched, { passive: true });
+    }
   }
 
   // 3) Count-Up Metrics Animation on Scroll Into View
