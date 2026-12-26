@@ -2,22 +2,24 @@
 const TABS = [
   {
     id: 'distribution',
+    slug: 'industrial-distribution',
     label: 'Industrial Distribution',
     kicker: 'FOR INTEGRATORS, EPCs & PROCUREMENT TEAMS',
     titlePrefix: 'Industrial Supply:',
     titleMain: 'Inquiry in. UAE stock dispatched.',
     summary:
-      'Every RFQ across ORing, Bivocom, NPCOM, Zilk, and Caltor moves through one verified pipeline with live BOM sizing, UAE allocation, staging, and dispatch.',
+      'Every RFQ across ORing, Bivocom, NPCOM, Eoptolink, Zilk, and Caltor moves through one verified pipeline with live BOM sizing, UAE allocation, staging, and dispatch.',
     bullets: [
       { lead: 'AI BOM Matching.', text: 'Automated SKU cross-checking across extreme-heat industrial Ethernet, 5G gateways, and fiber transceivers.' },
       { lead: 'Ask the AI Agent.', text: 'Instant datasheet specs, ORing port lookups, and tender sizing straight inside our free Dubai AI Agent.' },
       { lead: 'Verified Staging.', text: 'Pre-configured firmware, warranty registration, and documented delivery notes for every UAE site.' },
     ],
-    ctaLabel: 'Explore Distribution Showroom',
-    ctaHref: '/distribution/',
+    ctaLabel: 'Open Industrial Distribution Page',
+    ctaHref: '/industrial-distribution/',
   },
   {
     id: 'cloud',
+    slug: 'microsoft-cloud',
     label: 'Microsoft & Cloud',
     kicker: 'FOR ENTERPRISE IT & DIGITAL LEADERS',
     titlePrefix: 'Microsoft Hub:',
@@ -29,11 +31,12 @@ const TABS = [
       { lead: 'Copilot & Intune Ready.', text: 'Automated compliance policies, Conditional Access, and MFA rollout across every endpoint.' },
       { lead: 'Audited Closure.', text: 'Complete tenant hardening checklist and handover guide archived for your IT team.' },
     ],
-    ctaLabel: 'Open Microsoft Flagship Hub',
-    ctaHref: '/partners/microsoft/',
+    ctaLabel: 'Open Microsoft & Cloud Page',
+    ctaHref: '/microsoft-cloud/',
   },
   {
     id: 'security',
+    slug: 'cyber-security-soc',
     label: 'Cyber Security & SOC',
     kicker: 'FOR CISOs, RISK & COMPLIANCE TEAMS',
     titlePrefix: 'Zero Trust SOC:',
@@ -45,11 +48,12 @@ const TABS = [
       { lead: 'Automated Alerts.', text: 'Real-time threat intelligence flags exposed DNS, spoofing, or policy drift before incidents escalate.' },
       { lead: 'Executive Sign-Off.', text: 'Clear approval workflow across Pre-Sales, Security Lead, and Client IT with live status tracking.' },
     ],
-    ctaLabel: 'View Cyber Security Solutions',
-    ctaHref: '/solutions/cyber-security/',
+    ctaLabel: 'Open Cyber Security & SOC Page',
+    ctaHref: '/cyber-security-soc/',
   },
   {
     id: 'network',
+    slug: 'network-ot-edge',
     label: 'Network & OT Edge',
     kicker: 'FOR ENERGY, MOBILITY & SMART CAMPUS',
     titlePrefix: 'Resilient Core:',
@@ -61,11 +65,12 @@ const TABS = [
       { lead: 'Multi-Channel Alerts.', text: 'Instant notifications route through Dubai NOC, FortiGate logs, SNMP traps, and WhatsApp.' },
       { lead: 'Sub-30ms Recovery.', text: 'Self-healing industrial rings restore link availability before field operations notice downtime.' },
     ],
-    ctaLabel: 'Explore Industrial IoT & OT',
-    ctaHref: '/solutions/industrial-iot/',
+    ctaLabel: 'Open Network & OT Edge Page',
+    ctaHref: '/network-ot-edge/',
   },
   {
     id: 'amc',
+    slug: '24-7-managed-amc',
     label: '24/7 Managed AMC',
     kicker: 'FOR OPERATIONS & FINANCE TEAMS',
     titlePrefix: 'Managed SLA:',
@@ -77,11 +82,12 @@ const TABS = [
       { lead: 'Resident Engineers.', text: 'Dedicated on-site and remote L1–L3 engineers aligned to your business hours and SLA tiers.' },
       { lead: 'Continuous Audit.', text: 'Quarterly health checks, DR restore drills, and executive uptime reports delivered on schedule.' },
     ],
-    ctaLabel: 'View IT Services & AMC SLAs',
-    ctaHref: '/services/',
+    ctaLabel: 'Open 24/7 Managed AMC Page',
+    ctaHref: '/24-7-managed-amc/',
   },
   {
     id: 'testing',
+    slug: 'testing-center',
     label: 'Testing Center',
     kicker: 'FOR CERTIFICATION CANDIDATES IN DUBAI',
     titlePrefix: 'Exam Delivery:',
@@ -129,6 +135,7 @@ const CAPS = [
             aria-controls={`wfpanel-${t.id}`}
             class={i === 0 ? 'wf-tab active' : 'wf-tab'}
             data-wftab={t.id}
+            data-wfslug={t.slug}
           >
             {t.label}
           </button>
@@ -160,9 +167,11 @@ const CAPS = [
                 </li>
               ))}
             </ul>
-            <a href={t.ctaHref} class="wf-cta">
-              {t.ctaLabel} <span aria-hidden="true">&rarr;</span>
-            </a>
+            <div style="margin-top:8px;">
+              <a href={t.ctaHref} class="btn primary sm">
+                {t.ctaLabel} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </div>
 
           <div class="wf-canvas" aria-hidden="true">
@@ -1652,7 +1661,7 @@ const CAPS = [
       }, delay);
     };
 
-    const activate = (id: string) => {
+    const activate = (id: string, syncUrl = true) => {
       activeId = id;
       let activeBtn: HTMLButtonElement | undefined;
       tabs.forEach((b) => {
@@ -1661,6 +1670,12 @@ const CAPS = [
         b.setAttribute('aria-selected', on ? 'true' : 'false');
         if (on) activeBtn = b;
       });
+      if (syncUrl && activeBtn?.dataset.wfslug && visible) {
+        const nextHash = `#${activeBtn.dataset.wfslug}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', nextHash);
+        }
+      }
       if (activeBtn && tabsScroll && tabsScroll.scrollWidth > tabsScroll.clientWidth) {
         tabsScroll.scrollTo({
           left: Math.max(0, activeBtn.offsetLeft - (tabsScroll.clientWidth - activeBtn.clientWidth) / 2),
@@ -1686,9 +1701,22 @@ const CAPS = [
     tabs.forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.wftab;
-        if (id) activate(id);
+        if (id) {
+          visible = true;
+          activate(id, true);
+        }
       });
     });
+
+    // Deep-link support: if URL loads with #microsoft-cloud etc., jump right to that tab
+    const initHash = window.location.hash.replace(/^#/, '');
+    if (initHash) {
+      const matched = tabs.find((b) => b.dataset.wfslug === initHash);
+      if (matched?.dataset.wftab) {
+        activate(matched.dataset.wftab, false);
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(

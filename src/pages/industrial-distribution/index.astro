@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DISTRIBUTION_BRANDS } from '../../data/distribution';
+import { COMPANY } from '../../data/company';
+
+const STAGES = [
+  { step: '01', title: 'RFQ & BOM Intake', desc: 'Send your tender spec, port count, or part numbers — our Dubai pre-sales team audits every SKU.' },
+  { step: '02', title: 'Extreme-Heat Sizing', desc: 'Industrial switches, 5G gateways, and optics matched to -40°C to +75°C GCC substation & outdoor specs.' },
+  { step: '03', title: 'Dubai Stock Allocation', desc: 'Direct authorized inventory reserved across ORing, Bivocom, NPCOM, Eoptolink, Zilk, and Caltor.' },
+  { step: '04', title: 'Staging & Firmware', desc: 'Optional bench burn-in, VLAN/O-Ring pre-configuration, and serialized warranty documentation.' },
+  { step: '05', title: 'UAE & GCC Dispatch', desc: 'Fast courier & freight delivery across all 7 UAE Emirates, Saudi Arabia, Qatar, Oman, and Bahrain.' },
+];
+
+const VERTICALS = [
+  { tag: 'ENERGY & UTILITIES', title: 'Substations & District Cooling', text: 'IEC 61850-3 DIN-rail switches, redundant fiber rings, and SCADA telemetry gateways.' },
+  { tag: 'SMART MOBILITY', title: 'Rail, Ports & Traffic ITS', text: 'EN50155 rolling-stock switches, rugged 5G routers, and high-power PoE++ roadside cabinets.' },
+  { tag: 'AI & DATA CENTERS', title: '100G–1.6T Optical Interconnects', text: 'Eoptolink & NPCOM OSFP/QSFP-DD optical transceivers and Caltor enterprise AI compute platforms.' },
+  { tag: 'OIL, GAS & MANUFACTURING', title: 'Harsh Industrial Automation', text: 'IP40–IP67 fanless networking, Modbus/MQTT edge RTUs, and zero-downtime ring recovery.' },
+];
+---
+
+<BaseLayout
+  title="Industrial Distribution UAE | ORing, Bivocom, Eoptolink & AI"
+  description="Authorized UAE & GCC industrial hardware & AI distributor in Dubai. Direct stock for ORing, Bivocom, NPCOM, Eoptolink, Zilk & Caltor with fast BOM quotes."
+>
+  <!-- UNIQUE LAYOUT 1: Split Architectural Spec-Sheet Hero + Live Dubai Stock Console -->
+  <section class="ind-hero">
+    <div class="container ind-hero-grid">
+      <div class="ind-hero-copy">
+        <div class="breadcrumb">
+          <a href="/">Home</a> <span>/</span> <span>Industrial Distribution</span>
+        </div>
+        <span class="eyebrow">AUTHORIZED UAE &amp; GCC HARDWARE SUPPLY</span>
+        <h1 class="h1-display">Industrial Distribution built for GCC tenders.</h1>
+        <p class="lead">
+          Direct authorized distribution from Dubai across 6 global hardware &amp; AI supply lines — engineered for extreme-heat substations, smart mobility, telecom backbones, and enterprise AI clusters.
+        </p>
+        <div class="ind-ctas">
+          <a href="/contact/?tab=distribution" class="btn primary lg">Request BOM Quote &rarr;</a>
+          <a href="/distribution/" class="btn secondary lg">Open Full Showroom</a>
+        </div>
+      </div>
+
+      <aside class="ind-console" aria-label="Dubai Distribution Metrics">
+        <div class="ic-head mono">
+          <span>DUBAI LOGISTICS &middot; LIVE SUPPLY STATUS</span>
+          <span class="ic-live"><i></i>ACTIVE</span>
+        </div>
+        <div class="ic-kpis">
+          <div>
+            <strong>6</strong>
+            <span class="mono">Authorized Global Brands</span>
+          </div>
+          <div>
+            <strong>&lt;30ms</strong>
+            <span class="mono">O-Ring Failover Spec</span>
+          </div>
+          <div>
+            <strong>+75&deg;C</strong>
+            <span class="mono">GCC Operating Rating</span>
+          </div>
+          <div>
+            <strong>7</strong>
+            <span class="mono">UAE Emirates Dispatch</span>
+          </div>
+        </div>
+        <div class="ic-foot mono">
+          <span>DIRECT SALES DESK: {COMPANY.email}</span>
+          <a href="/ai-agent/">Ask AI Agent &rarr;</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 6-Brand Interactive Hardware Supply Matrix -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">6 Authorized Supply Lines</div>
+          <h2 class="h2-section">Direct Factory-Backed Brands</h2>
+        </div>
+        <p class="lead">
+          Select any authorized distribution brand to inspect technical portfolios, SKU families, and UAE tender support.
+        </p>
+      </div>
+
+      <div class="ind-brand-grid">
+        {DISTRIBUTION_BRANDS.map((b, i) => (
+          <a href={`/distribution/${b.slug}/`} class="ind-brand-card">
+            <div class="ibc-top">
+              <span class="mono ibc-num">0{i + 1}</span>
+              <span class="mono ibc-tag">{b.originTag}</span>
+            </div>
+            <div class="ibc-logo">
+              <img src={b.logo} alt={`${b.name} official logo`} loading="lazy" />
+            </div>
+            <h3>{b.name}</h3>
+            <p>{b.summary}</p>
+            <div class="ibc-foot mono">
+              <span>{b.domainLabel}</span>
+              <strong>View Portfolio &rarr;</strong>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Horizontal 5-Stage Tender-to-Dispatch Pipeline -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">Verified Dubai Fulfillment</div>
+      <h2 class="h2-section" style="margin-bottom:28px;">From Tender BOM to UAE Site Dispatch</h2>
+      <div class="ind-pipeline">
+        {STAGES.map((s) => (
+          <div class="ip-step">
+            <span class="mono ip-num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GCC Vertical Spec Cards -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">Engineered Applications</div>
+      <h2 class="h2-section" style="margin-bottom:26px;">Where Our Distributed Hardware Runs</h2>
+      <div class="ind-vert-grid">
+        {VERTICALS.map((v) => (
+          <div class="iv-card">
+            <span class="mono iv-tag">{v.tag}</span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="ind-bottom-bar">
+        <div>
+          <strong>Need datasheet specs or rapid tender pricing?</strong>
+          <p class="muted-sm">Use our free ICT AI Agent for instant ORing, Bivocom, NPCOM &amp; Eoptolink lookups, or email our Dubai sales desk.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/ai-agent/" class="btn secondary">Launch AI Agent</a>
+          <a href="/contact/?tab=distribution" class="btn primary">Send Tender BOM &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ind-hero {
+    padding-block: clamp(44px, 6vw, 76px);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+
+  .ind-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(24px, 4vw, 52px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) {
+    .ind-hero-grid { grid-template-columns: 1fr; }
+  }
+
+  .ind-hero-copy { display: grid; gap: 16px; }
+  .ind-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+  .ind-console {
+    background: #1E2429;
+    color: #F3EFE6;
+    border-radius: 20px;
+    padding: 26px;
+    display: grid;
+    gap: 20px;
+    box-shadow: 0 22px 48px rgba(30, 36, 41, 0.16);
+  }
+
+  .ic-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #C9C1B4;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(243, 239, 230, 0.12);
+  }
+
+  .ic-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #7EE081;
+  }
+
+  .ic-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: #7EE081;
+  }
+
+  .ic-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .ic-kpis div {
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(243, 239, 230, 0.06);
+    border: 1px solid rgba(243, 239, 230, 0.1);
+  }
+
+  .ic-kpis strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #F2B08A;
+    line-height: 1.1;
+  }
+
+  .ic-kpis span {
+    display: block;
+    font-size: 10.5px;
+    color: #C9C1B4;
+    margin-top: 4px;
+  }
+
+  .ic-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(243, 239, 230, 0.12);
+  }
+
+  .ic-foot a { color: #F2B08A; font-weight: 600; }
+
+  .ind-brand-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) { .ind-brand-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .ind-brand-grid { grid-template-columns: 1fr; } }
+
+  .ind-brand-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  }
+
+  .ind-brand-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(163, 82, 61, 0.12);
+  }
+
+  .ibc-top { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--color-brand); }
+  .ibc-tag { color: var(--color-text-muted); }
+
+  .ibc-logo {
+    height: 62px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--color-line);
+    display: grid;
+    place-items: center;
+    padding: 10px;
+  }
+
+  .ibc-logo img { max-height: 36px; max-width: 140px; object-fit: contain; }
+  .ind-brand-card h3 { font-size: 18px; font-weight: 700; }
+  .ind-brand-card p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .ibc-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .ibc-foot strong { color: var(--color-brand); }
+
+  .ind-pipeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 1020px) { .ind-pipeline { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .ind-pipeline { grid-template-columns: 1fr; } }
+
+  .ip-step {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .ip-num { font-size: 12px; font-weight: 700; color: var(--color-brand); }
+  .ip-step h3 { font-size: 15.5px; font-weight: 700; }
+  .ip-step p { font-size: 13.5px; color: var(--color-text-secondary); line-height: 1.48; }
+
+  .ind-vert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) { .ind-vert-grid { grid-template-columns: 1fr; } }
+
+  .iv-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    padding: 22px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .iv-tag { font-size: 10.5px; color: var(--color-brand); letter-spacing: 0.08em; }
+  .iv-card h3 { font-size: 18px; font-weight: 700; }
+  .iv-card p { font-size: 14.5px; color: var(--color-text-secondary); }
+
+  .ind-bottom-bar {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 16px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+</style>

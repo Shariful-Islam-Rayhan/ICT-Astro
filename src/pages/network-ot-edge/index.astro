@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMIRATES } from '../../data/emirates';
+
+const TOPOLOGY = [
+  {
+    tier: 'TIER 01 · CAMPUS & CORE',
+    title: 'High-Availability Enterprise Backbone',
+    specs: ['Cisco & H3C L3 core switching', 'Multi-branch Fortinet SD-WAN', 'OS2 / OM4 fiber & Wi-Fi 7 RF coverage'],
+    href: '/solutions/enterprise-networking-solutions/',
+    linkLabel: 'Enterprise Networking',
+  },
+  {
+    tier: 'TIER 02 · INDUSTRIAL OT RING',
+    title: 'Self-Healing Substation & Factory Rings',
+    specs: ['ORing IEC 61850-3 & EN50155 switches', 'Sub-30ms O-Ring redundancy failover', 'Fanless -40°C to +75°C DIN-rail enclosures'],
+    href: '/solutions/industrial-iot/',
+    linkLabel: 'Industrial IoT & OT',
+  },
+  {
+    tier: 'TIER 03 · 5G FIELD EDGE',
+    title: 'Remote Telemetry & Edge Gateways',
+    specs: ['Bivocom Dual-SIM 5G / LTE routers', 'Modbus, MQTT, RS485 & SCADA bridging', 'Eoptolink & NPCOM industrial SFP+ optics'],
+    href: '/distribution/bivocom/',
+    linkLabel: 'Bivocom 5G Edge',
+  },
+];
+---
+
+<BaseLayout
+  title="Network & OT Edge UAE | Industrial Ethernet, SD-WAN & 5G"
+  description="Resilient enterprise networking, industrial OT Ethernet rings & 5G edge gateways across Dubai and all 7 UAE Emirates. Engineered for -40°C to +75°C environments."
+>
+  <!-- UNIQUE LAYOUT 4: Technical Engineering Blueprint Header + 3-Tier Topology Stack -->
+  <section class="ot-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a> <span>/</span> <span>Network &amp; OT Edge</span>
+      </div>
+      <div class="ot-hero-box">
+        <div class="ot-spec-strip mono">
+          <span>TEMP: -40&deg;C TO +75&deg;C</span>
+          <span>FAILOVER: &lt;30ms O-RING</span>
+          <span>UPLINK: 5G DUAL-SIM + 100G FIBER</span>
+          <span>TELEMETRY: SNMP + DUBAI NOC</span>
+        </div>
+        <h1 class="h1-display">Resilient Core to Industrial OT Edge.</h1>
+        <p class="lead">
+          Architected for UAE substations, district cooling plants, ports, logistics hubs, and multi-branch corporate campuses where milliseconds of downtime are unacceptable.
+        </p>
+        <div class="ot-ctas">
+          <a href="/contact/?tab=solutions" class="btn primary lg">Design Your Network Topology &rarr;</a>
+          <a href="/solutions/structured-cabling/" class="btn secondary lg">Structured Cabling &amp; Fiber</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Tier Visual Topology Architecture -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">3-Tier Engineering Architecture</div>
+      <h2 class="h2-section" style="margin-bottom:28px;">Core &rarr; OT Ring &rarr; 5G Field Edge</h2>
+      <div class="ot-topo-grid">
+        {TOPOLOGY.map((t) => (
+          <div class="ot-tier-card">
+            <span class="mono ott-badge">{t.tier}</span>
+            <h3>{t.title}</h3>
+            <ul>
+              {t.specs.map((s) => <li>{s}</li>)}
+            </ul>
+            <a href={t.href} class="btn tertiary">{t.linkLabel} &rarr;</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Emirates Industrial & Enterprise Rollout Coverage -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">All 7 UAE Emirates</div>
+          <h2 class="h2-section">Field Deployment Teams Across the UAE</h2>
+        </div>
+        <p class="lead">
+          Headquartered in Business Bay, Dubai with mobile field engineering teams deploying networks, fiber backbones, and industrial OT edges across every Emirate.
+        </p>
+      </div>
+
+      <div class="ot-em-grid">
+        {EMIRATES.map((em) => (
+          <a href={`/uae/${em.slug}/`} class="ot-em-pill">
+            <strong>{em.name}</strong>
+            <span class="mono">Explore {em.name} IT &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ot-hero {
+    padding-block: clamp(36px, 5vw, 68px);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .ot-hero-box {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 22px;
+    padding: clamp(26px, 4vw, 48px);
+    display: grid;
+    gap: 18px;
+    background-image:
+      linear-gradient(to right, rgba(163, 82, 61, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(163, 82, 61, 0.045) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .ot-spec-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ot-spec-strip span {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--color-bg);
+    border: 1px solid var(--color-line-strong);
+    color: var(--color-brand);
+  }
+
+  .ot-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+
+  .ot-topo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 920px) { .ot-topo-grid { grid-template-columns: 1fr; } }
+
+  .ot-tier-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-top: 3px solid var(--color-brand);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ott-badge { font-size: 11px; font-weight: 700; color: var(--color-brand); }
+  .ot-tier-card h3 { font-size: 19px; font-weight: 700; }
+  .ot-tier-card ul { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--color-text-secondary); margin-bottom: auto; }
+
+  .ot-em-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) { .ot-em-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .ot-em-grid { grid-template-columns: 1fr; } }
+
+  .ot-em-pill {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 13px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 4px;
+    transition: border-color 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  .ot-em-pill:hover { border-color: var(--color-brand); transform: translateY(-2px); }
+  .ot-em-pill strong { font-size: 16px; }
+  .ot-em-pill span { font-size: 11px; color: var(--color-brand); }
+</style>

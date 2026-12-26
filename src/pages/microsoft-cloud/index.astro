@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MICROSOFT_PILLARS } from '../../data/partners';
+
+const MIGRATION_PHASES = [
+  { phase: 'Phase 01', title: 'Tenant Audit & Licensing Map', items: ['SKU optimization across M365 Business, E3 & E5', 'DNS, SPF, DKIM, DMARC & identity discovery', 'Zero-downtime coexistence architecture plan'] },
+  { phase: 'Phase 02', title: 'Staged Mailbox & Data Sync', items: ['Background sync from cPanel, Google Workspace, or On-Prem', 'SharePoint & OneDrive permission structuring', 'Teams Voice Direct Routing & SBC provisioning'] },
+  { phase: 'Phase 03', title: 'Hardening, Intune & Copilot', items: ['Conditional Access, phishing-resistant MFA & Defender', 'Intune Autopilot device compliance across laptops & mobile', 'Purview DLP & Microsoft 365 Copilot readiness'] },
+  { phase: 'Phase 04', title: 'Cutover & Audited Handover', items: ['Weekend/after-hours MX cutover with zero lost emails', 'User onboarding & executive admin documentation', 'Optional 24/7 Dubai Managed AMC & license renewal tracking'] },
+];
+---
+
+<BaseLayout
+  title="Microsoft & Cloud Solutions Dubai | M365, Azure & Copilot"
+  description="Trusted Microsoft 365, Azure, Defender, Intune & Copilot partner in Dubai, UAE. Zero-downtime Exchange migrations, Teams Voice & cloud backup across all 7 Emirates."
+>
+  <!-- UNIQUE LAYOUT 2: Centered Editorial Hero + 4-Metric Ribbon + Asymmetric Bento Grid -->
+  <section class="mc-hero">
+    <div class="container mc-hero-center">
+      <div class="breadcrumb" style="justify-content:center;">
+        <a href="/">Home</a> <span>/</span> <span>Microsoft &amp; Cloud</span>
+      </div>
+      <span class="eyebrow">ENTERPRISE CLOUD &amp; WORKPLACE TRANSFORMATION</span>
+      <h1 class="h1-display">Microsoft &amp; Cloud, hardened from day one.</h1>
+      <p class="lead" style="margin-inline:auto;">
+        From Microsoft 365 licensing and zero-downtime Exchange Online migrations to Azure landing zones, Defender security, and Copilot readiness — delivered by Dubai cloud engineers.
+      </p>
+      <div class="mc-ctas">
+        <a href="/contact/?tab=solutions" class="btn primary lg">Request Microsoft Quote &rarr;</a>
+        <a href="/partners/microsoft/" class="btn secondary lg">Open Microsoft Flagship Hub</a>
+      </div>
+
+      <div class="mc-ribbon">
+        <div><strong>0%</strong><span class="mono">Email Loss Cutover</span></div>
+        <div><strong>UAE</strong><span class="mono">Data Residency Ready</span></div>
+        <div><strong>24/7</strong><span class="mono">Dubai Cloud Support</span></div>
+        <div><strong>100%</strong><span class="mono">MFA &amp; Zero Trust Baseline</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric 6-Tile Microsoft Bento Grid -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">6 Core Microsoft Workloads</div>
+          <h2 class="h2-section">Full-Stack Cloud Capabilities</h2>
+        </div>
+        <p class="lead">
+          Every pillar links directly to its dedicated technical deployment blueprint with UAE compliance controls built in.
+        </p>
+      </div>
+
+      <div class="mc-bento">
+        {MICROSOFT_PILLARS.map((p, idx) => (
+          <a href={`/partners/microsoft/${p.slug}/`} class={`mc-bento-card ${idx === 0 || idx === 3 ? 'is-wide' : ''}`}>
+            <span class="mono mc-code">{p.code}</span>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <span class="mc-link mono">Explore workload &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Phase Zero-Downtime Migration Timeline -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">Disciplined Cloud Rollout</div>
+      <h2 class="h2-section" style="margin-bottom:28px;">4-Phase Zero-Downtime Migration Blueprint</h2>
+      <div class="mc-timeline">
+        {MIGRATION_PHASES.map((m) => (
+          <div class="mc-phase">
+            <span class="mono mc-p-tag">{m.phase}</span>
+            <h3>{m.title}</h3>
+            <ul>
+              {m.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="mc-cross-strip">
+        <div>
+          <span class="mono" style="font-size:11px;color:var(--color-brand);">RELATED CLOUD &amp; BACKUP ECOSYSTEMS</span>
+          <h3 style="margin-top:4px;">Need immutable cloud backup or Google Workspace alongside Microsoft?</h3>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="/solutions/cloud-backup-disaster-recovery/" class="btn secondary">Cloud Backup &amp; DR</a>
+          <a href="/solutions/microsoft-365-deployment-uae/" class="btn primary">M365 Deployment Guide &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .mc-hero {
+    padding-block: clamp(48px, 6.5vw, 84px);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg);
+  }
+
+  .mc-hero-center {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+  }
+
+  .mc-hero-center h1 { max-width: 18ch; }
+  .mc-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+
+  .mc-ribbon {
+    margin-top: 24px;
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line-strong);
+  }
+
+  @media (max-width: 720px) { .mc-ribbon { grid-template-columns: repeat(2, 1fr); } }
+
+  .mc-ribbon strong { display: block; font-size: 26px; font-weight: 700; color: var(--color-brand); }
+  .mc-ribbon span { font-size: 11px; color: var(--color-text-secondary); }
+
+  .mc-bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .mc-bento-card.is-wide { grid-column: span 2; }
+
+  @media (max-width: 900px) {
+    .mc-bento { grid-template-columns: 1fr; }
+    .mc-bento-card.is-wide { grid-column: span 1; }
+  }
+
+  .mc-bento-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 220ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  }
+
+  .mc-bento-card:hover {
+    border-color: var(--color-brand);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(163, 82, 61, 0.11);
+  }
+
+  .mc-code { font-size: 11px; font-weight: 600; color: var(--color-brand); }
+  .mc-bento-card h3 { font-size: 20px; font-weight: 700; }
+  .mc-bento-card p { font-size: 14.5px; color: var(--color-text-secondary); line-height: 1.55; }
+  .mc-link { margin-top: auto; padding-top: 8px; font-size: 11.5px; font-weight: 600; color: var(--color-brand); }
+
+  .mc-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  @media (max-width: 780px) { .mc-timeline { grid-template-columns: 1fr; } }
+
+  .mc-phase {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-left: 4px solid var(--color-brand);
+    border-radius: 14px;
+    padding: 22px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .mc-p-tag { font-size: 11px; font-weight: 700; color: var(--color-brand); text-transform: uppercase; }
+  .mc-phase h3 { font-size: 18px; font-weight: 700; }
+  .mc-phase ul { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; color: var(--color-text-secondary); }
+
+  .mc-cross-strip {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 18px;
+    background: #1E2429;
+    color: #F3EFE6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .mc-cross-strip .btn.secondary {
+    background: rgba(243, 239, 230, 0.1);
+    border-color: rgba(243, 239, 230, 0.28);
+    color: #F3EFE6;
+  }
+
+  .mc-cross-strip .btn.primary {
+    background: #F3EFE6;
+    color: #1E2429;
+  }
+
+  .mc-cross-strip .btn.primary:hover {
+    background: #A3523D;
+    color: #FAF7F0;
+  }
+</style>

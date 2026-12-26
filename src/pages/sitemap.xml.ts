@@ -29,6 +29,11 @@ export const GET: APIRoute = () => {
     '/clients/',
     ...CLIENTS_DATA.map((c) => `/clients/${c.slug}/`),
     '/testing-center/',
+    '/industrial-distribution/',
+    '/microsoft-cloud/',
+    '/cyber-security-soc/',
+    '/network-ot-edge/',
+    '/24-7-managed-amc/',
     '/ai-agent/',
     '/contact/',
   ];

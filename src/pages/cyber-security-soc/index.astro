@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const LAYERS = [
+  { num: 'LAYER 01', title: 'Perimeter & NGFW Defense', stack: 'Fortinet FortiGate · SD-WAN · IPS', desc: 'Deep packet inspection, SSL inspection, zero-trust branch segmentation, and HA firewall clustering engineered for UAE enterprises.' },
+  { num: 'LAYER 02', title: 'Identity, MFA & Zero Trust Access', stack: 'Entra ID · SAASPASS · LastPass', desc: 'Phishing-resistant MFA, Conditional Access, privileged access vaulting, and least-privilege governance across hybrid users.' },
+  { num: 'LAYER 03', title: 'Endpoint EDR / XDR & SOC Monitoring', stack: 'Microsoft Defender · ThreatDown · 24/7 SOC', desc: 'Real-time ransomware isolation, behavioral threat hunting, automated containment playbooks, and SIEM telemetry.' },
+  { num: 'LAYER 04', title: 'Email Authentication & DNS Shield', stack: 'Barracuda · EasyDMARC · DNSFilter', desc: 'Full DMARC/SPF/DKIM enforcement, BEC spoofing prevention, and AI-powered DNS-layer blocking before threats reach endpoints.' },
+];
+
+const COMPLIANCE = [
+  { code: 'DESC ISR', scope: 'Dubai Electronic Security Center', detail: 'Controls mapping, firewall hardening, logging retention & audit readiness.' },
+  { code: 'UAE NESA / SIA', scope: 'National Cybersecurity Standards', detail: 'Critical infrastructure & Abu Dhabi enterprise compliance alignment.' },
+  { code: 'UAE PDPL', scope: 'Personal Data Protection Law', detail: 'Data loss prevention (DLP), encryption, and UAE data-residency governance.' },
+  { code: 'VAPT & ISO 27001', scope: 'Manual & Automated Pentesting', detail: 'External/internal network, web app & API penetration testing with remediation.' },
+];
+---
+
+<BaseLayout
+  title="Cyber Security & SOC Dubai | Zero Trust, Fortinet & VAPT"
+  description="Enterprise cyber security & 24/7 SOC solutions in Dubai, UAE. Fortinet NGFW, ThreatDown EDR, EasyDMARC, VAPT penetration testing & DESC/NESA compliance."
+>
+  <!-- UNIQUE LAYOUT 3: Dark Executive Command Banner + 4-Layer Zero Trust Shield Stack -->
+  <section class="cs-hero">
+    <div class="container">
+      <div class="cs-dark-frame">
+        <div class="cs-left">
+          <div class="breadcrumb" style="color:#C9C1B4;">
+            <a href="/">Home</a> <span>/</span> <span>Cyber Security &amp; SOC</span>
+          </div>
+          <span class="mono cs-kicker">ZERO TRUST DEFENSE &middot; DUBAI SECURITY PRACTICE</span>
+          <h1 class="h1-display">Assess it. Harden it. Defend it 24/7.</h1>
+          <p class="cs-lead">
+            Coordinate Fortinet NGFW, Microsoft Defender, ThreatDown EDR, Barracuda Email, EasyDMARC, and DNSFilter into one audited defense architecture built for UAE compliance.
+          </p>
+          <div class="cs-ctas">
+            <a href="/contact/?tab=solutions" class="btn primary lg">Book Security Assessment &rarr;</a>
+            <a href="/solutions/vapt-penetration-testing-uae/" class="btn secondary lg">VAPT &amp; Pentesting</a>
+          </div>
+        </div>
+
+        <div class="cs-telemetry">
+          <div class="cst-row">
+            <span class="mono">PERIMETER FIREWALL</span>
+            <strong class="cst-ok">Fortinet HA Active</strong>
+          </div>
+          <div class="cst-row">
+            <span class="mono">EMAIL AUTHENTICATION</span>
+            <strong class="cst-ok">DMARC p=reject</strong>
+          </div>
+          <div class="cst-row">
+            <span class="mono">ENDPOINT CONTAINMENT</span>
+            <strong class="cst-ok">EDR / XDR Armed</strong>
+          </div>
+          <div class="cst-row">
+            <span class="mono">DNS THREAT LAYER</span>
+            <strong class="cst-ok">AI Filtering On</strong>
+          </div>
+          <div class="cst-row">
+            <span class="mono">UAE COMPLIANCE</span>
+            <strong class="cst-accent">DESC &middot; NESA &middot; PDPL</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Layer Zero Trust Shield Stack -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Defense-in-Depth Architecture</div>
+          <h2 class="h2-section">4-Layer Zero Trust Security Stack</h2>
+        </div>
+        <p class="lead">
+          Eliminate single points of failure by unifying perimeter, identity, endpoint, and email/DNS controls under one Dubai engineering team.
+        </p>
+      </div>
+
+      <div class="cs-stack">
+        {LAYERS.map((l) => (
+          <div class="cs-layer">
+            <div class="csl-badge mono">{l.num}</div>
+            <div class="csl-body">
+              <h3>{l.title}</h3>
+              <p>{l.desc}</p>
+            </div>
+            <div class="csl-stack mono">{l.stack}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UAE Compliance Matrix + Deep Links -->
+  <section class="section-band">
+    <div class="container">
+      <div class="eyebrow">UAE Regulatory Alignment</div>
+      <h2 class="h2-section" style="margin-bottom:24px;">Compliance &amp; Audit Readiness</h2>
+      <div class="cs-comp-grid">
+        {COMPLIANCE.map((c) => (
+          <div class="cs-comp-card">
+            <span class="mono csc-code">{c.code}</span>
+            <h3>{c.scope}</h3>
+            <p>{c.detail}</p>
+          </div>
+        ))}
+      </div>
+      <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="/solutions/cyber-security/" class="btn primary">Full Cyber Security Pillar &rarr;</a>
+        <a href="/solutions/firewall-security-fortinet-uae/" class="btn secondary">Fortinet Firewall UAE</a>
+        <a href="/partners/fortinet/" class="btn secondary">Fortinet Partner Page</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cs-hero {
+    padding-block: clamp(28px, 4vw, 52px);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cs-dark-frame {
+    background: linear-gradient(138deg, #1B2025 0%, #272220 58%, #3A251F 100%);
+    color: #F3EFE6;
+    border-radius: 26px;
+    padding: clamp(28px, 4vw, 52px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(24px, 3.5vw, 48px);
+    align-items: center;
+  }
+
+  @media (max-width: 960px) { .cs-dark-frame { grid-template-columns: 1fr; } }
+
+  .cs-left { display: grid; gap: 16px; }
+  .cs-kicker { font-size: 11px; letter-spacing: 0.12em; color: #F2B08A; }
+  .cs-lead { font-size: 17px; line-height: 1.56; color: #D4CEC4; max-width: 56ch; }
+  .cs-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+
+  .cs-dark-frame .btn.primary { background: #F3EFE6; color: #1E2429; }
+  .cs-dark-frame .btn.primary:hover { background: #A3523D; color: #FAF7F0; }
+  .cs-dark-frame .btn.secondary { background: rgba(243, 239, 230, 0.08); border-color: rgba(243, 239, 230, 0.25); color: #F3EFE6; }
+  .cs-dark-frame .btn.secondary:hover { background: #A3523D; border-color: #A3523D; }
+
+  .cs-telemetry {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(243, 239, 230, 0.05);
+    border: 1px solid rgba(242, 176, 138, 0.22);
+  }
+
+  .cst-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    font-size: 11px;
+    color: #C9C1B4;
+  }
+
+  .cst-ok { color: #82E396; font-size: 13px; }
+  .cst-accent { color: #F2B08A; font-size: 12.5px; }
+
+  .cs-stack { display: grid; gap: 14px; }
+
+  .cs-layer {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 260px;
+    gap: 20px;
+    align-items: center;
+  }
+
+  @media (max-width: 900px) { .cs-layer { grid-template-columns: 1fr; gap: 10px; } }
+
+  .csl-badge {
+    display: inline-flex;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 99px;
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .csl-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .csl-body p { font-size: 14.5px; color: var(--color-text-secondary); }
+  .csl-stack { font-size: 11.5px; color: var(--color-text-muted); text-align: right; }
+
+  @media (max-width: 900px) { .csl-stack { text-align: left; } }
+
+  .cs-comp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @media (max-width: 1020px) { .cs-comp-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 580px) { .cs-comp-grid { grid-template-columns: 1fr; } }
+
+  .cs-comp-card {
+    background: var(--color-logo-box);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    padding: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .csc-code { font-size: 11px; font-weight: 700; color: var(--color-brand); }
+  .cs-comp-card h3 { font-size: 16px; font-weight: 700; }
+  .cs-comp-card p { font-size: 13.5px; color: var(--color-text-secondary); }
+</style>
